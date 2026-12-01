@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "get-connected-api",
   "main": "src/index.ts",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2025-02-14",
 
   "vars": {
     "APP_ENV": "production",
