@@ -12,7 +12,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
     <label>Skills or experience (optional) <input name="skills" maxlength="1000"/></label>
     <label class="volunteer-message">A little more about you (optional) <textarea name="message" rows="4" maxlength="3000"></textarea></label>
   </div>
-  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}{!turnstileSiteKey&&<p class="volunteer-config-note">Form verification is not configured in this preview.</p>}
+  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <label class="volunteer-consent"><input name="consent" type="checkbox" required/> I agree that Get Connected may use these details to follow up about volunteering. Read the <a href="/privacy">privacy notice</a>.</label>
   <label class="volunteer-trap" aria-hidden="true">Leave this field empty <input name="website" tabindex="-1" autocomplete="off"/></label>
   <button class="button" type="submit">Send volunteer interest ↗</button>
