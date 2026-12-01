@@ -73,9 +73,9 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
       secretAccessKey:env.R2_SECRET_ACCESS_KEY,
       key:objectKey,
       contentType,
-      expiresIn:600
+      expiresIn:300
      });
-     return json({upload:{mediaId,objectKey,uploadUrl,expiresIn:600,headers:{"Content-Type":contentType},filename,contentType,size,alt:alt||null,caption:caption||null,visibility}},201,cors);
+     return json({upload:{mediaId,objectKey,uploadUrl,expiresIn:300,headers:{"Content-Type":contentType},filename,contentType,size,alt:alt||null,caption:caption||null,visibility}},201,cors);
     }catch{return fail("Could not create a signed upload URL. Check the R2 S3 credentials and account configuration.",500);}
    }
    if(path==="/api/v1/admin/media/complete"&&request.method==="POST"){
