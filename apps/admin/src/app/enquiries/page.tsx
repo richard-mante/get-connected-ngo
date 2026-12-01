@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Refresh01Icon } from "@hugeicons/core-free-icons";
 
 type Enquiry={id:string;name:string;email:string;phone:string|null;subject:string;message:string;status:"new"|"in_progress"|"responded"|"archived";internalNote:string|null;createdAt:number;updatedAt:number};
 const statuses=["new","in_progress","responded","archived"] as const;
@@ -39,7 +41,7 @@ export default function EnquiriesPage(){
   finally{setSaving(false);}
  };
  return <main className="admin-page">
-  <header className="page-header"><div><p className="eyebrow">COMMUNICATIONS</p><h1>Enquiries</h1><p>Every message from your public website, in one private inbox.</p></div><button onClick={()=>void load()} disabled={loading}>↻ Refresh</button></header>
+  <header className="page-header"><div><p className="eyebrow">COMMUNICATIONS</p><h1>Enquiries</h1><p>Every message from your public website, in one private inbox.</p></div><button onClick={()=>void load()} disabled={loading}><HugeiconsIcon icon={Refresh01Icon} size={16} strokeWidth={1.7} /> Refresh</button></header>
   <div className="toolbar"><label htmlFor="enquiry-search">Search</label><input id="enquiry-search" value={search} onChange={e=>{setSearch(e.target.value);setOffset(0);}} placeholder="Name, email, subject, or message"/><label htmlFor="enquiry-filter">Status</label><select id="enquiry-filter" value={filter} onChange={e=>{setFilter(e.target.value);setOffset(0);}}><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="archived">Archived</option><option value="all">All enquiries</option></select><span>{items.length} shown</span></div>
   {error&&<p role="alert" className="error-message">{error}</p>}{message&&<p className="editor-alert" role="status">{message}</p>}
   {loading?<div className="empty-state"><h2>Loading your inbox…</h2><p>Fetching messages securely.</p></div>:items.length===0?<div className="empty-state"><h2>{search?"No matching enquiries":"Your inbox is clear"}</h2><p>{search?"Try another search term.":"New messages from the website contact form will appear here."}</p></div>:
