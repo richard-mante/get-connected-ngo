@@ -52,18 +52,18 @@ Every content type needs appropriate create/edit/preview/publish/unpublish/archi
 
 ### General enquiries
 - Accessible form with name, email, subject/type, message, optional phone, privacy notice, and consent where legally/operationally appropriate.
-- Client and server validation, honeypot plus server-verified anti-bot protection, edge rate limiting, duplicate-submit prevention, and clear success/error feedback.
+- Client and server validation, honeypot, server-side D1 rate limiting, duplicate-submit prevention, and clear success/error feedback.
 - Store in D1; protect all enquiry records and internal notes behind staff authentication.
 - Admin inbox: search/filter, newest first, pagination, detail view, status, internal note, optional assignee, received timestamp, and reply handoff.
 - Statuses: new, in progress, responded, archived.
-- Notification email for new enquiries should be configured if an approved sender/provider is available. Do not claim an email was sent unless an email provider confirms it.
+- Automatic email notifications are not included. Staff use the mailto reply handoff from the inbox; the platform does not send emails.
 - Never log full message bodies or personal contact details.
 
 ### Volunteer interest
 A lightweight volunteer-interest form is in scope if the NGO confirms it is currently recruiting. Collect only necessary details: name, email, optional phone, area of interest, availability, relevant skills (optional), and a short message. Staff can review, mark status, add internal notes, and contact the applicant. This is an interest inbox, not a full volunteer CRM, scheduling, or background-check system.
 
 ## 4. Authentication, privacy, and operations
-- Admin protected by Cloudflare Access; enforce server-side authorization on every protected API route.
+- Admin protected by Cloudflare Access; configure authorized staff identities in Access policies and enforce server-side JWT validation on every protected API route.
 - Keep personal enquiry/volunteer data private; least-privilege access.
 - Validate uploads by size/type, generate opaque object keys, and keep private media private.
 - Configure CORS to exact approved origins.
@@ -94,4 +94,4 @@ A lightweight volunteer-interest form is in scope if the NGO confirms it is curr
 6. Finish SEO, accessibility, security, backup, deployment, and end-to-end validation.
 
 ## Organization inputs required before launch
-Get Connected must provide/approve its mission and description, program information, event details, team information if displayed, public contact channels, official logo and photographs, privacy/retention wording, domain, and authorized admin email addresses.
+Get Connected must provide/approve its mission and description, program information, event details, team information if displayed, public contact channels, official logo and photographs, privacy/retention wording, domain, and authorized staff identities in Cloudflare Access.

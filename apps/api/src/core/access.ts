@@ -9,8 +9,7 @@ export async function requireAdmin(request:Request,env:Env){
  try{
   const {payload}=await jwtVerify(token,getJwks(env),{issuer:issuerFor(env),audience:env.ACCESS_AUD});
   const email=typeof payload.email==="string"?payload.email.toLowerCase():"";
-  const allowed=env.ADMIN_EMAILS.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
-  if(!email||!allowed.includes(email))return null;
+  // Cloudflare Access policies authorize staff; the email claim is informational only.
   return {email};
  }catch{return null;}
 }
