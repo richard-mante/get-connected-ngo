@@ -59,7 +59,7 @@ if (!reducedMotion) {
     .from("[data-hero-visual]", { y: 32, opacity: 0, duration: 0.9 }, "-=0.7");
 
   // Each section enters once; grouped cards arrive with a gentle stagger.
-  gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
+  gsap.utils.toArray<HTMLElement>(".reveal:not(.work-card)").forEach((element) => {
     gsap.from(element, {
       y: 28,
       opacity: 0,
