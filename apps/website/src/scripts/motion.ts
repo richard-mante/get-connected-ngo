@@ -126,7 +126,7 @@ if (!reducedMotion) {
         }
       });
     });
-    animatedTitle.setAttribute("aria-label", "People grow when we connect");
+    animatedTitle.setAttribute("aria-label", "Someone's belief can change everything");
     animatedStatement.classList.add("gc-motion-ready");
     if (reducedMotion) {
       animatedStatement.classList.add("is-visible");
