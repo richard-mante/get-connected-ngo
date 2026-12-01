@@ -555,3 +555,19 @@ h1, h2, h3 { text-wrap: balance; }
   .gc-inner-page .latest-story:hover { padding-left: .3rem; padding-right: .3rem; }
   .gc-inner-page .story-header { padding-bottom: 1.5rem; }
 }
+
+/* Shared footer architecture for all public routes. */
+.gc-editorial .origin-footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 3rem; padding: 0 0 2.5rem; border: 0; }
+.gc-editorial .origin-footer-brand { max-width: 420px; }
+.gc-editorial .origin-footer-brand>p { max-width: 360px; margin: .8rem 0 0; }
+.gc-editorial .origin-footer-explore { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.4rem; padding-top: .6rem; }
+.gc-editorial .origin-footer-explore a { color: #24465d; font-size: .75rem; font-weight: 600; }
+.gc-editorial .origin-footer-explore a:hover { color: var(--gc-blue); }
+.gc-editorial .origin-footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--gc-line); color: var(--gc-muted); font-size: .68rem; }
+.gc-editorial .origin-footer-bottom nav { display: flex; align-items: center; gap: 1.25rem; }
+.gc-editorial .origin-footer-bottom a { color: var(--gc-blue); font-weight: 700; }
+@media (max-width: 760px) {
+  .gc-editorial .origin-footer-main { flex-direction: column; gap: 1.2rem; padding-bottom: 1.5rem; }
+  .gc-editorial .origin-footer-explore { gap: .7rem 1rem; }
+  .gc-editorial .origin-footer-bottom { align-items: flex-start; flex-direction: column; gap: .65rem; }
+}
