@@ -14,7 +14,9 @@ import {
   Settings01Icon,
 } from "@hugeicons/core-free-icons";
 
-const navigation = [
+type NavigationItem = { label: string; href: string; icon: typeof Home01Icon; group?: string; type?: "program" | "event" };
+
+const navigation: NavigationItem[] = [
   { label: "Overview", href: "/", icon: Home01Icon, group: "WORKSPACE" },
   { label: "Website content", href: "/website-content", icon: WebDesign01Icon },
   { label: "Content library", href: "/content", icon: FolderLibraryIcon },
