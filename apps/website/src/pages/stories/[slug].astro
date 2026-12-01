@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import RichContent from "../../components/RichContent.astro";
 export const prerender = false;
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
@@ -10,10 +12,10 @@ try{const response=await fetch(`${apiBase}/api/v1/content/${encodeURIComponent(s
 ---
 <BaseLayout title={story?`${story.title} — Get Connected`:"Story — Get Connected"} description={story?.summary??"A story from the Get Connected community."}>
 <div class="gc-editorial gc-inner-page">
-<header class="origin-header scrolled" data-header><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><nav class="origin-nav" data-nav aria-label="Main navigation"><a href="/about">About</a><a href="/programs">Programs</a><a href="/events">Events</a><a href="/stories">Stories</a><a href="/contact">Contact</a></nav><a class="origin-header-cta" href="/get-involved">Get involved ↗</a><button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></header>
+<SiteHeader current="stories" />
 <main class="story-page"><a class="story-back" href="/stories">← All stories</a>
 {story?<article><header class="story-header"><p class="eyebrow"><b></b> Get Connected / Community</p><h1>{story.title}</h1>{story.summary&&<p class="story-summary">{story.summary}</p>}{story.publishedAt&&<time datetime={new Date(story.publishedAt*1000).toISOString()}>{new Date(story.publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"long",day:"numeric"})}</time>}</header><RichContent body={story.body} apiBase={apiBase}/></article>:<div class="story-not-found"><h1>{unavailable?"Stories are temporarily unavailable.":"We couldn't find that story."}</h1><p>{unavailable?"Please try again in a little while.":"The story may have been moved or is no longer published."}</p><a class="button" href="/stories">Browse stories ↗</a></div>}
 </main>
-<footer class="origin-footer"><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><p>Your network is your net worth.</p><div><span>© {new Date().getFullYear()} Get Connected</span><span>Made for people, with people.</span><a href="#">Back to top ↑</a></div></footer>
+<SiteFooter />
 </div>
 </BaseLayout>
