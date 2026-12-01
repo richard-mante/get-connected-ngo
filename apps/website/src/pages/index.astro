@@ -37,10 +37,9 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <section class="gc-animated-statement" id="gc-animated-statement" aria-labelledby="gc-animated-statement-title">
   <div class="gc-animated-statement-inner">
     <p class="origin-eyebrow gc-animated-label"><span></span> {home.statementEyebrow}</p>
-    <h2 class="gc-animated-title" id="gc-animated-statement-title" data-animated-words aria-label="Someone's belief can change everything">
-      <span class="gc-animated-line" data-words="SOMEONE'S BELIEF">SOMEONE'S BELIEF</span>
-      <span class="gc-animated-line" data-words="CAN CHANGE">CAN CHANGE</span>
-      <span class="gc-animated-line" data-words="EVERYTHING">EVERYTHING</span>
+    <h2 class="gc-animated-title" id="gc-animated-statement-title" data-animated-words aria-label={home.statementTitleLine + " " + home.statementTitleEmphasis}>
+      <span class="gc-animated-line" data-words={home.statementTitleLine.toUpperCase()}>{home.statementTitleLine.toUpperCase()}</span>
+      <span class="gc-animated-line" data-words={home.statementTitleEmphasis.toUpperCase()}>{home.statementTitleEmphasis.toUpperCase()}</span>
     </h2>
     <div class="gc-animated-emblem" aria-hidden="true"><span>GC</span></div>
   </div>
