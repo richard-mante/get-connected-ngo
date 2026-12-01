@@ -26,7 +26,7 @@ export default function AdminHome() {
           <h1>Welcome to your workspace.</h1>
           <p>Manage what the community sees, shares, and sends to Get Connected.</p>
         </div>
-        <a href="/website-content">Edit homepage <span aria-hidden="true">↗</span></a>
+        <a href="/website-content">Edit homepage <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a>
       </header>
       <section className="dashboard-highlight">
         <div>
@@ -47,13 +47,13 @@ export default function AdminHome() {
           <a className="dashboard-tool" key={item.href} href={item.href}>
             <span className="dashboard-tool-icon"><HugeiconsIcon icon={item.icon} size={21} strokeWidth={1.6} /></span>
             <div><strong>{item.title}</strong><p>{item.description}</p></div>
-            <b aria-hidden="true">↗</b>
+            <b aria-hidden="true"><HugeiconsIcon icon={ArrowRight02Icon} size={16} /></b>
           </a>
         ))}
       </div>
       <section className="dashboard-bottom">
-        <div><small>CONTENT WORKFLOW</small><h2>Keep the website fresh.</h2><p>Publish approved content in the CMS. The public website automatically displays published stories, programs, and events.</p><a href="/content">Open content library →</a></div>
-        <div><small>CONTACT FORM</small><h2>Stay connected.</h2><p>Messages sent through the website's contact form are stored securely and appear in your contact inbox.</p><a href="/enquiries">View contact inbox →</a></div>
+        <div><small>CONTENT WORKFLOW</small><h2>Keep the website fresh.</h2><p>Publish approved content in the CMS. The public website automatically displays published stories, programs, and events.</p><a href="/content">Open content library <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
+        <div><small>CONTACT FORM</small><h2>Stay connected.</h2><p>Messages sent through the website's contact form are stored securely and appear in your contact inbox.</p><a href="/enquiries">View contact inbox <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
       </section>
     </main>
   );
