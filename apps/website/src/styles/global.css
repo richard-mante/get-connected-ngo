@@ -223,10 +223,10 @@ h1, h2, h3 { text-wrap: balance; }
 .enquiry-form input:focus, .enquiry-form textarea:focus, .volunteer-form input:focus, .volunteer-form textarea:focus { outline: 3px solid #0879c920; border-color: var(--gc-blue); }
 .enquiry-form textarea, .volunteer-form textarea { min-height: 140px; resize: vertical; }
 .enquiry-message, .volunteer-message { grid-column: 1/-1; }
-.enquiry-consent, .volunteer-consent { display: flex!important; align-items: flex-start; gap: .7rem!important; color: var(--gc-muted)!important; font-size: .75rem!important; font-weight: 400!important; }
+.enquiry-consent, .volunteer-consent { display: flex; align-items: flex-start; gap: .7rem; color: var(--gc-muted); font-size: .75rem; font-weight: 400; }
 .enquiry-consent input, .volunteer-consent input { width: auto; margin-top: .25rem; accent-color: var(--gc-blue); }
 .enquiry-consent a, .volunteer-consent a { color: var(--gc-blue); text-decoration: underline; text-underline-offset: 3px; }
-.enquiry-trap, .volunteer-trap { position: absolute!important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.enquiry-trap, .volunteer-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .enquiry-feedback, [data-volunteer-feedback] { min-height: 1.4rem; margin: 0; color: var(--gc-blue-deep); font-size: .82rem; }
 .enquiry-form button, .volunteer-form button { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; width: max-content; max-width: 100%; min-height: 50px; padding: .9rem 1.2rem; border: 0; border-radius: 999px; background: var(--gc-blue); color: #fff; font-size: .8rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
 .enquiry-form button:hover, .volunteer-form button:hover { background: var(--gc-blue-deep); transform: translateY(-1px); }
@@ -306,5 +306,5 @@ h1, h2, h3 { text-wrap: balance; }
   .enquiry-form button, .volunteer-form button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *:before, *:after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
+  *, *:before, *:after { scroll-behavior: auto; animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; }
 }
