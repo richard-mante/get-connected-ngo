@@ -9,12 +9,25 @@ const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").rep
 type Item={id:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
 let items:Item[]=[];
 try{const response=await fetch(`${apiBase}/api/v1/content?type=event`);if(response.ok){const data=await response.json() as {items:Item[]};items=data.items??[];}}catch{}
+const getStartDate=(item:Item)=>{const raw=item.metadata?.startAt;if(!raw)return null;const date=new Date(raw);return Number.isNaN(date.getTime())?null:date;};
+const now=new Date();
+const upcoming=items.filter(item=>{const date=getStartDate(item);return date!==null&&date>=now;}).sort((a,b)=>getStartDate(a)!.getTime()-getStartDate(b)!.getTime());
+const past=items.filter(item=>{const date=getStartDate(item);return date===null||date<now;}).sort((a,b)=>(getStartDate(b)?.getTime()??0)-(getStartDate(a)?.getTime()??0));
 ---
-<BaseLayout title="Events — Get Connected" description="Find published activities and events from Get Connected.">
+<BaseLayout title="Events — Get Connected" description="Explore upcoming gatherings and past events from Get Connected.">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="events" />
-<main class="story-page"><div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br /><em>with us.</em></h1><p>Discover activities and events shared by Get Connected.</p></div></div>
-{items.length?<div class="latest-stories">{items.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>{item.metadata?.startAt?new Date(item.metadata.startAt).toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"}):"EVENT"}</small><h3><a href={`/events/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"Find out more about this Get Connected event."}{item.metadata?.location?` · ${item.metadata.location}`:""}</p></div><a class="round" href={`/events/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<PublicEmptyState icon={Calendar03Icon} message="Events will appear here when Get Connected publishes them." href="/get-involved" action="Get involved" />}</main>
+<main class="story-page">
+  <div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br /><em>with us.</em></h1><p>Discover opportunities to connect, learn, and take part in the Get Connected community.</p></div></div>
+  <section aria-labelledby="upcoming-events-heading">
+    <div class="origin-programs-heading"><div><p class="kicker">What's next</p><h2 id="upcoming-events-heading">Upcoming <em>events.</em></h2></div></div>
+    {upcoming.length?<div class="latest-stories">{upcoming.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>{getStartDate(item)?.toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"})}{item.metadata?.location?` · ${item.metadata.location}`:""}</small><h3><a href={`/events/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"More information about this event will be shared soon."}</p></div><a class="round" href={`/events/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<PublicEmptyState icon={Calendar03Icon} message="There are no upcoming events announced at the moment. Please check back for future gatherings." href="/get-involved" action="Get involved" />}
+  </section>
+  <section aria-labelledby="past-events-heading">
+    <div class="origin-programs-heading"><div><p class="kicker">Looking back</p><h2 id="past-events-heading">Past <em>events.</em></h2></div></div>
+    {past.length?<div class="latest-stories">{past.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>{getStartDate(item)?.toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"})??"Past event"}{item.metadata?.location?` · ${item.metadata.location}`:""}</small><h3><a href={`/events/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"An event from the Get Connected community."}</p></div><a class="round" href={`/events/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<p class="stories-empty">Past event details will be added here as the archive is prepared.</p>}
+  </section>
+</main>
 <SiteFooter />
 </div>
 </BaseLayout>
