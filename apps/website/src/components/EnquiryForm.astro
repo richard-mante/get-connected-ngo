@@ -34,7 +34,6 @@ const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").rep
         if(feedback)feedback.textContent="Thank you. Your enquiry has been received.";
       }catch(error){
         if(feedback)feedback.textContent=error instanceof Error?error.message:"We couldn't send your enquiry right now. Please try again shortly.";
-        window.turnstile?.reset();
       }finally{if(submit)submit.disabled=false;}
     });
   });
