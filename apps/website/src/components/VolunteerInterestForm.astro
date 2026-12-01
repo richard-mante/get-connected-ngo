@@ -29,7 +29,7 @@ document.querySelectorAll<HTMLFormElement>("[data-volunteer-form]").forEach(form
   const area=value("area"),availability=value("availability"),skills=value("skills"),note=value("message");
   const details=[`Area of interest: ${area}`, `Availability: ${availability}`,skills?`Skills/experience: ${skills}`:"",note?`Additional message: ${note}`:""].filter(Boolean).join("\n");
   const payload={name:value("name"),email:value("email"),phone:value("phone"),subject:`Volunteer interest — ${area}`,message:details,consent:values.get("consent")==="on",website:value("website"),"cf-turnstile-response":value("cf-turnstile-response")};
-  try{const response=await fetch(`${form.dataset.apiBase}/api/v1/enquiries`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});if(!response.ok)throw new Error("submit failed");form.reset();if(feedback)feedback.textContent="Thank you. Your volunteer interest has been sent to Get Connected.";}catch{if(feedback)feedback.textContent="We couldn't send your interest right now. Please try again shortly.";}finally{if(submit)submit.disabled=false;}
+  try{const response=await fetch(`${form.dataset.apiBase}/api/v1/enquiries`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});if(!response.ok)throw new Error("submit failed");form.reset();if(feedback)feedback.textContent="Thank you. Your volunteer interest has been sent to Get Connected.";}catch{if(feedback)feedback.textContent="We couldn't send your interest right now. Please try again shortly.";}finally{(window as Window & {turnstile?:{reset:()=>void}}).turnstile?.reset();if(submit)submit.disabled=false;}
  });
 });
 </script>
