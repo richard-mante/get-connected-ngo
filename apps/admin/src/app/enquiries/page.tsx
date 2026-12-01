@@ -23,10 +23,9 @@ export default function EnquiriesPage(){
    if(!response.ok)throw new Error("Unable to load enquiries. Check that you are signed in through Cloudflare Access.");
    const data=await response.json() as {items:Enquiry[]};
    const next=data.items??[];setItems(next);
-   if(selected){const refreshed=next.find(item=>item.id===selected.id);if(refreshed){setSelected(refreshed);setNote(refreshed.internalNote??"");}}
   }catch(e){setError(e instanceof Error?e.message:"Unable to load enquiries");}
   finally{setLoading(false);}
- },[filter,search,selected]);
+ },[filter,search]);
  useEffect(()=>{const timer=setTimeout(()=>void load(),250);return()=>clearTimeout(timer);},[load]);
  const open=(item:Enquiry)=>{setSelected(item);setNote(item.internalNote??"");setMessage("");};
  const update=async()=>{
