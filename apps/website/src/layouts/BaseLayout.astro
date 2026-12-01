@@ -4,8 +4,8 @@ const { title, description } = Astro.props;
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 let publicSettings:{defaultSeoTitle?:string;defaultSeoDescription?:string;organizationName?:string}={};
 try{const response=await fetch(`${apiBase}/api/v1/settings`);if(response.ok){const data=await response.json() as {settings:typeof publicSettings};publicSettings=data.settings??{};}}catch{}
-const pageTitle=title??publicSettings.defaultSeoTitle??"Get Connected Global — Your network is your net worth";
-const pageDescription=description??publicSettings.defaultSeoDescription??"Get Connected Global bridges classroom education and real-world readiness, helping young people learn, grow, and thrive through meaningful relationships.";
+const pageTitle=title??publicSettings.defaultSeoTitle??"Get Connected — Your network is your net worth";
+const pageDescription=description??publicSettings.defaultSeoDescription??"Get Connected brings young people, communities, and opportunity closer—helping bridge classroom learning and real-world readiness so every young person has room to grow.";
 ---
 <!doctype html>
 <html lang="en">
