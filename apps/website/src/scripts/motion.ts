@@ -110,7 +110,7 @@ if (!reducedMotion) {
           wordNode.append(letter);
         }
         line.append(wordNode);
-        if ((word === "BELIEF" || word === "CHANGE") && photoIndex < photos.length) {
+        if ((word === "BELIEF" || word === "CONNECTION" || word === "CHANGE" || word === "STORY") && photoIndex < photos.length) {
           const pill = document.createElement("span");
           pill.className = "gc-statement-photo-pill";
           pill.setAttribute("aria-hidden", "true");
