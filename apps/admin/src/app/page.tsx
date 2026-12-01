@@ -5,7 +5,7 @@ import {
   Image01Icon,
   Mail01Icon,
   Settings01Icon,
-  HeartHandshakeIcon,
+  TeamWorkIcon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 
