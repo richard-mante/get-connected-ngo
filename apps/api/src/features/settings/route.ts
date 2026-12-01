@@ -13,7 +13,7 @@ const defaultHomeContent:HomeContent={
 };
 const keys=["organizationName","contactEmail","contactPhone","publicAddress","websiteUrl","facebookUrl","instagramUrl","linkedinUrl","footerText","defaultSeoTitle","defaultSeoDescription","volunteerRecruitmentEnabled","homeContent"] as const;
 type Settings=Record<(typeof keys)[number],string>;
-const defaults:Settings={organizationName:"Get Connected",contactEmail:"",contactPhone:"",publicAddress:"",websiteUrl:"",facebookUrl:"",instagramUrl:"",linkedinUrl:"",footerText:"Connection is where change begins.",defaultSeoTitle:"Get Connected",defaultSeoDescription:"",volunteerRecruitmentEnabled:"false",homeContent:JSON.stringify(defaultHomeContent)};
+const defaults:Settings={organizationName:"Get Connected",contactEmail:"",contactPhone:"",publicAddress:"",websiteUrl:"",facebookUrl:"",instagramUrl:"",linkedinUrl:"",footerText:"Your network is your net worth.",defaultSeoTitle:"Get Connected — Your network is your net worth",defaultSeoDescription:"Get Connected brings young people, communities, and opportunity closer—helping every young person find support, belonging, and room to grow.",volunteerRecruitmentEnabled:"false",homeContent:JSON.stringify(defaultHomeContent)};
 function parseRows(rows:Array<{key:string;value:string}>):Settings{const result={...defaults};for(const row of rows){if(keys.includes(row.key as typeof keys[number]))result[row.key as keyof Settings]=row.value;}return result;}
 async function read(env:Env){const {results}=await env.DB.prepare("SELECT key,value FROM organization_settings").all<{key:string;value:string}>();return parseRows(results??[]);}
 export async function handleSettingsRoute(request:Request,env:Env,cors:Record<string,string>,authenticate:Auth):Promise<Response|null>{
