@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Image01Icon } from "@hugeicons/core-free-icons";
 
 const API_BASE=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 export type MediaItem = {
@@ -75,7 +77,7 @@ export function MediaGallery({items,onSelect,publicOnly=false}:Props){
     <div className="media-preview">{item.contentType.startsWith("image/")?<img src={item.url} alt={item.alt??""} crossOrigin={item.visibility==="private"?"use-credentials":"anonymous"}/>:<span>{item.contentType.startsWith("video/")?"VIDEO":item.contentType==="application/pdf"?"PDF":"FILE"}</span>}</div>
     <div><strong>{item.filename}</strong><small>{item.alt||"Alt text not added"} · {Math.ceil(item.size/1024)} KB</small><small className={item.visibility==="public"?"media-public":"media-private"}>{item.visibility}</small></div>
    </button>;
-  })}</div>:<div className="media-empty"><div className="media-empty-icon">▧</div><h2>{query?"No matching media":error?"Media library unavailable":"Your media library is ready"}</h2><p>{query?"Try a different search or media type.":publicOnly?"Upload and publish an image in the media library first.":"Upload approved images and files here, then reuse them across pages, stories, and programs."}</p><small>{publicOnly?"Only explicitly public media can be inserted into public content.":"Uploads are stored in R2 and metadata is managed in D1."}</small></div>}
+  })}</div>:<div className="media-empty"><div className="media-empty-icon"><HugeiconsIcon icon={Image01Icon} size={26} strokeWidth={1.6} /></div><h2>{query?"No matching media":error?"Media library unavailable":"Your media library is ready"}</h2><p>{query?"Try a different search or media type.":publicOnly?"Upload and publish an image in the media library first.":"Upload approved images and files here, then reuse them across pages, stories, and programs."}</p><small>{publicOnly?"Only explicitly public media can be inserted into public content.":"Uploads are stored in R2 and metadata is managed in D1."}</small></div>}
   {selected&&!publicOnly&&<section className="media-details"><div><small>SELECTED ASSET</small><h2>{selected.filename}</h2><p>{selected.contentType} · {Math.ceil(selected.size/1024)} KB</p></div>
    {selected.contentType.startsWith("image/")&&<label className="field-label">Alt text<input value={editAlt} onChange={e=>setEditAlt(e.target.value)} maxLength={300}/></label>}
    <label className="field-label">Caption<input value={editCaption} onChange={e=>setEditCaption(e.target.value)} maxLength={500}/></label>
