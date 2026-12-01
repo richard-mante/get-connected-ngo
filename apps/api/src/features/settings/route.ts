@@ -44,6 +44,13 @@ export async function handleSettingsRoute(request:Request,env:Env,cors:Record<st
     const fields=home as Record<string,unknown>;
     if(Object.keys(fields).some(field=>!homeContentKeys.includes(field as typeof homeContentKeys[number])))return fail("Unknown website content field",400);
     if(Object.values(fields).some(field=>typeof field!=="string"||field.length>1500))return fail("Website content fields must be text under 1500 characters",400);
+    for(const imageKey of ["heroImageId","workCard1ImageId","workCard2ImageId"]){
+     const mediaId=fields[imageKey];
+     if(typeof mediaId!=="string"||!mediaId)continue;
+     if(!/^[a-f0-9-]{36}$/i.test(mediaId))return fail("Invalid selected media ID",400);
+     const media=await env.DB.prepare("SELECT id FROM media WHERE id=? AND visibility='public' AND content_type LIKE 'image/%' LIMIT 1").bind(mediaId).first();
+     if(!media)return fail("Homepage images must be selected from public image media",400);
+    }
    }
   }
   if("organizationName" in record&&typeof record.organizationName==="string"&&!record.organizationName.trim())return fail("Organization name cannot be empty",400);
