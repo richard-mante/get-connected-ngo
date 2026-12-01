@@ -48,15 +48,14 @@ if (!reducedMotion) {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Hero: short, editorial entrance with the image arriving last.
+  // Origin-inspired hero sequence: centered type, direct CTA, then the large image.
   const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
   hero
-    .from(".hero .eyebrow", { y: 18, opacity: 0, duration: 0.55 })
-    .from("[data-hero]", { y: 44, opacity: 0, duration: 0.85 }, "-=0.25")
-    .from(".lead", { y: 20, opacity: 0, duration: 0.6 }, "-=0.45")
-    .from(".actions > *", { y: 14, opacity: 0, stagger: 0.1, duration: 0.45 }, "-=0.3")
-    .from(".hero-foot", { opacity: 0, y: 10, duration: 0.4 }, "-=0.2")
-    .from("[data-hero-visual]", { y: 32, opacity: 0, duration: 0.9 }, "-=0.7");
+    .from(".origin-hero .origin-eyebrow", { y: 14, opacity: 0, duration: 0.45 })
+    .from("[data-hero]", { y: 36, opacity: 0, duration: 0.8 }, "-=0.2")
+    .from(".origin-hero-sub", { y: 16, opacity: 0, duration: 0.55 }, "-=0.4")
+    .from(".origin-hero-actions > *", { y: 12, opacity: 0, stagger: 0.1, duration: 0.4 }, "-=0.25")
+    .from(".origin-hero-media", { y: 24, opacity: 0, duration: 0.8 }, "-=0.45");
 
   // Each section enters once; grouped cards arrive with a gentle stagger.
   gsap.utils.toArray<HTMLElement>(".reveal:not(.work-card)").forEach((element) => {
@@ -87,11 +86,11 @@ if (!reducedMotion) {
   });
 
   // A restrained image drift adds depth without locking or hijacking scroll.
-  gsap.to(".hero-photo img", {
+  gsap.to(".origin-hero-media img", {
     yPercent: 7,
     ease: "none",
     scrollTrigger: {
-      trigger: ".hero",
+      trigger: ".origin-hero",
       start: "top top",
       end: "bottom top",
       scrub: 0.7,
