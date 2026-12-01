@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -14,7 +14,7 @@ import {
   Settings01Icon,
 } from "@hugeicons/core-free-icons";
 
-type NavigationItem = { label: string; href: string; icon: typeof Home01Icon; group?: string; type?: "program" | "event" };
+type NavigationItem = { label: string; href: string; icon: ComponentProps<typeof HugeiconsIcon>["icon"]; group?: string; type?: "program" | "event" };
 
 const navigation: NavigationItem[] = [
   { label: "Overview", href: "/", icon: Home01Icon, group: "WORKSPACE" },
