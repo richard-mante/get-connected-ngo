@@ -2,19 +2,21 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteIcon from "../components/SiteIcon.astro";
+import { ArrowLeft01Icon, ArrowUpRight01Icon, EarIcon, Link01Icon, Plant01Icon } from "@hugeicons/core-free-icons";
 ---
 <BaseLayout title="About Get Connected" description="Get Connected brings young people, communities, and opportunity closer through connection, belonging, and shared possibility.">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="about" />
 <main class="story-page about-page">
-<a class="story-back" href="/">← Back to home</a>
+<a class="story-back" href="/"><SiteIcon icon={ArrowLeft01Icon} size={16} /> Back to home</a>
 <header class="stories-heading"><div><p class="kicker">Get Connected / About</p><h1>Connection makes<br/><em>room for possibility.</em></h1><p>Get Connected exists because people should not have to navigate life, learning, or opportunity alone. We bring young people, communities, and people who care closer—so relationships can become a source of belonging and progress.</p></div></header>
 <section class="about-principles" aria-label="What guides Get Connected">
-<article><span>01 / LISTEN</span><h2>Start with people.</h2><p>We listen to lived experience and community voices before deciding what meaningful support should look like.</p></article>
-<article><span>02 / CONNECT</span><h2>Make opportunity reachable.</h2><p>We create space for relationships, ideas, and resources to meet in ways that open new possibilities.</p></article>
-<article><span>03 / GROW</span><h2>Move forward together.</h2><p>We believe progress is stronger when people share responsibility, learn from one another, and keep showing up.</p></article>
+<article><span class="principle-icon"><SiteIcon icon={EarIcon} size={22} /></span><span>01 / LISTEN</span><h2>Start with people.</h2><p>We listen to lived experience and community voices before deciding what meaningful support should look like.</p></article>
+<article><span class="principle-icon"><SiteIcon icon={Link01Icon} size={22} /></span><span>02 / CONNECT</span><h2>Make opportunity reachable.</h2><p>We create space for relationships, ideas, and resources to meet in ways that open new possibilities.</p></article>
+<article><span class="principle-icon"><SiteIcon icon={Plant01Icon} size={22} /></span><span>03 / GROW</span><h2>Move forward together.</h2><p>We believe progress is stronger when people share responsibility, learn from one another, and keep showing up.</p></article>
 </section>
-<section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect.</p><a class="button" href="/get-involved">Get involved ↗</a></section>
+<section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect.</p><a class="button" href="/get-involved">Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></section>
 </main>
 <SiteFooter />
 </div>

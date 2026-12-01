@@ -62,27 +62,36 @@ if (!reducedMotion) {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // The headline is visible in CSS from the first paint. Motion only adds a
-  // small entrance; it is never responsible for revealing essential content.
-  const heroTitle = document.querySelector<HTMLElement>(".gc-hero h1");
-  if (heroTitle) {
-    gsap.from(heroTitle.querySelectorAll(".gc-letter"), {
-      yPercent: 28,
-      rotate: 2,
-      stagger: 0.018,
-      duration: 0.7,
-      ease: "power3.out",
-      clearProps: "transform",
-    });
+  const hero = document.querySelector<HTMLElement>(".gc-hero");
+  if (hero) {
+    const heroTitle = hero.querySelector<HTMLElement>("h1");
+    // The headline is visible in CSS from the first paint. Motion only adds a
+    // small entrance; it is never responsible for revealing essential content.
+    if (heroTitle) {
+      gsap.from(heroTitle.querySelectorAll(".gc-letter"), {
+        yPercent: 28,
+        rotate: 2,
+        stagger: 0.018,
+        duration: 0.7,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    }
+    const heroCopy = hero.querySelectorAll(".origin-eyebrow, .origin-hero-sub, .origin-hero-actions");
+    if (heroCopy.length) {
+      gsap.from(heroCopy, {
+        y: 16,
+        stagger: 0.12,
+        duration: 0.65,
+        ease: "power2.out",
+        clearProps: "transform",
+      });
+    }
+    const heroImage = hero.querySelector(".gc-hero-media img");
+    if (heroImage) {
+      gsap.from(heroImage, { scale: 1.08, duration: 1.4, ease: "power2.out", clearProps: "transform" });
+    }
   }
-  gsap.from(".gc-hero .origin-eyebrow, .gc-hero .origin-hero-sub, .gc-hero .origin-hero-actions", {
-    y: 16,
-    stagger: 0.12,
-    duration: 0.65,
-    ease: "power2.out",
-    clearProps: "transform",
-  });
-  gsap.from(".gc-hero-media img", { scale: 1.08, duration: 1.4, ease: "power2.out", clearProps: "transform" });
 
   const statement = document.querySelector<HTMLElement>(".gc-animated-statement");
   const title = statement?.querySelector<HTMLElement>("[data-animated-words]");

@@ -1,0 +1,40 @@
+---
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+
+interface Props {
+  icon: typeof ArrowRight02Icon;
+  size?: number;
+  class?: string;
+  title?: string;
+}
+
+const { icon, size = 20, class: className, title } = Astro.props;
+const escapeAttribute = (value: string) =>
+  value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const iconMarkup = icon
+  .map(([tag, attributes]) => {
+    const serialized = Object.entries(attributes)
+      .filter(([name]) => name !== "key")
+      .map(([name, value]) => {
+        const attribute = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+        return `${attribute}="${escapeAttribute(String(value))}"`;
+      })
+      .join(" ");
+    return `<${tag}${serialized ? ` ${serialized}` : ""} />`;
+  })
+  .join("");
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  class={className}
+  aria-hidden={title ? undefined : "true"}
+  role={title ? "img" : undefined}
+  focusable="false"
+>
+  {title && <title>{title}</title>}
+  <Fragment set:html={iconMarkup} />
+</svg>

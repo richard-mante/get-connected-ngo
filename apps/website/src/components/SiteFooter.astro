@@ -1,4 +1,7 @@
 ---
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import SiteIcon from "./SiteIcon.astro";
+
 interface Props {
   footerText?: string;
 }
@@ -15,6 +18,6 @@ const { footerText = "Your network is your net worth." } = Astro.props;
       <a href="/privacy">Privacy</a>
       <a href="/contact">Contact</a>
     </nav>
-    <a href="/">Back to home ↑</a>
+    <a href="/">Back to home <SiteIcon icon={ArrowUpRight01Icon} size={15} /></a>
   </div>
 </footer>

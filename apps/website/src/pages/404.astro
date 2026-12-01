@@ -2,11 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteIcon from "../components/SiteIcon.astro";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 ---
 <BaseLayout title="Page not found — Get Connected">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader />
-<main class="story-page"><div class="story-not-found"><p class="kicker">GET CONNECTED / 404</p><h1>Some paths end.<br/><em>Let's find another.</em></h1><p>The page you're looking for isn't here, but there's always a way to reconnect.</p><a class="button" href="/">Return to Get Connected ↗</a></div></main>
+<main class="story-page"><div class="story-not-found"><p class="kicker">GET CONNECTED / 404</p><h1>Some paths end.<br/><em>Let's find another.</em></h1><p>The page you're looking for isn't here, but there's always a way to reconnect.</p><a class="button" href="/">Return to Get Connected <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></div></main>
 <SiteFooter />
 </div>
 </BaseLayout>

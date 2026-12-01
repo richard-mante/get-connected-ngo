@@ -65,7 +65,7 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .dashboard-welcome small, .dashboard-section-title small, .dashboard-bottom small { color: var(--gc-admin-blue); font-size: .62rem; font-weight: 700; letter-spacing: .15em; }
 .dashboard-welcome h1 { margin: .75rem 0; }
 .dashboard-welcome p { max-width: 700px; }
-.dashboard-highlight { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; padding: 1.5rem; border: 1px solid #d3e6f2; border-radius: 1.2rem; background: linear-gradient(115deg,#eaf5fc,#f7fbfe); }
+.dashboard-highlight { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; padding: 1.5rem; border: 1px solid #d3e6f2; border-radius: 1.2rem; background: var(--gc-admin-soft); }
 .dashboard-highlight>div { display: flex; align-items: flex-start; gap: 1rem; }
 .dashboard-highlight-icon, .dashboard-tool-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; border-radius: .9rem; background: #fff; color: var(--gc-admin-blue); }
 .dashboard-highlight strong { font: 600 1rem var(--gc-admin-display); }
@@ -296,4 +296,56 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .media-preview { height: 105px; }
   .detail-actions { flex-direction: column; }
   .detail-actions>* { width: 100%; }
+}
+
+* { border-radius: 0 !important; }
+.admin-nav-link { min-height: 46px; }
+.admin-nav-link.active { box-shadow: inset 3px 0 var(--gc-admin-yellow); }
+.admin-topbar { border-bottom-color: #d3e1e9; }
+.dashboard-highlight { border-color: #cfe2ef; }
+.dashboard-tool,
+.dashboard-bottom>div,
+.content-table,
+.editor-card,
+.editor-sidebar section,
+.upload-panel,
+.media-item,
+.media-details,
+.enquiry-detail,
+.enquiry-item,
+.toolbar,
+.site-content-group,
+.site-content-side section {
+  box-shadow: 0 1px 2px #062f5008;
+}
+.dashboard-tool:hover,
+.media-item:hover:not(:disabled) {
+  box-shadow: 0 8px 20px #062f5010;
+}
+.content-list-tools input:focus,
+.content-list-tools select:focus,
+.toolbar input:focus,
+.toolbar select:focus,
+.media-tools input:focus,
+.media-tools select:focus,
+.field-label input:focus,
+.field-label textarea:focus,
+.field-label select:focus,
+.enquiry-detail select:focus,
+.enquiry-detail textarea:focus {
+  outline: 3px solid #0879c920;
+  border-color: var(--gc-admin-blue);
+}
+.dashboard-tool:focus-visible,
+.content-table-row:focus-visible,
+.media-item:focus-visible,
+.admin-nav-link:focus-visible {
+  outline: 3px solid var(--gc-admin-yellow);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .admin-sidebar { padding-bottom: .7rem; }
+  .admin-sidebar nav { scrollbar-width: thin; }
+  .admin-nav-link { min-height: 42px; }
+  .admin-brand-caption { letter-spacing: .14em; }
 }

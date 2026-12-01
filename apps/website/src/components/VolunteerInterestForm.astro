@@ -1,4 +1,7 @@
 ---
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import SiteIcon from "./SiteIcon.astro";
+
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 ---
@@ -15,7 +18,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
   {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <label class="volunteer-consent"><input name="consent" type="checkbox" required/> I agree that Get Connected may use these details to follow up about volunteering. Read the <a href="/privacy">privacy notice</a>.</label>
   <label class="volunteer-trap" aria-hidden="true">Leave this field empty <input name="website" tabindex="-1" autocomplete="off"/></label>
-  <button class="button" type="submit">Send volunteer interest ↗</button>
+  <button class="button" type="submit">Send volunteer interest <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
   <p data-volunteer-feedback role="status" aria-live="polite"></p>
 </form>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -33,4 +36,3 @@ document.querySelectorAll<HTMLFormElement>("[data-volunteer-form]").forEach(form
  });
 });
 </script>
-

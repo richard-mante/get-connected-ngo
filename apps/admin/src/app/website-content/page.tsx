@@ -1,5 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import {MediaGallery,type MediaItem} from "../../components/MediaGallery";
 const API=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type HomeContent=Record<string,string>;
@@ -36,7 +38,7 @@ export default function WebsiteContentPage(){
  {imageFields.filter(image=>group.title==="Hero section"?image.key==="heroImageId":group.title==="What we do"?image.key!=="heroImageId":false).map(image=><div className="site-image-field" key={image.key}><div><strong>{image.label}</strong><small>{home[image.key]?"Selected from the public media gallery":"Using the current website fallback image"}</small></div>{home[image.key]&&<img src={imageUrl(home[image.key])} alt={home[image.altKey]??""}/>}<button type="button" onClick={()=>setPicker(image.key)}>Choose from media gallery</button>{home[image.key]&&<button type="button" className="secondary" onClick={()=>set(image.key,"")}>Use fallback</button>}</div>)}
  </div></section>)}
  <div className="site-content-footer"><button type="button" onClick={()=>void save()} disabled={saving}>{saving?"Saving…":"Save homepage content"}</button><span>Changes are stored in the CMS and read by the public homepage.</span></div>
- </div><aside className="site-content-side"><section><h2>What this edits</h2><p>Homepage headings, descriptions, featured work cards, statement, stories/events headings, and the closing call to action.</p><p>This does not create new pages or change the site structure.</p></section><section><h2>Images</h2><p>Choose images from the media gallery. Only public assets can be used on the website.</p><a href="/media">Open full media gallery ↗</a></section><section><h2>Publishing</h2><p>Saving updates the content settings. Story, program and event cards are still populated automatically from published CMS content.</p></section></aside></div>}
+ </div><aside className="site-content-side"><section><h2>What this edits</h2><p>Homepage headings, descriptions, featured work cards, statement, stories/events headings, and the closing call to action.</p><p>This does not create new pages or change the site structure.</p></section><section><h2>Images</h2><p>Choose images from the media gallery. Only public assets can be used on the website.</p><a href="/media">Open full media gallery <HugeiconsIcon icon={ArrowUpRight01Icon} size={15} strokeWidth={1.7} /></a></section><section><h2>Publishing</h2><p>Saving updates the content settings. Story, program and event cards are still populated automatically from published CMS content.</p></section></aside></div>}
  {picker&&<div className="site-picker-overlay" role="dialog" aria-modal="true" aria-label="Choose a public image"><div className="site-picker-panel"><button type="button" className="picker-close" onClick={()=>setPicker(null)}>Close ×</button><MediaGallery publicOnly onSelect={item=>chooseImage(picker,item)}/></div></div>}
  </section></main>;
 }

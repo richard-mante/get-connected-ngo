@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Image01Icon } from "@hugeicons/core-free-icons";
+import { Cancel01Icon, GridViewIcon, Image01Icon, ListViewIcon, Refresh01Icon, Upload04Icon } from "@hugeicons/core-free-icons";
 
 const API_BASE=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 export type MediaItem = {
@@ -60,17 +60,17 @@ export function MediaGallery({items,onSelect,publicOnly=false}:Props){
  };
  return <section className="media-library">
   <header className="media-header"><div><small>ASSETS / LIBRARY</small><h1>{publicOnly?"Choose an image":"Media library"}</h1><p>{publicOnly?"Select a public image to insert into this story.":"Manage approved images and files reused across the website."}</p></div>
-   {!publicOnly&&<label className="upload-label">Upload media<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf" onChange={e=>{const selected=e.target.files?.[0]??null;setFile(selected);setAlt("");setUploadError("");}} /></label>}
+   {!publicOnly&&<label className="upload-label"><HugeiconsIcon icon={Upload04Icon} size={16} strokeWidth={1.7} />Upload media<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,application/pdf" onChange={e=>{const selected=e.target.files?.[0]??null;setFile(selected);setAlt("");setUploadError("");}} /></label>}
   </header>
   {file&&!publicOnly&&<div className="upload-panel"><strong>{file.name}</strong><small>{Math.ceil(file.size/1024)} KB · {file.type}</small>
    {file.type.startsWith("image/")&&<label className="field-label">Alt text{visibility==="public"?" (required)":" (recommended)"}<input value={alt} onChange={e=>setAlt(e.target.value)} maxLength={300} placeholder="Describe the meaningful content of the image"/></label>}
    <label className="field-label">Caption<input value={caption} onChange={e=>setCaption(e.target.value)} maxLength={500} placeholder="Optional caption"/></label>
    <label className="field-label">Visibility<select value={visibility} onChange={e=>setVisibility(e.target.value as "private"|"public")}><option value="private">Private — admin only</option><option value="public">Public — usable on website</option></select></label>
-   <div className="upload-actions"><button type="button" disabled={uploading||!file||(visibility==="public"&&file.type.startsWith("image/")&&!alt.trim())} onClick={()=>void submitUpload()}>{uploading?"Uploading…":"Upload to media library"}</button><button type="button" className="secondary" disabled={uploading} onClick={()=>setFile(null)}>Cancel</button></div>
+   <div className="upload-actions"><button type="button" disabled={uploading||!file||(visibility==="public"&&file.type.startsWith("image/")&&!alt.trim())} onClick={()=>void submitUpload()}><HugeiconsIcon icon={Upload04Icon} size={16} strokeWidth={1.7} />{uploading?"Uploading…":"Upload to media library"}</button><button type="button" className="secondary" disabled={uploading} onClick={()=>setFile(null)}><HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={1.7} />Cancel</button></div>
   </div>}
   {uploadError&&<p className="media-error" role="alert">{uploadError}</p>}
-  {error&&<div className="media-error" role="alert"><p>{error}</p><button type="button" onClick={()=>void refresh()}>Try again</button></div>}
-  <div className="media-tools"><input aria-label="Search media" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search files, captions or alt text…"/><select aria-label="Filter media type" value={kind} onChange={e=>setKind(e.target.value)}><option value="all">All media</option><option value="images">Images</option><option value="video">Videos</option><option value="pdf">PDFs</option></select><div className="view-toggle"><button type="button" aria-pressed={view==="grid"} onClick={()=>setView("grid")}>Grid</button><button type="button" aria-pressed={view==="list"} onClick={()=>setView("list")}>List</button></div></div>
+  {error&&<div className="media-error" role="alert"><p>{error}</p><button type="button" onClick={()=>void refresh()}><HugeiconsIcon icon={Refresh01Icon} size={16} strokeWidth={1.7} />Try again</button></div>}
+  <div className="media-tools"><input aria-label="Search media" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search files, captions or alt text…"/><select aria-label="Filter media type" value={kind} onChange={e=>setKind(e.target.value)}><option value="all">All media</option><option value="images">Images</option><option value="video">Videos</option><option value="pdf">PDFs</option></select><div className="view-toggle"><button type="button" aria-label="Grid view" title="Grid view" aria-pressed={view==="grid"} onClick={()=>setView("grid")}><HugeiconsIcon icon={GridViewIcon} size={17} strokeWidth={1.7} /></button><button type="button" aria-label="List view" title="List view" aria-pressed={view==="list"} onClick={()=>setView("list")}><HugeiconsIcon icon={ListViewIcon} size={17} strokeWidth={1.7} /></button></div></div>
   {loading?<div className="media-empty"><h2>Loading media…</h2></div>:filtered.length?<div className={view==="grid"?"media-grid":"media-list"}>{filtered.map(item=>{
    const disabled=publicOnly&&item.visibility!=="public";
    return <button className="media-item" key={item.id} type="button" disabled={disabled} onClick={()=>{if(onSelect)onSelect(item);else{setSelected(item);setEditAlt(item.alt??"");setEditCaption(item.caption??"");setEditVisibility(item.visibility);setUploadError("");}}} title={disabled?"Private media cannot be inserted into public content":item.filename}>
@@ -82,7 +82,7 @@ export function MediaGallery({items,onSelect,publicOnly=false}:Props){
    {selected.contentType.startsWith("image/")&&<label className="field-label">Alt text<input value={editAlt} onChange={e=>setEditAlt(e.target.value)} maxLength={300}/></label>}
    <label className="field-label">Caption<input value={editCaption} onChange={e=>setEditCaption(e.target.value)} maxLength={500}/></label>
    <label className="field-label">Visibility<select value={editVisibility} onChange={e=>setEditVisibility(e.target.value as "private"|"public")}><option value="private">Private — admin only</option><option value="public">Public — website asset</option></select></label>
-   <div className="media-detail-actions"><button type="button" disabled={savingMetadata||(selected.contentType.startsWith("image/")&&editVisibility==="public"&&!editAlt.trim())} onClick={()=>void saveMetadata()}>{savingMetadata?"Working…":"Save details"}</button><button type="button" className="delete-media" disabled={savingMetadata} onClick={()=>void deleteSelected()}>Delete media</button><button type="button" className="secondary" disabled={savingMetadata} onClick={()=>setSelected(null)}>Close</button></div>
+   <div className="media-detail-actions"><button type="button" disabled={savingMetadata||(selected.contentType.startsWith("image/")&&editVisibility==="public"&&!editAlt.trim())} onClick={()=>void saveMetadata()}><HugeiconsIcon icon={Upload04Icon} size={16} strokeWidth={1.7} />{savingMetadata?"Working…":"Save details"}</button><button type="button" className="delete-media" disabled={savingMetadata} onClick={()=>void deleteSelected()}>Delete media</button><button type="button" className="secondary" disabled={savingMetadata} onClick={()=>setSelected(null)}><HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={1.7} />Close</button></div>
   </section>}
  </section>;
 }
