@@ -448,3 +448,6 @@
   .gc-editorial .gc-motion-ready .gc-animated-emblem{opacity:1;transform:none;filter:none}
 }
 \n/* Brand logo sizing */\n.gc-editorial .origin-brand-logo{display:block;width:clamp(105px,12vw,145px);height:auto;max-height:76px;object-fit:contain}\n@media(max-width:760px){.gc-editorial .origin-brand-logo{width:100px;max-height:58px}}\n\n.gc-editorial .origin-footer-logo{width:clamp(110px,13vw,155px);max-height:84px}\n.gc-editorial .origin-header.scrolled .origin-brand-logo{width:clamp(95px,10vw,125px);max-height:64px}\n@media(max-width:760px){.gc-editorial .origin-header.scrolled .origin-brand-logo{width:90px;max-height:55px}.gc-editorial .origin-footer-logo{width:125px}}\n
+/* Shared logo sizing for public inner pages */
+.brand-logo{display:block;width:clamp(120px,14vw,160px);height:auto;max-height:64px;object-fit:contain}
+@media(max-width:700px){.brand-logo{width:112px;max-height:58px}}
