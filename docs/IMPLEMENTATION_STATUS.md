@@ -15,7 +15,7 @@
 - Organization settings editor and protected D1 API for approved organization name, contact channels, social URLs, footer text, default SEO metadata, and structured homepage content; public SEO defaults, contact page, and homepage content use these settings.
 - D1 migrations added for organization settings, structured content metadata, and enquiry rate-limit storage.
 - Enquiry endpoint includes honeypot, server-side Turnstile verification (fails closed in production if the secret is absent), and D1-backed hashed-client rate limiting. Production sitekey/secret still require Cloudflare configuration.
-- GitHub Actions checks for workspace checks, static checks, and builds; workflow is configured for both main and development branches.
+- GitHub Actions checks for workspace checks, static checks, and builds; workflow is configured for the `main` branch.
 - Product scope and release acceptance checklist documented in [LAUNCH_SCOPE.md](./LAUNCH_SCOPE.md). Sponsorships are explicitly excluded from this release.
 
 ## Not yet end-to-end / launch blockers
