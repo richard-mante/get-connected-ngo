@@ -570,3 +570,11 @@
  .gc-inner-page .story-header h1{font-size:clamp(3rem,12vw,5rem)}
  .gc-inner-page .join-inner{padding:28px 20px}
 }
+
+/* Keep the editable statement responsive without clipping its final line */
+.gc-editorial .gc-animated-title{font-size:clamp(3rem,7.5vw,8rem);line-height:1.08}
+.gc-editorial .gc-animated-line{white-space:normal;flex-wrap:wrap;max-width:100%;min-width:0}
+@media(max-width:760px){
+ .gc-editorial .gc-animated-title{font-size:clamp(2.4rem,8.8vw,4rem);line-height:1.12}
+ .gc-editorial .gc-animated-line{white-space:normal}
+}
