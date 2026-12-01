@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "get-connected-website",
   "main": "./dist/_worker.js/index.js",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2025-02-14",
   "compatibility_flags": ["nodejs_compat"],
 
   "assets": {
