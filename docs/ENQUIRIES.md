@@ -27,11 +27,11 @@ Enquiry handling is a core launch feature of Get Connected, not a later add-on.
 - The platform does not send emails or provide email notifications. The mailto action opens the staff member's own email client.
 
 ## Production safeguards required before launch
-- Keep the hidden honeypot and D1-backed limit of five submissions per hashed client key per ten-minute window. Turnstile is intentionally disabled for now.
+- Keep the hidden honeypot and D1-backed limit of five submissions per hashed client key per ten-minute window. Turnstile is optional: it is inactive unless both the public site key and Worker secret are configured; when enabled, the API verifies the challenge token.
 - Add privacy/retention policy and a deletion/retention process for enquiries.
 - Ensure backups and access controls cover enquiry data.
 - Test public submission → D1 persistence → admin inbox → status/note update → reply handoff.
 - Confirm the organization's public contact details and privacy notice with Get Connected.
 
 ## Current implementation note
-The main branch contains the public homepage form, Worker submission endpoint, D1 migration and Drizzle table, protected admin list/status/note API, and admin inbox UI with reply-by-email handoff. This is implemented in source, not a verified production workflow. The honeypot and D1 rate limit remain enabled; Turnstile is disabled for now. Privacy/retention approval and live Cloudflare validation remain outstanding.
+The main branch contains the public homepage form, Worker submission endpoint, D1 migration and Drizzle table, protected admin list/status/note API, and admin inbox UI with reply-by-email handoff. This is implemented in source, not a verified production workflow. The honeypot and D1 rate limit remain enabled. Turnstile verification is implemented and remains opt-in until the public site key and Worker secret are configured together. Privacy/retention approval and live Cloudflare validation remain outstanding.
