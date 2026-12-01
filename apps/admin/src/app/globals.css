@@ -33,7 +33,7 @@ button { cursor: pointer; }
 .admin-nav-link { display: flex; align-items: center; gap: .75rem; min-height: 43px; padding: .65rem .75rem; border-radius: .75rem; color: #c2d9e8; font-size: .78rem; font-weight: 600; transition: background .18s, color .18s; }
 .admin-nav-link>span { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: .6rem; background: #ffffff0b; color: #9bc9e5; }
 .admin-nav-link:hover, .admin-nav-link:focus-visible { background: #ffffff12; color: #fff; }
-.admin-nav-link.overview-link { background: #ffffff14; color: #fff; }
+.admin-nav-link.active { background: #ffffff14; color: #fff; }
 .admin-nav-link.overview-link>span { background: #0879c9; color: #fff; }
 .admin-sidebar-footer { margin-top: auto; padding: 1.1rem .65rem .2rem; border-top: 1px solid #ffffff20; color: #d2e5f1; font-size: .7rem; }
 .admin-sidebar-footer small { display: block; margin: .3rem 0 0 1rem; color: #83abc5; font-size: .62rem; }
