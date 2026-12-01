@@ -21,7 +21,7 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <main>
 <section class="origin-hero gc-hero">
 <div class="origin-hero-inner gc-hero-inner"><p class="origin-eyebrow"><span></span> {home.heroEyebrow}</p>
-<h1 data-hero data-letter-reveal>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
+<h1 data-hero data-letter-reveal aria-label={home.heroTitleLine + " " + home.heroTitleEmphasis}>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
 <p class="origin-hero-sub">{home.heroDescription}</p>
 <div class="origin-hero-actions"><a class="origin-pill-button" href="/programs">{home.heroPrimaryLinkText} <span>↗</span></a><a class="origin-plain-link" href="/about">{home.heroSecondaryLinkText} <span>→</span></a></div></div>
 <div class="origin-hero-media gc-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=90"} alt={home.heroImageAlt} fetchpriority="high"/><div class="origin-image-caption"><span>{home.heroPhotoNoteTop}</span><strong>{home.heroPhotoNoteBottom}</strong></div></div>
