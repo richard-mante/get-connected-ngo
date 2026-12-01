@@ -4,6 +4,7 @@ import {presignR2Put} from "./s3-signing";
 type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
 const mimeExt:Record<string,string>={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","application/pdf":"pdf"};
 const maxUpload=20*1024*1024;
+async function homepageReferences(env:Env,id:string){const row=await env.DB.prepare("SELECT value FROM organization_settings WHERE key='homeContent' LIMIT 1").first<{value:string}>();if(!row)return false;try{const home=JSON.parse(row.value) as Record<string,unknown>;return ["heroImageId","workCard1ImageId","workCard2ImageId"].some(key=>home[key]===id);}catch{return false;}}
 function safeFilename(name:string){return name.replace(/[^a-zA-Z0-9._ -]/g,"_").slice(0,180)||"upload";}
 async function readJson(request:Request){try{return await request.json() as unknown;}catch{return null;}}
 export async function handleMediaRoute(request:Request,env:Env,cors:Record<string,string>,authenticate:Auth):Promise<Response|null>{
@@ -35,6 +36,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
     const visibility=typeof fields.visibility==="string"?fields.visibility:record.visibility;
     if(visibility!=="private"&&visibility!=="public")return fail("Invalid visibility",400);
     if(record.content_type.startsWith("image/")&&visibility==="public"&&!alt)return fail("Add alt text before publishing an image",400);
+    if(visibility==="private"&&await homepageReferences(env,editMedia[1]))return fail("This image is selected on the homepage. Choose a different image in Website content before making it private.",409);
     const now=Math.floor(Date.now()/1000);
     await env.DB.prepare("UPDATE media SET alt=?,caption=?,visibility=?,updated_at=? WHERE id=?").bind(alt||null,caption||null,visibility,now,editMedia[1]).run();
     return json({item:{id:editMedia[1],alt:alt||null,caption:caption||null,visibility,updatedAt:now}},200,cors);
@@ -44,6 +46,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
     if(!record)return fail("Media not found",404);
     const referenced=await env.DB.prepare("SELECT id FROM content WHERE body LIKE ? LIMIT 1").bind(`%/media/${editMedia[1]}%`).first();
     if(referenced)return fail("This media is referenced by content. Remove it from the story before deleting.",409);
+    if(await homepageReferences(env,editMedia[1]))return fail("This image is selected on the homepage. Choose a different image in Website content before deleting it.",409);
     await env.MEDIA.delete(record.object_key);
     await env.DB.prepare("DELETE FROM media WHERE id=?").bind(editMedia[1]).run();
     return new Response(null,{status:204,headers:cors});
