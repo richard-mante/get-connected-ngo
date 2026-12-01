@@ -348,8 +348,8 @@
 .gc-editorial .origin-footer>div{border-color:var(--gc-line);color:var(--gc-ink-soft)}
 .gc-editorial .origin-footer>div a{color:var(--gc-sea)}
 .gc-editorial .gc-letter{display:inline-block;will-change:transform,opacity;white-space:pre}
-.gc-editorial .gc-hero-inner .gc-letter{opacity:0}
-.gc-editorial .gc-statement-title .gc-letter{opacity:0}
+.gc-editorial .gc-hero-inner .gc-letter{opacity:1}
+.gc-editorial .gc-statement-title .gc-letter{opacity:1}
 .gc-editorial .gc-hero-melt{height:0}
 .gc-editorial :focus-visible{outline:3px solid var(--gc-aqua);outline-offset:4px}
 @media(max-width:760px){
