@@ -389,3 +389,11 @@
 @media(prefers-reduced-motion:reduce){
   .gc-editorial .gc-letter{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* Fine adjustments for the supplied editorial motion language */
+.gc-editorial h2 em,.gc-editorial h3 em{color:var(--gc-blue)}
+@media(max-width:700px){
+  .gc-editorial .origin-nav.open{background:var(--gc-paper);color:var(--gc-ink)}
+  .gc-editorial .origin-nav.open .origin-nav-dropdown{background:transparent}
+  .gc-editorial .origin-nav.open .origin-nav-dropdown a{color:var(--gc-ink-soft)}
+}
