@@ -2,3 +2,24 @@
 
 /* Public CMS story pages */
 .stories-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-top:3rem}.stories-heading h2{font:500 clamp(2.8rem,5.5vw,5.7rem)/1.12 var(--heading);letter-spacing:-.075em;color:var(--deep);margin:0}.stories-heading h2 em{font-style:normal;color:var(--blue)}.stories-heading p{max-width:360px;margin:1.2rem 0 0;color:var(--muted);line-height:1.8}.latest-stories{margin-top:3rem;border-top:1px solid var(--line)}.latest-story{display:grid;grid-template-columns:50px minmax(0,1fr) 44px;gap:18px;align-items:center;padding:1.8rem 0;border-bottom:1px solid var(--line)}.story-number{align-self:start;padding-top:4px;color:#8db9c2;font-size:.75rem}.latest-story small{color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.08em}.latest-story h3{font:500 clamp(1.35rem,2.5vw,2.2rem) var(--heading);letter-spacing:-.05em;color:var(--deep);margin:.5rem 0}.latest-story h3 a:hover{color:var(--blue)}.latest-story p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7;max-width:650px}.stories-empty{margin-top:3rem;padding:2rem;background:#eaf6f8;border:1px solid var(--line)}.stories-empty p{color:var(--muted);line-height:1.8}.stories-empty .text-link{display:inline-block}.story-page{padding:clamp(8rem,14vh,11rem) var(--pad) 6rem;min-height:65vh}.story-back{display:inline-block;color:var(--sea);font-size:.8rem;font-weight:600;margin-bottom:2.5rem}.story-header{max-width:900px;margin:0 auto 3.5rem}.story-header .eyebrow{margin-bottom:1.5rem}.story-header h1{font:500 clamp(2.8rem,6.5vw,6rem)/1.1 var(--heading);letter-spacing:-.075em;color:var(--deep);margin:0 0 1.5rem}.story-header .story-summary{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.8;color:var(--muted);max-width:700px}.story-header time{display:block;color:#8a9ea6;font-size:.75rem;margin-top:1.5rem}.rich-content{max-width:760px;margin:0 auto;color:#365563;font-size:1.05rem;line-height:1.9;overflow-wrap:anywhere}.rich-content p{margin:0 0 1.4em}.rich-content h1,.rich-content h2,.rich-content h3,.rich-content h4{font-family:var(--heading);color:var(--deep);letter-spacing:-.05em;line-height:1.25;margin:1.8em 0 .7em}.rich-content h2{font-size:2.2rem}.rich-content h3{font-size:1.6rem}.rich-content ul,.rich-content ol{padding-left:1.5em;margin:0 0 1.5em}.rich-content blockquote{border-left:3px solid var(--blue);padding:.4em 0 .4em 1.2em;margin:1.5em 0;color:var(--sea)}.rich-content img{width:auto;max-width:100%;height:auto;margin:2rem auto;border-radius:3px}.rich-content a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}.rich-content hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}.story-not-found{max-width:700px;margin:4rem auto;text-align:center}.story-not-found h1{font:500 clamp(2.5rem,6vw,4rem) var(--heading);color:var(--deep)}.story-not-found p{color:var(--muted);line-height:1.8}@media(max-width:760px){.stories-heading{display:block;margin-top:2.5rem}.stories-heading .text-link{display:inline-block;margin-top:1.5rem}.latest-story{grid-template-columns:28px minmax(0,1fr) 38px;gap:10px;padding:1.4rem 0}.latest-story p{font-size:.82rem}.story-page{padding-top:7rem}.story-header{margin-bottom:2.5rem}.story-header h1{font-size:clamp(2.7rem,10vw,4.5rem)}.rich-content{font-size:1rem}.rich-content h2{font-size:1.8rem}}
+
+
+/* Motion details: responsive, lightweight, and reduced-motion aware */
+.text-link{position:relative;display:inline-block}
+.text-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.text-link:hover::after,.text-link:focus-visible::after{transform:scaleX(1)}
+.header-cta,.button,.round,.menu{will-change:transform}
+.work-card:hover .round,.work-card:focus-within .round{background:var(--sea);color:#fff;transform:rotate(45deg)}
+.work-image,.hero-photo{background:var(--mist)}
+.scroll-cue span{transform-origin:left;animation:cue-travel 2.4s ease-in-out infinite}
+@keyframes cue-travel{0%,100%{transform:scaleX(.45);opacity:.55}50%{transform:scaleX(1);opacity:1}}
+.menu i{transition:transform .25s ease,opacity .2s ease}
+.menu[aria-expanded="true"] i:first-child{transform:translateY(3px) rotate(45deg)}
+.menu[aria-expanded="true"] i:last-child{transform:translateY(-3px) rotate(-45deg)}
+.nav a{transition:color .2s,opacity .2s,transform .2s}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+ .scroll-cue span{animation:none}
+ .text-link::after{transition:none}
+ .menu i{transition:none}
+}
