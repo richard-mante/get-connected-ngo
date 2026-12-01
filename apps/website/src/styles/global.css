@@ -320,3 +320,10 @@ h1, h2, h3 { text-wrap: balance; }
 .about-join>p:not(.kicker){max-width:600px;color:#c7dce9}
 .about-join .button{margin-top:.6rem}
 @media(max-width:760px){.about-principles{grid-template-columns:1fr;gap:.8rem;margin:2rem 0 3rem}.about-principles h2{margin:1.2rem 0 .7rem}.about-join{padding:1.5rem;border-radius:1rem}}
+
+
+.enquiry-form{max-width:48rem;margin-top:2rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid #dce8ef;border-radius:1.25rem;background:#fff;box-shadow:0 18px 50px #0a2f4108}
+.enquiry-form input:focus,.enquiry-form textarea:focus,.volunteer-form input:focus,.volunteer-form textarea:focus{outline:3px solid #0879c920;border-color:var(--gc-blue);background:#fff}
+.volunteer-form{max-width:46rem;margin-top:2rem}
+.volunteer-form input:not([type="checkbox"]),.volunteer-form textarea{transition:border-color .18s,box-shadow .18s,background .18s}
+.volunteer-form input::placeholder,.volunteer-form textarea::placeholder{color:#9aabb2}
