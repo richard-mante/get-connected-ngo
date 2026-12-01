@@ -33,7 +33,7 @@
 - Homepage program concepts, stock photography, and provisional copy must be confirmed/replaced with official NGO information before publication.
 
 ## Environment setup still required
-- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY as Worker secrets.
+- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in local `apps/api/.env` or the uncommitted `wrangler.jsonc` `vars` configuration; no Wrangler secret commands are used.
 - Create the D1 database and R2 bucket; replace the D1 ID and verify bucket names.
 - Set NEXT_PUBLIC_API_BASE_URL for admin and PUBLIC_API_BASE_URL for the Astro website; set `PUBLIC_TURNSTILE_SITE_KEY` for the website build and `TURNSTILE_SECRET_KEY` as a Worker secret.
 - Apply migrations, deploy API, deploy website, configure Access for the deployed admin/API, then test an actual admin login and public story publication.
