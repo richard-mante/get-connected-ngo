@@ -43,7 +43,14 @@ pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected
 pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote
 ```
 
-Apply all numbered migrations in order, from `0000_initial.sql` through `0006_enquiry_rate_limits.sql` (including the media visibility, enquiries, settings, content metadata, and rate-limit migrations). Use `--local` for local development and `--remote` for the configured Cloudflare database. The Drizzle schema reflects the final table structure.\n\nSet the R2 S3 API credentials as Worker secrets before deployment:\n\n```bash\npnpm --filter @get-connected/api exec wrangler secret put R2_ACCESS_KEY_ID\npnpm --filter @get-connected/api exec wrangler secret put R2_SECRET_ACCESS_KEY\n```
+Apply all numbered migrations in order, from `0000_initial.sql` through `0006_enquiry_rate_limits.sql` (including the media visibility, enquiries, settings, content metadata, and rate-limit migrations). Use `--local` for local development and `--remote` for the configured Cloudflare database. The Drizzle schema reflects the final table structure.
+
+Set the R2 S3 API credentials as Worker secrets before deployment:
+
+```bash
+pnpm --filter @get-connected/api exec wrangler secret put R2_ACCESS_KEY_ID
+pnpm --filter @get-connected/api exec wrangler secret put R2_SECRET_ACCESS_KEY
+```
 
 ## Validation status
 A CI workflow is configured for pushes and pull requests to `development`. Its first runs failed before executing steps because GitHub did not assign a runner; no install, type-check, or build result is available. Cloudflare Access, D1, R2, and domain configuration also require environment-specific setup before end-to-end testing.
