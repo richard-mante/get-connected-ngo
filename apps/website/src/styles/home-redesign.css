@@ -50,7 +50,7 @@
 .gc-redesign .gc-home-feature-index{display:block;margin-bottom:1.25rem;color:#6b8493;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .gc-redesign .gc-home-feature-copy h2{max-width:620px;margin:0 0 1.25rem;font:600 clamp(2.5rem,5vw,5rem)/1.02 var(--gc-display);letter-spacing:-.075em}
 .gc-redesign .gc-home-feature-copy h2 em{color:var(--home-blue);font-style:normal}
-.gc-redesign .gc-home-feature-copy p{max-width:470px;margin:0;color:#607584;font-size:1rem;line-height:1.8}
+.gc-redesign .gc-home-feature-description{max-width:470px;margin:0;color:#607584;font-size:1rem;line-height:1.8}
 .gc-redesign .gc-home-text-link{display:inline-flex;align-items:center;gap:1rem;margin-top:1.8rem;color:var(--home-blue);font-size:.85rem;font-weight:800}
 .gc-redesign .gc-home-text-link span{transition:transform .2s}
 .gc-redesign .gc-home-text-link:hover span{transform:translateX(4px)}
