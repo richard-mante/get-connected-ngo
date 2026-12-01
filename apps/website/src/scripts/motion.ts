@@ -70,9 +70,9 @@ if (!reducedMotion) {
   hero
     .from(".gc-hero .origin-eyebrow", { y: 12, opacity: 0, duration: 0.55 })
     .from(".gc-hero h1 .gc-letter", { yPercent: 115, rotate: 5, opacity: 0, stagger: 0.035, duration: 0.82, ease: "power3.out" }, "-=0.15")
-    .from(".gc-hero-sub", { y: 18, opacity: 0, duration: 0.55 }, "-=0.35")
+    .from(".origin-hero-sub", { y: 18, opacity: 0, duration: 0.55 }, "-=0.35")
     .from(".gc-hero-actions > *", { y: 12, opacity: 0, stagger: 0.1, duration: 0.45 }, "-=0.25")
-    .from(".gc-hero-bottom", { y: 12, opacity: 0, duration: 0.5 }, "-=0.2")
+    .from(".origin-hero-bottom", { y: 12, opacity: 0, duration: 0.5 }, "-=0.2")
     .from(".gc-hero-media img", { scale: 1.12, duration: 2.1, ease: "power2.out" }, 0);
 
   gsap.to(".gc-hero-media img", {
@@ -101,7 +101,7 @@ if (!reducedMotion) {
     });
   }
 
-  gsap.utils.toArray<HTMLElement>(".reveal:not([data-letter-reveal])").forEach((element) => {
+  gsap.utils.toArray<HTMLElement>(".reveal:not([data-letter-reveal]):not(.origin-story-item)").forEach((element) => {
     gsap.from(element, {
       y: 30,
       opacity: 0,
