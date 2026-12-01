@@ -327,3 +327,6 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .settings-save-row { align-items: stretch; flex-direction: column; }
   .settings-save-row button { width: 100%; }
 }
+
+.event-meta-card { display: grid; gap: 1rem; padding: 1.2rem; border: 1px solid var(--gc-admin-line); border-radius: 1rem; background: #f8fbfd; }
+.event-meta-card h2 { margin: 0; font: 600 1rem var(--gc-admin-display); }
