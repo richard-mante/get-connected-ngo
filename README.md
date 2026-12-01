@@ -62,7 +62,7 @@ pnpm build
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
 7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` (and in the website build environment) to the API's public origin.
-9. Apply D1 migrations in order, deploy the API, then build and deploy the Astro website.
+8. Apply D1 migrations in order, deploy the API, then build and deploy the Astro website.
 
 ```bash
 pnpm --filter @get-connected/api deploy
