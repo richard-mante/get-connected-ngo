@@ -127,6 +127,7 @@ if (!reducedMotion) {
       });
     });
     animatedTitle.setAttribute("aria-label", "People grow when we connect");
+    animatedStatement.classList.add("gc-motion-ready");
     if (reducedMotion) {
       animatedStatement.classList.add("is-visible");
     } else {
