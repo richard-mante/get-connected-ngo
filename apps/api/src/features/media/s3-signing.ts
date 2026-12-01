@@ -75,9 +75,10 @@ export async function presignR2Put({
   };
   const canonicalQuery = Object.entries(query)
     .map(([name, value]) => [encode(name), encode(value)] as const)
-    .sort(([nameA, valueA], [nameB, valueB]) =>
-      nameA === nameB ? valueA.localeCompare(valueB) : nameA.localeCompare(nameB),
-    )
+    .sort(([nameA, valueA], [nameB, valueB]) => {
+      const nameOrder = nameA < nameB ? -1 : nameA > nameB ? 1 : 0;
+      return nameOrder || (valueA < valueB ? -1 : valueA > valueB ? 1 : 0);
+    })
     .map(([name, value]) => `${name}=${value}`)
     .join("&");
 
