@@ -51,7 +51,7 @@ pnpm build
 1. Create the D1 database and R2 bucket referenced by `apps/api/wrangler.jsonc`.
 2. Replace the D1 database ID and Cloudflare account ID placeholders; keep the R2 bucket name consistent with the configured bucket.
 3. Configure Cloudflare Access for the admin app and API. Set the Access team issuer, application audience, allowed staff email(s), and allowed CORS origins in Wrangler variables.
-4. Create an R2 S3 API token with object read/write permissions scoped to the media bucket. Add `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets (and local values in `apps/api/.dev.vars`); never commit real credentials.
+4. Create an R2 S3 API token with object read/write permissions scoped to the media bucket. Add `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets (and local values in `apps/api/.dev.vars`); never commit real credentials. For deployment, run `pnpm --filter @get-connected/api exec wrangler secret put R2_ACCESS_KEY_ID` and the same command with `R2_SECRET_ACCESS_KEY`.
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env.local` to the Worker API URL.
 7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` (and in the website build environment) to the API's public origin.
