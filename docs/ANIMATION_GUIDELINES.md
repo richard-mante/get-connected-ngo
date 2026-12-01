@@ -1,29 +1,24 @@
-# Motion Guidelines
+# Public Website Design & Motion
 
-## Design reference
+## Primary reference
+Use [Origin](https://exploreorigin.com/) as the close design reference for Get Connected's public website. Match its page rhythm, navigation treatment, centered hero, product-suite/feature panel, large statement, alternating image-and-copy sections, category cards, story/testimonial area, and strong closing call to action. Adapt content and brand identity for Get Connected; do not copy Origin's logo, copy, or proprietary assets.
 
-Use [Origin](https://exploreorigin.com/) as the primary inspiration for the public website's pacing, visual hierarchy, image-led sections, and polished interactions. Adapt its presentation to Get Connected's community-focused content; do not copy its brand, copy, or proprietary assets.
+## Visual system
+- Use a clean white canvas with dark near-black typography, blue accent color, soft neutral feature panels, and large high-quality photography.
+- Keep the navigation compact with clear dropdown groups and a prominent pill CTA.
+- Use large display headings, generous whitespace, aligned content widths, rounded image frames, and restrained card borders.
+- Inner pages should share the same navigation, typography, buttons, content width, and footer language.
+- Pull stories and events from published CMS content. Do not invent testimonials, impact numbers, beneficiary stories, or programme outcomes.
 
-## Principles
-- Motion supports the organization's story and should never distract from content.
-- Prefer short reveals, subtle scroll-linked movement, and restrained transitions.
+## Motion principles
+- Motion supports the story and should never distract from content.
+- Use quick hero entrance, staggered section reveals, image clip/scale reveals, and subtle hover feedback.
 - Avoid scroll hijacking, long pinned sequences, and constant parallax.
-- Keep navigation and calls to action immediately usable.
-- Content must remain visible and understandable when JavaScript or animation is unavailable.
+- Keep navigation, forms, and primary actions immediately usable.
+- Respect `prefers-reduced-motion`; keep content visible without JavaScript.
 
-## Implemented motion
-- GSAP and ScrollTrigger manage hero entrance, one-time section reveals, staggered work cards, image scale-in, and statement entrance.
-- Lenis provides smooth wheel scrolling and anchor offsets; it is synchronized with ScrollTrigger through the GSAP ticker.
-- The hero image uses subtle scroll-linked vertical drift.
-- Header responds to scrolling; mobile navigation supports open/close, link selection, and Escape.
-- The motion module checks `prefers-reduced-motion` and skips smooth scrolling and entrance animation when requested. CSS also reduces transition and animation durations.
-
-## Implementation and accessibility
+## Implementation
+- GSAP and ScrollTrigger manage entrance and scroll-linked reveals.
+- Lenis provides smooth scrolling and synchronizes with ScrollTrigger through the GSAP ticker.
 - Prefer transform and opacity animation to reduce layout work.
-- Do not delay access to navigation, forms, or primary actions.
-- Test on touch devices and lower-powered phones.
-- Respect reduced-motion preferences and preserve a useful static layout.
-- Test keyboard navigation, including the mobile menu's Escape behavior.
-
-## Content
-Replace temporary stock photography with Get Connected's approved images. Do not invent impact metrics, testimonials, beneficiary stories, or program details.
+- Test touch behaviour, keyboard navigation, and reduced-motion on lower-powered phones.
