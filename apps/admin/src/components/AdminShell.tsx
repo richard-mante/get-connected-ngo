@@ -32,8 +32,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [contentType, setContentType] = useState("");
   useEffect(() => {
-    setContentType(new URLSearchParams(window.location.search).get("type") ?? "");
+    const syncContentType = () => setContentType(new URLSearchParams(window.location.search).get("type") ?? "");
+    syncContentType();
+    window.addEventListener("popstate", syncContentType);
+    return () => window.removeEventListener("popstate", syncContentType);
   }, [pathname]);
+  const currentSection = pathname === "/" ? "Overview"
+    : pathname.startsWith("/website-content") ? "Website content"
+    : pathname.startsWith("/content") ? (contentType === "program" ? "Programs" : contentType === "event" ? "Events" : pathname.includes("/new") || pathname.split("/").length > 2 ? "Content editor" : "Content library")
+    : pathname.startsWith("/media") ? "Media gallery"
+    : pathname.startsWith("/enquiries") ? "Contact inbox"
+    : pathname.startsWith("/settings") ? "Organization settings"
+    : "Workspace";
+
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
@@ -62,7 +73,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="admin-workspace">
         <header className="admin-topbar">
-          <span>Get Connected <span>/</span> Admin workspace</span>
+          <span>Get Connected <span>/</span> Workspace <span>/</span> <strong>{currentSection}</strong></span>
           <a href="/website-content">Edit website <HugeiconsIcon icon={ArrowRight02Icon} size={15} strokeWidth={1.7} /></a>
         </header>
         {children}

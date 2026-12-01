@@ -5,13 +5,24 @@ interface Props {
 const { footerText = "Your network is your net worth." } = Astro.props;
 ---
 <footer class="origin-footer">
-  <a class="origin-brand" href="/" aria-label="Get Connected home">
-    <img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" />
-  </a>
-  <p>{footerText || "Your network is your net worth."}</p>
-  <div>
+  <div class="origin-footer-main">
+    <div class="origin-footer-brand">
+      <a class="origin-brand" href="/" aria-label="Get Connected home">
+        <img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" />
+      </a>
+      <p>{footerText || "Your network is your net worth."}</p>
+    </div>
+    <nav class="origin-footer-explore" aria-label="Explore Get Connected">
+      <a href="/about">About</a>
+      <a href="/programs">Programs</a>
+      <a href="/stories">Stories</a>
+      <a href="/events">Events</a>
+      <a href="/get-involved">Get involved</a>
+    </nav>
+  </div>
+  <div class="origin-footer-bottom">
     <span>© {new Date().getFullYear()} Get Connected</span>
-    <nav aria-label="Footer navigation">
+    <nav aria-label="Legal and contact">
       <a href="/privacy">Privacy</a>
       <a href="/contact">Contact</a>
     </nav>

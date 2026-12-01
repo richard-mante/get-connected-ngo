@@ -30,7 +30,7 @@ export default function AdminHome() {
       </header>
       <section className="dashboard-highlight">
         <div>
-          <span className="dashboard-highlight-icon"><HugeiconsIcon icon={HeartHandshakeIcon} size={24} strokeWidth={1.6} /></span>
+          <span className="dashboard-highlight-icon"><HugeiconsIcon icon={TeamWorkIcon} size={24} strokeWidth={1.6} /></span>
           <div>
             <strong>Your website, in your hands.</strong>
             <p>Edit homepage content, publish stories and programs, manage your media, and respond to enquiries—all from this workspace.</p>
