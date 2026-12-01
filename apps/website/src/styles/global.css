@@ -451,3 +451,62 @@
 /* Shared logo sizing for public inner pages */
 .brand-logo{display:block;width:clamp(120px,14vw,160px);height:auto;max-height:64px;object-fit:contain}
 @media(max-width:700px){.brand-logo{width:112px;max-height:58px}}
+
+/* Art direction refinement: Get Connected's blue-led identity */
+.gc-editorial .origin-brand{background:#fff;padding:8px 12px;line-height:0}
+.gc-editorial .origin-brand-logo{width:clamp(130px,14vw,170px);max-height:82px}
+.gc-editorial .origin-header.scrolled .origin-brand{padding:5px 10px}
+.gc-editorial .origin-header-cta{font-weight:700;letter-spacing:.015em}
+.gc-editorial .origin-nav{font-weight:500}
+.gc-editorial .origin-hero.gc-hero{min-height:min(920px,100svh);height:100svh}
+.gc-editorial .gc-hero-media>img{object-position:center 42%}
+.gc-editorial .gc-hero-media:after{background:linear-gradient(90deg,rgba(3,28,49,.66) 0%,rgba(3,28,49,.24) 60%,rgba(3,28,49,.08) 100%),linear-gradient(180deg,rgba(3,28,49,.28) 0%,transparent 34%,rgba(3,28,49,.56) 100%)}
+.gc-editorial .origin-hero h1{max-width:1180px;font-size:clamp(4rem,10.8vw,11.6rem);line-height:.88;letter-spacing:-.045em}
+.gc-editorial .origin-hero-sub{max-width:590px;font-size:clamp(.92rem,1.2vw,1.05rem);line-height:1.8}
+.gc-editorial .origin-hero-inner{padding-top:120px}
+.gc-editorial .origin-image-caption{min-width:180px}
+.gc-editorial .origin-hero-bottom{letter-spacing:.08em}
+.gc-editorial .gc-animated-statement{background:#0D75BF;color:#fff;min-height:88svh}
+.gc-editorial .gc-animated-statement:before,.gc-editorial .gc-animated-statement:after{border-color:#ffffff25}
+.gc-editorial .gc-animated-statement:after{box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff05}
+.gc-editorial .gc-animated-label{color:#d9efff}
+.gc-editorial .gc-animated-label>span{background:#FED504;box-shadow:0 0 0 4px #FED50425}
+.gc-editorial .gc-animated-title{color:#fff;font-size:clamp(3.5rem,9.7vw,10.6rem);letter-spacing:-.055em}
+.gc-editorial .gc-statement-photo-pill{border-color:#0D75BF;box-shadow:0 0 0 1px #ffffff60}
+.gc-editorial .gc-animated-emblem{border-color:#ffffff40;color:#fff}
+.gc-editorial .origin-suite.gc-facts{padding-top:clamp(100px,13vw,175px);padding-bottom:clamp(100px,13vw,175px)}
+.gc-editorial .origin-section-heading{max-width:1040px}
+.gc-editorial .origin-section-heading h2{font-size:clamp(3.5rem,7.4vw,7.7rem);letter-spacing:-.055em}
+.gc-editorial .origin-suite-panel{background:#f4f8fb}
+.gc-editorial .origin-suite-grid article{padding:32px 26px}
+.gc-editorial .origin-suite-icon{background:#fff}
+.gc-editorial .origin-quote.gc-statement{background:#f4f8fb}
+.gc-editorial .origin-quote h2{max-width:1100px;font-size:clamp(3.5rem,8.5vw,9rem);letter-spacing:-.055em}
+.gc-editorial .origin-feature-row{align-items:center}
+.gc-editorial .origin-feature-copy{max-width:460px}
+.gc-editorial .origin-feature-image{position:relative}
+.gc-editorial .origin-feature-image:after{content:"";position:absolute;inset:0;border:1px solid #ffffff20;pointer-events:none}
+.gc-editorial .origin-programs{background:#eef5f9}
+.gc-editorial .origin-program-image{aspect-ratio:4/4.7;height:auto}
+.gc-editorial .origin-program-card-foot{padding:20px 0}
+.gc-editorial .origin-stories{background:#fff}
+.gc-editorial .origin-story-item:hover h3{color:#0D75BF}
+.gc-editorial .origin-events{background:#f4f8fb}
+.gc-editorial .origin-final-cta{background:#064B7A}
+.gc-editorial .origin-final-cta h2{letter-spacing:-.055em}
+.gc-editorial .origin-contact-strip{border-top:1px solid #0D75BF18}
+@media(max-width:760px){
+ .gc-editorial .origin-brand{padding:5px 8px}
+ .gc-editorial .origin-brand-logo{width:110px;max-height:60px}
+ .gc-editorial .origin-hero.gc-hero{min-height:780px;height:100svh}
+ .gc-editorial .gc-hero-media>img{object-position:58% center}
+ .gc-editorial .gc-hero-media:after{background:linear-gradient(180deg,rgba(3,28,49,.46) 0%,rgba(3,28,49,.22) 30%,rgba(3,28,49,.68) 100%)}
+ .gc-editorial .origin-hero h1{font-size:clamp(3.6rem,14.8vw,6.8rem);letter-spacing:-.05em}
+ .gc-editorial .origin-hero-inner{padding:100px 22px 130px}
+ .gc-editorial .origin-hero-sub{max-width:360px}
+ .gc-editorial .gc-animated-statement{min-height:75svh}
+ .gc-editorial .gc-animated-title{font-size:clamp(2.45rem,10.2vw,5.2rem)}
+ .gc-editorial .origin-suite-grid article{padding:24px 0}
+ .gc-editorial .origin-quote h2{font-size:clamp(2.8rem,11.4vw,5.2rem)}
+ .gc-editorial .origin-program-image{aspect-ratio:4/4.8}
+}
