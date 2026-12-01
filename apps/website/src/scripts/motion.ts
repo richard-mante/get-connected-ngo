@@ -100,7 +100,7 @@ if (!reducedMotion) {
 
   gsap.utils.toArray<HTMLElement>(".work-image img, .stories-photo img").forEach((image) => {
     gsap.from(image, {
-      scale: 1.12,
+      clipPath: "inset(7% 4% 0 4%)",
       duration: 1.1,
       ease: "power2.out",
       scrollTrigger: {
@@ -111,16 +111,27 @@ if (!reducedMotion) {
     });
   });
 
-  gsap.from(".statement h2", {
-    y: 35,
-    opacity: 0,
-    duration: 0.9,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger: ".statement",
-      start: "top 75%",
-      once: true,
-    },
+  // A slow, small float gives the hero's note a little life without competing with the headline.
+  if (document.querySelector(".float-note")) {
+    gsap.to(".float-note", {
+      y: -7,
+      duration: 3.2,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+    });
+  }
+
+  // Mobile navigation links arrive quickly as the overlay opens.
+  const navLinks = nav?.querySelectorAll<HTMLAnchorElement>("a");
+  menu?.addEventListener("click", () => {
+    if (menu.getAttribute("aria-expanded") === "true" && navLinks?.length) {
+      gsap.fromTo(
+        navLinks,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.07, duration: 0.35, ease: "power2.out", clearProps: "all" },
+      );
+    }
   });
 
   // Keep ScrollTrigger in sync after responsive layout changes.
