@@ -9,7 +9,7 @@ const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").rep
 type Item={id:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
 let items:Item[]=[];
 try{const response=await fetch(`${apiBase}/api/v1/content?type=event`);if(response.ok){const data=await response.json() as {items:Item[]};items=data.items??[];}}catch{}
-const getStartDate=(item:Item)=>{const raw=item.metadata?.startAt;if(!raw)return null;const date=new Date(raw);return Number.isNaN(date.getTime())?null:date;};
+const getStartDate=(item:Item)=>{const raw=item.metadata?.startAt;if(!raw)return null;const numeric=Number(raw);const date=Number.isFinite(numeric)?new Date(numeric<1e12?numeric*1000:numeric):new Date(raw);return Number.isNaN(date.getTime())?null:date;};
 const now=new Date();
 const upcoming=items.filter(item=>{const date=getStartDate(item);return date!==null&&date>=now;}).sort((a,b)=>getStartDate(a)!.getTime()-getStartDate(b)!.getTime());
 const past=items.filter(item=>{const date=getStartDate(item);return date===null||date<now;}).sort((a,b)=>(getStartDate(b)?.getTime()??0)-(getStartDate(a)?.getTime()??0));
