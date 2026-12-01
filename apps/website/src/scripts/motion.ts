@@ -97,7 +97,7 @@ if (!reducedMotion) {
     },
   });
 
-  gsap.utils.toArray<HTMLElement>(".work-image img, .stories-photo img").forEach((image) => {
+  gsap.utils.toArray<HTMLElement>(".origin-feature-image img, .origin-program-image img, .work-image img, .stories-photo img").forEach((image) => {
     gsap.from(image, {
       clipPath: "inset(7% 4% 0 4%)",
       duration: 1.1,
