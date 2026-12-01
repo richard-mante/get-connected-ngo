@@ -66,7 +66,7 @@ pnpm build
 9. Apply D1 migrations in order, deploy the API, then build and deploy the Astro website.
 
 ```bash
-pnpm --filter @get-connected/api exec wrangler deploy
+pnpm --filter @get-connected/api deploy
 pnpm --filter @get-connected/website build
 pnpm --filter @get-connected/website deploy
 ```
