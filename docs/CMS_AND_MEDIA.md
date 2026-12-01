@@ -39,8 +39,8 @@ The signed `Content-Type` must exactly match the header sent by the browser. Kee
 The Wrangler D1 binding points at `../../packages/database/drizzle`. Apply migrations from the repository root:
 
 ```bash
-pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --local
-pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote
+pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --local --config wrangler.jsonc
+pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote --config wrangler.jsonc
 ```
 
 Apply all numbered migrations in order, from `0000_initial.sql` through `0006_enquiry_rate_limits.sql` (including the media visibility, enquiries, settings, content metadata, and rate-limit migrations). Use `--local` for local development and `--remote` for the configured Cloudflare database. The Drizzle schema reflects the final table structure.
@@ -48,4 +48,4 @@ Apply all numbered migrations in order, from `0000_initial.sql` through `0006_en
 Configure `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and the other Worker configuration values under `vars` in `apps/api/wrangler.jsonc` as requested; no `wrangler secret put` workflow is used. Wrangler vars are plaintext and not encrypted. Keep placeholder values in the tracked file and put real local values in `apps/api/.env`; if you enter production credentials in the JSONC for deployment, keep that credential-bearing change uncommitted and never push it to GitHub.
 
 ## Public contact form and CMS content\nThe contact page and homepage enquiry form POST to the public enquiry endpoint. The protected Contact inbox lists messages, supports status and internal-note updates, search/filter, and paginated browsing; replies are handed off to the staff member's email client. The homepage CMS editor stores editable section text and public media IDs in the organization settings table. It does not create new pages or change the site structure.\n\n## Validation status
-A CI workflow is configured for pushes and pull requests to `development`. Its first runs failed before executing steps because GitHub did not assign a runner; no install, type-check, or build result is available. Cloudflare Access, D1, R2, and domain configuration also require environment-specific setup before end-to-end testing.
+A CI workflow is configured for pushes and pull requests to `main`. Its first runs failed before executing steps because GitHub did not assign a runner; no install, type-check, or build result is available. Cloudflare Access, D1, R2, and domain configuration also require environment-specific setup before end-to-end testing.
