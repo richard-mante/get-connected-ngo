@@ -1,0 +1,19 @@
+---
+import { ArrowUpRight01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
+import SiteIcon from "./SiteIcon.astro";
+
+interface Props {
+  icon: typeof BookOpen01Icon;
+  message: string;
+  href: string;
+  action: string;
+  context?: "home" | "page";
+}
+
+const { icon, message, href, action, context = "page" } = Astro.props;
+---
+<div class:list={["gc-empty-state", context === "home" ? "origin-stories-empty reveal" : "stories-empty"]}>
+  <span class="gc-empty-state-icon"><SiteIcon icon={icon} size={22} /></span>
+  <p>{message}</p>
+  <a class="gc-empty-state-action" href={href}>{action} <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
+</div>

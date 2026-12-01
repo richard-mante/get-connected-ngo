@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import SiteIcon from "../../components/SiteIcon.astro";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import PublicEmptyState from "../../components/PublicEmptyState.astro";
+import { ArrowUpRight01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type Item={id:string;title:string;slug:string;summary:string|null;publishedAt:number|null};
 let items:Item[]=[];
@@ -13,7 +14,7 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="programs" />
 <main class="story-page"><div class="stories-heading"><div><p class="kicker">Get Connected / Programs</p><h1>Our work,<br /><em>in action.</em></h1><p>Explore the programs and initiatives Get Connected has published.</p></div></div>
-{items.length?<div class="latest-stories">{items.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>PROGRAM</small><h3><a href={`/programs/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"Read about this program and its activities."}</p></div><a class="round" href={`/programs/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<div class="stories-empty"><p>Program information will appear here when Get Connected publishes it.</p></div>}</main>
+{items.length?<div class="latest-stories">{items.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>PROGRAM</small><h3><a href={`/programs/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"Read about this program and its activities."}</p></div><a class="round" href={`/programs/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<PublicEmptyState icon={BookOpen01Icon} message="Program information will appear here when Get Connected publishes it." href="/get-involved" action="Find your place" />}</main>
 <SiteFooter />
 </div>
 </BaseLayout>

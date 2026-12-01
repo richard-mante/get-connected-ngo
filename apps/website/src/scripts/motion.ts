@@ -156,71 +156,7 @@ if (!reducedMotion) {
     }
   }
 
-  const statement = document.querySelector<HTMLElement>(".gc-animated-statement");
-  const title = statement?.querySelector<HTMLElement>("[data-animated-words]");
-  if (statement && title) {
-    const lines = Array.from(title.querySelectorAll<HTMLElement>(".gc-animated-line"));
-    const photos = [
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=240&h=240&q=80",
-      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=240&h=240&q=80",
-    ];
-    let photoIndex = 0;
-    let order = 0;
-    lines.forEach((line) => {
-      const words = (line.dataset.words ?? "").split(" ").filter(Boolean);
-      line.replaceChildren();
-      words.forEach((word, index) => {
-        if (index) line.append(document.createTextNode(" "));
-        const wordNode = document.createElement("span");
-        wordNode.className = "gc-statement-word";
-        for (const character of word) {
-          const letter = document.createElement("span");
-          letter.className = "gc-statement-letter";
-          letter.setAttribute("aria-hidden", "true");
-          letter.textContent = character;
-          letter.style.setProperty("--letter-order", String(order++));
-          wordNode.append(letter);
-        }
-        line.append(wordNode);
-        if ((word === "BELIEF" || word === "CONNECTION" || word === "CHANGE" || word === "STORY") && photoIndex < photos.length) {
-          const pill = document.createElement("span");
-          pill.className = "gc-statement-photo-pill";
-          pill.setAttribute("aria-hidden", "true");
-          const image = document.createElement("img");
-          image.src = photos[photoIndex++];
-          image.alt = "";
-          pill.append(image);
-          line.append(pill);
-        }
-      });
-    });
-
-    statement.classList.add("gc-motion-ready");
-    ScrollTrigger.create({
-      trigger: statement,
-      start: "top 75%",
-      once: true,
-      onEnter: () => {
-        statement.classList.add("is-visible");
-        const letters = statement.querySelectorAll(".gc-statement-letter");
-        if (letters.length) {
-          gsap.fromTo(letters,
-            { yPercent: 30, rotate: 2 },
-            { yPercent: 0, rotate: 0, stagger: 0.012, duration: 0.65, ease: "power3.out", clearProps: "transform" }
-          );
-        }
-        const photoPills = statement.querySelectorAll(".gc-statement-photo-pill");
-        if (photoPills.length) {
-          gsap.fromTo(photoPills,
-            { scale: 0.85, rotate: -8 },
-            { scale: 1, rotate: 0, stagger: 0.1, duration: 0.7, ease: "back.out(1.5)", clearProps: "transform" }
-          );
-        }
-      },
-    });
-  }
-
-  gsap.utils.toArray<HTMLElement>(".reveal:not(.origin-program-card):not(.gc-statement-title)").forEach((element) => {
+  gsap.utils.toArray<HTMLElement>(".reveal:not(.origin-program-card)").forEach((element) => {
     gsap.fromTo(element, { autoAlpha: 0, y: 30 }, {
       autoAlpha: 1,
       y: 0,
