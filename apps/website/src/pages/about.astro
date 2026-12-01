@@ -1,17 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 ---
 <BaseLayout title="About Get Connected" description="Get Connected brings young people, communities, and opportunity closer through connection, belonging, and shared possibility.">
 <div class="gc-editorial gc-inner-page">
-<header class="origin-header" data-header>
-<a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a>
-<nav class="origin-nav" data-nav aria-label="Main navigation">
-<div class="origin-nav-group"><a href="/programs">Our work <span>⌄</span></a><div class="origin-nav-dropdown"><a href="/programs">Programs</a><a href="/events">Events</a><a href="/stories">Community stories</a></div></div>
-<a href="/about" aria-current="page">About</a><a href="/stories">Stories</a><a href="/contact">Contact</a>
-</nav>
-<a class="origin-header-cta" href="/get-involved">Join our community <span>↗</span></a>
-<button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-</header>
+<SiteHeader current="about" />
 <main class="story-page about-page">
 <a class="story-back" href="/">← Back to home</a>
 <header class="stories-heading"><div><p class="kicker">Get Connected / About</p><h1>Connection makes<br/><em>room for possibility.</em></h1><p>Get Connected exists because people should not have to navigate life, learning, or opportunity alone. We bring young people, communities, and people who care closer—so relationships can become a source of belonging and progress.</p></div></header>
@@ -22,6 +16,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </section>
 <section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect.</p><a class="button" href="/get-involved">Get involved ↗</a></section>
 </main>
-<footer class="origin-footer"><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><p>Your network is your net worth.</p><div><span>© {new Date().getFullYear()} Get Connected</span><span>Made for people, with people.</span><a href="/">Home ↑</a></div></footer>
+<SiteFooter />
 </div>
 </BaseLayout>
