@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/home-redesign.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
@@ -16,47 +17,77 @@ let programs:StoryPreview[]=[];
 try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(response.ok){const data=await response.json() as {items:StoryPreview[]};programs=(data.items??[]).filter(item=>item.type==="program").slice(0,3);}}catch{}
 ---
 <BaseLayout>
-<div class="origin-home gc-editorial">
+<div class="gc-editorial gc-redesign">
 <SiteHeader overlay />
 <main>
-<section class="origin-hero gc-hero">
-<div class="origin-hero-inner gc-hero-inner"><p class="origin-eyebrow"><span></span> {home.heroEyebrow}</p>
-<h1 data-hero data-letter-reveal aria-label={home.heroTitleLine + " " + home.heroTitleEmphasis}>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
-<p class="origin-hero-sub">{home.heroDescription}</p>
-<div class="origin-hero-actions"><a class="origin-pill-button" href="/programs">{home.heroPrimaryLinkText} <span>↗</span></a><a class="origin-plain-link" href="/about">{home.heroSecondaryLinkText} <span>→</span></a></div></div>
-<div class="origin-hero-media gc-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=90"} alt={home.heroImageAlt} fetchpriority="high"/><div class="origin-image-caption"><span>{home.heroPhotoNoteTop}</span><strong>{home.heroPhotoNoteBottom}</strong></div></div>
-<div class="origin-hero-bottom"><span>{home.heroFoot}</span><a href="#gc-animated-statement">Scroll to discover <span>↓</span></a></div>
-<div class="gc-hero-melt" aria-hidden="true"></div>
+<section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
+  <div class="gc-home-hero-media gc-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2400&q=90"} alt={home.heroImageAlt} fetchpriority="high"/></div>
+  <div class="gc-home-hero-inner gc-hero-inner">
+    <p class="gc-home-eyebrow">{home.heroEyebrow}</p>
+    <h1 id="gc-home-title" data-hero data-letter-reveal aria-label={home.heroTitleLine+" "+home.heroTitleEmphasis}>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
+    <p class="gc-home-hero-copy">{home.heroDescription}</p>
+    <div class="gc-home-actions"><a class="gc-home-button" href="/programs">{home.heroPrimaryLinkText}<span aria-hidden="true">↗</span></a><a class="gc-home-button gc-home-button-light" href="/about">{home.heroSecondaryLinkText}<span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="gc-home-hero-bottom"><span>{home.heroFoot}</span><a href="#gc-home-approach">Discover our approach <span aria-hidden="true">↓</span></a></div>
 </section>
-<section class="gc-animated-statement" id="gc-animated-statement" aria-labelledby="gc-animated-statement-title">
-  <div class="gc-animated-statement-inner">
-    <p class="origin-eyebrow gc-animated-label"><span></span> {home.statementEyebrow}</p>
-    <h2 class="gc-animated-title" id="gc-animated-statement-title" data-animated-words aria-label={home.statementTitleLine + " " + home.statementTitleEmphasis}>
-      <span class="gc-animated-line" data-words={home.statementTitleLine.toUpperCase()}>{home.statementTitleLine.toUpperCase()}</span>
-      <span class="gc-animated-line" data-words={home.statementTitleEmphasis.toUpperCase()}>{home.statementTitleEmphasis.toUpperCase()}</span>
-    </h2>
-    <div class="gc-animated-emblem" aria-hidden="true"><span>GC</span></div>
+<div class="gc-home-ribbon" aria-label="Get Connected tagline"><span aria-hidden="true">✳</span><strong>Your network is your net worth.</strong><span aria-hidden="true">✳</span></div>
+
+<section class="gc-home-section gc-home-intro" id="gc-home-approach">
+  <div class="gc-home-rail">
+    <div class="gc-home-intro-grid reveal"><div><p class="gc-home-kicker">{home.introLabel}</p><h2 class="gc-home-heading">{home.introTitle} <em>{home.introEmphasis}</em></h2></div><p class="gc-home-intro-copy">{home.introDescription}</p></div>
+    <div class="gc-home-principles">
+      <article class="gc-home-principle reveal"><span class="gc-home-principle-index">01</span><h3>Listen first.</h3><p>We begin with people’s experiences, ideas and the needs they tell us matter most.</p></article>
+      <article class="gc-home-principle reveal"><span class="gc-home-principle-index">02</span><h3>Connect possibility.</h3><p>We bring people, knowledge and opportunities together to open new pathways.</p></article>
+      <article class="gc-home-principle reveal"><span class="gc-home-principle-index">03</span><h3>Grow together.</h3><p>We make progress through shared effort, trust and relationships that keep growing.</p></article>
+    </div>
   </div>
 </section>
-<section class="origin-suite gc-facts" id="suite"><div class="origin-section-heading reveal"><p class="origin-eyebrow"><span></span> {home.introLabel}</p><h2>{home.introTitle}<br/><em>{home.introEmphasis}</em></h2><p>{home.introDescription}</p><a class="origin-plain-link" href="/about">{home.introLinkText} <span>↗</span></a></div>
-<div class="origin-suite-panel reveal"><div class="origin-suite-top"><span>THE GET CONNECTED APPROACH</span><span>People first · Always</span></div><div class="origin-suite-grid">
-<article><span class="origin-suite-icon">01</span><h3>Listen to communities</h3><p>Start with the people, their experiences, and what matters most to them.</p></article>
-<article><span class="origin-suite-icon">02</span><h3>Connect opportunity</h3><p>Bring people, resources, and ideas into meaningful relationships.</p></article>
-<article><span class="origin-suite-icon">03</span><h3>Grow together</h3><p>Turn shared effort into lasting progress, one step at a time.</p></article>
-<article class="origin-suite-feature"><span class="origin-suite-icon">✳</span><h3>Change starts when we show up for one another.</h3><a href="/get-involved">Find your place <span>↗</span></a></article></div></div></section>
-<section class="origin-quote gc-statement"><p class="origin-eyebrow reveal"><span></span> {home.statementEyebrow}</p><h2 class="reveal gc-statement-title" data-letter-reveal>Every young person deserves <em>someone in their corner.</em></h2><div class="origin-quote-footer"><span>Belonging changes what feels possible.</span><span>Get Connected · People first</span></div></section>
-<section class="origin-features"><div class="origin-features-heading reveal"><p class="origin-eyebrow"><span></span> {home.workLabel}</p><h2>{home.workTitleLine}<br/><em>{home.workTitleEmphasis}</em></h2><p>{home.workDescription}</p></div>
-<div class="origin-feature-row reveal"><div class="origin-feature-copy"><span class="origin-feature-index">01 / COMMUNITY</span><h3>{home.workCard1Title}</h3><p>We nurture relationships and create opportunities for people to support one another, share knowledge, and build a stronger sense of belonging.</p><a href="/programs">Explore our programs <span>↗</span></a></div><div class="origin-feature-image"><img src={home.workCard1ImageId?apiBase+"/media/"+home.workCard1ImageId:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=85"} alt={home.workCard1ImageAlt} loading="lazy"/></div></div>
-<div class="origin-feature-row reverse reveal"><div class="origin-feature-copy"><span class="origin-feature-index">02 / OPPORTUNITY</span><h3>{home.workCard2Title}</h3><p>We believe every person should have the chance to discover their potential and take part in shaping a hopeful future.</p><a href="/get-involved">Find an opportunity <span>↗</span></a></div><div class="origin-feature-image"><img src={home.workCard2ImageId?apiBase+"/media/"+home.workCard2ImageId:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1500&q=85"} alt={home.workCard2ImageAlt} loading="lazy"/></div></div></section>
-<section class="origin-programs"><div class="origin-programs-heading reveal"><div><p class="origin-eyebrow"><span></span> {home.workLabel}</p><h2>{home.workTitleLine}<br/><em>{home.workTitleEmphasis}</em></h2></div><a href="/programs">View programs <span>↗</span></a></div>
-<div class="origin-program-cards">{programs.length?programs.map((program,index)=><a class="origin-program-card reveal" href={"/programs/"+program.slug}><div class="origin-program-image"><img src={program.metadata?.coverImageId?apiBase+"/media/"+program.metadata.coverImageId:programPhotos[index%programPhotos.length]} alt={program.title} loading="lazy"/><span>Explore</span></div><div class="origin-program-card-foot"><span>PROGRAM 0{index+1}</span><strong>{program.title}</strong><b>↗</b></div></a>):<div class="origin-stories-empty"><p>Program details will appear here when Get Connected publishes them.</p><a href="/programs">Explore programs <span>↗</span></a></div>}</div><p class="origin-program-note">{home.workNote} <a href="/programs">{home.workNoteLinkText} ↗</a></p></section>
-<section class="origin-stories" id="stories"><div class="origin-stories-heading reveal"><div><p class="origin-eyebrow"><span></span> {home.storiesLabel}</p><h2>{home.storiesTitleLine}<br/><em>{home.storiesTitleEmphasis}</em></h2><p>{home.storiesDescription}</p></div><a href="/stories">All stories <span>↗</span></a></div>
-{stories.length?<div class="origin-story-list">{stories.map((story,index)=><a class="origin-story-item reveal" href={"/stories/"+story.slug}><span>0{index+1}</span><div><small>{story.publishedAt?new Date(story.publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"short",day:"numeric"}):"GET CONNECTED"}</small><h3>{story.title}</h3><p>{story.summary??"A story from the Get Connected community."}</p></div><b>↗</b></a>)}</div>:<div class="origin-stories-empty reveal"><p>{home.storiesEmptyText}</p><a href="/get-involved">Be part of the story <span>↗</span></a></div>}</section>
-<section class="origin-events"><div class="origin-events-heading reveal"><div><p class="origin-eyebrow"><span></span> {home.eventsLabel}</p><h2>{home.eventsTitleLine}<br/><em>{home.eventsTitleEmphasis}</em></h2></div><a href="/events">See all events <span>↗</span></a></div>
-{events.length?<div class="origin-story-list">{events.map((event,index)=><a class="origin-story-item reveal" href={"/events/"+event.slug}><span>0{index+1}</span><div><small>{event.metadata?.startAt?new Date(event.metadata.startAt).toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"}):"GET CONNECTED EVENT"}</small><h3>{event.title}</h3><p>{event.summary??"Join the Get Connected community."}{event.metadata?.location?" · "+event.metadata.location:""}</p></div><b>↗</b></a>)}</div>:<div class="origin-stories-empty reveal"><p>{home.eventsEmptyText}</p><a href="/events">Explore events <span>↗</span></a></div>}</section>
-<section class="origin-final-cta" id="join"><div class="origin-final-inner reveal"><p class="origin-eyebrow"><span></span> {home.ctaEyebrow}</p><h2>{home.ctaTitleLine}<br/><em>{home.ctaTitleEmphasis}</em></h2><p>{home.ctaDescription}</p><a class="origin-pill-button" href="/get-involved">Get involved <span>↗</span></a></div></section>
-<section class="origin-contact-strip"><div><span>Have a question or an idea?</span><strong>We'd love to hear from you.</strong></div><a href="/contact">Get in touch <span>↗</span></a></section>
+
+<section class="gc-home-section gc-home-feature">
+  <div class="gc-home-feature-row reveal">
+    <div class="gc-home-feature-copy"><span class="gc-home-feature-index">01 / {home.workCard1Category}</span><p class="gc-home-kicker">{home.workLabel}</p><h2>{home.workCard1Title}<br/><em>starts with us.</em></h2><p>We create space for people to meet, share what they know and support one another in building stronger communities.</p><a class="gc-home-text-link" href="/programs">Explore our work <span aria-hidden="true">↗</span></a></div>
+    <div class="gc-home-feature-visual"><img src={home.workCard1ImageId?apiBase+"/media/"+home.workCard1ImageId:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85"} alt={home.workCard1ImageAlt} loading="lazy"/><span class="gc-home-image-label">People first. Always.</span></div>
+  </div>
+  <div class="gc-home-feature-row reverse reveal">
+    <div class="gc-home-feature-copy"><span class="gc-home-feature-index">02 / {home.workCard2Category}</span><p class="gc-home-kicker">Opportunity</p><h2>{home.workCard2Title}<br/><em>can take root.</em></h2><p>Every person deserves room to discover their strengths, build confidence and take part in shaping what comes next.</p><a class="gc-home-text-link" href="/get-involved">Find your place <span aria-hidden="true">↗</span></a></div>
+    <div class="gc-home-feature-visual"><img src={home.workCard2ImageId?apiBase+"/media/"+home.workCard2ImageId:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85"} alt={home.workCard2ImageAlt} loading="lazy"/><span class="gc-home-image-label">A future with room for everyone.</span></div>
+  </div>
+</section>
+
+<section class="gc-home-section gc-home-programs">
+  <div class="gc-home-rail">
+    <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">{home.workLabel}</p><h2 class="gc-home-heading">Ideas become real<br/><em>when we act.</em></h2></div><a class="gc-home-text-link" href="/programs">All programs <span aria-hidden="true">↗</span></a></div>
+    <div class="gc-home-program-grid">
+      {programs.length?programs.map((program,index)=><a class="gc-home-program-card reveal" href={"/programs/"+program.slug}><div class="gc-home-program-image"><img src={program.metadata?.coverImageId?apiBase+"/media/"+program.metadata.coverImageId:programPhotos[index%programPhotos.length]} alt={program.title} loading="lazy"/></div><div class="gc-home-program-meta"><div><small>PROGRAM / 0{index+1}</small><strong>{program.title}</strong></div><b aria-hidden="true">↗</b></div></a>):<div class="gc-home-empty"><p>Program information will appear here as Get Connected publishes its work.</p></div>}
+    </div>
+    <p class="gc-home-intro-copy gc-home-program-note">{home.workNote}</p>
+  </div>
+</section>
+
+<section class="gc-home-section gc-home-story-section" id="stories">
+  <div class="gc-home-rail">
+    <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">{home.storiesLabel}</p><h2 class="gc-home-heading">Real people.<br/><em>Shared possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <span aria-hidden="true">↗</span></a></div>
+    {stories.length?<div class="gc-home-story-grid">
+      <a class="gc-home-story-main reveal" href={"/stories/"+stories[0].slug}>
+        {stories[0].metadata?.coverImageId&&<img class="gc-home-story-cover" src={apiBase+"/media/"+stories[0].metadata.coverImageId} alt="" loading="lazy"/>}
+        <div><p class="gc-home-kicker">{stories[0].publishedAt?new Date(stories[0].publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"short",day:"numeric"}):"COMMUNITY STORY"}</p><h3>{stories[0].title}</h3><p>{stories[0].summary??"A story from the Get Connected community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <div class="gc-home-story-side">{stories.slice(1,3).map(story=><article class="gc-home-story-item reveal"><small>{story.publishedAt?new Date(story.publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"short",day:"numeric"}):"GET CONNECTED"}</small><h3>{story.title}</h3><a href={"/stories/"+story.slug}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
+    </div>:<div class="gc-home-empty"><p>{home.storiesEmptyText}</p><a class="gc-home-text-link" href="/get-involved">Be part of the story <span aria-hidden="true">↗</span></a></div>}
+  </div>
+</section>
+
+<section class="gc-home-section gc-home-events">
+  <div class="gc-home-rail">
+    <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">{home.eventsLabel}</p><h2 class="gc-home-heading">Come together.<br/><em>Make something matter.</em></h2></div><a class="gc-home-text-link" href="/events">All events <span aria-hidden="true">↗</span></a></div>
+    {events.length?<div class="gc-home-event-list">{events.map(event=><article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt?new Date(event.metadata.startAt).toLocaleDateString("en-GH",{dateStyle:"medium"}):"GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary??"Join the Get Connected community."}{event.metadata?.location?" · "+event.metadata.location:""}</p></div><a href={"/events/"+event.slug} aria-label={"View "+event.title}>↗</a></article>)}</div>:<div class="gc-home-empty"><p>{home.eventsEmptyText}</p></div>}
+  </div>
+</section>
+
+<section class="gc-home-section gc-home-cta" id="join">
+  <div class="gc-home-cta-inner reveal"><p class="gc-home-kicker">{home.ctaEyebrow}</p><h2>{home.ctaTitleLine}<br/><em>{home.ctaTitleEmphasis}</em></h2><p>{home.ctaDescription}</p><a class="gc-home-button" href="/get-involved">Get involved <span aria-hidden="true">↗</span></a></div>
+</section>
 </main>
-<SiteFooter footerText={publicSettings.footerText} />
+<SiteFooter footerText={publicSettings.footerText}/>
 </div>
 </BaseLayout>
