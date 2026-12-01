@@ -327,3 +327,8 @@ h1, h2, h3 { text-wrap: balance; }
 .volunteer-form{max-width:46rem;margin-top:2rem}
 .volunteer-form input:not([type="checkbox"]),.volunteer-form textarea{transition:border-color .18s,box-shadow .18s,background .18s}
 .volunteer-form input::placeholder,.volunteer-form textarea::placeholder{color:#9aabb2}
+
+
+.gc-editorial .origin-footer>div nav{display:flex;align-items:center;gap:1.25rem}
+.gc-editorial .origin-footer>div nav a{color:var(--gc-muted);font-size:.68rem;font-weight:600}
+.gc-editorial .origin-footer>div nav a:hover{color:var(--gc-blue)}
