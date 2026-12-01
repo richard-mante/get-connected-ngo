@@ -27,7 +27,7 @@ Enquiry handling is a core launch feature of Get Connected, not a later add-on.
 - Do not claim an email was sent; replying opens the staff member's email client unless a mail provider is deliberately integrated.
 
 ## Production safeguards required before launch
-- Configure Cloudflare Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) and Worker secret (`TURNSTILE_SECRET_KEY`). Production API fails closed if the secret is missing.
+- Configure the public Turnstile site key (`PUBLIC_TURNSTILE_SITE_KEY`) in `apps/website/.env` and the verification key (`TURNSTILE_SECRET_KEY`) in `apps/api/wrangler.jsonc` under `vars`. Wrangler vars are plaintext; keep the real key out of Git. Production API fails closed if the verification key is missing.
 - Worker verifies Turnstile server-side and applies a D1-backed limit of five submissions per hashed client key per ten-minute window. The honeypot remains as an additional layer.
 - Add privacy/retention policy and a deletion/retention process for enquiries.
 - Ensure backups and access controls cover enquiry data.

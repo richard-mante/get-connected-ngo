@@ -10,7 +10,7 @@ Tiptap image nodes are validated server-side: image sources must resolve to the 
 ## Authentication and authorization
 Admin API routes require a Cloudflare Access JWT in the `Cf-Access-Jwt-Assertion` header. The Worker verifies signature, issuer, and audience against Access's JWKS, then checks the email against the `ADMIN_EMAILS` allowlist. Configure Cloudflare Access applications for both the admin app and API; restrict them to the intended staff identities. The API's `ALLOWED_ORIGINS` is an explicit comma-separated CORS allowlist. Never use a wildcard origin with credentialed admin requests.
 
-Set `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS`, and `ALLOWED_ORIGINS` in Wrangler vars or secrets. Keep actual production values out of Git. `wrangler.jsonc` and `.dev.vars.example` contain placeholders only. Ensure Cloudflare Access permits CORS preflight requests to reach the Worker.
+Configure `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ADMIN_EMAILS`, and `ALLOWED_ORIGINS` in `apps/api/wrangler.jsonc`. Use `apps/api/.env` for local development overrides. Do not use `.dev.env`, `.env`, or example environment files. Keep actual credentials out of Git. Ensure Cloudflare Access permits CORS preflight requests to reach the Worker.
 
 ## Media storage
 Media uploads use a two-step direct-to-R2 flow with S3-compatible Signature Version 4 presigned PUT URLs. The authenticated Worker validates the filename, MIME type, visibility, alt text, and 20 MB size limit, then signs a URL for one server-generated opaque object key and the exact `Content-Type`. The browser uploads the bytes directly to R2; it never receives the S3 access key or secret. A separate authenticated completion request verifies the uploaded object exists in R2, checks its size and content type, and writes metadata to D1. The Worker supports JPEG, PNG, WebP, GIF, MP4, WebM, and PDF. Public assets must be explicitly marked public; private assets are delivered through an authenticated Worker route. Public image uploads require alt text. Public media responses use a short cache lifetime so visibility changes and removals propagate quickly.
@@ -45,12 +45,7 @@ pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected
 
 Apply all numbered migrations in order, from `0000_initial.sql` through `0006_enquiry_rate_limits.sql` (including the media visibility, enquiries, settings, content metadata, and rate-limit migrations). Use `--local` for local development and `--remote` for the configured Cloudflare database. The Drizzle schema reflects the final table structure.
 
-Set the R2 S3 API credentials as Worker secrets before deployment:
-
-```bash
-pnpm --filter @get-connected/api exec wrangler secret put R2_ACCESS_KEY_ID
-pnpm --filter @get-connected/api exec wrangler secret put R2_SECRET_ACCESS_KEY
-```
+Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under `vars` in `apps/api/wrangler.jsonc`, as requested. Wrangler vars are plaintext and not encrypted. Keep real credentials out of Git; retain placeholders in the tracked file and set local development values in `apps/api/.env`.
 
 ## Validation status
 A CI workflow is configured for pushes and pull requests to `development`. Its first runs failed before executing steps because GitHub did not assign a runner; no install, type-check, or build result is available. Cloudflare Access, D1, R2, and domain configuration also require environment-specific setup before end-to-end testing.
