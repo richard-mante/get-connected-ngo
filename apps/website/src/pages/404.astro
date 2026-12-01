@@ -1,4 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="Page not found — Get Connected"><main class="story-page"><div class="story-not-found"><h1>That page isn't here.</h1><p>Let's find our way back to the Get Connected home page.</p><a class="button" href="/">Back home ↗</a></div></main></BaseLayout>
+<BaseLayout title="Page not found — Get Connected">
+<div class="gc-editorial gc-inner-page">
+<header class="origin-header scrolled" data-header>
+<a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a>
+<nav class="origin-nav" data-nav aria-label="Main navigation"><a href="/programs">Our work</a><a href="/about">Who we are</a><a href="/stories">Stories</a><a href="/contact">Contact</a></nav>
+<a class="origin-header-cta" href="/get-involved">Get involved ↗</a><button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main class="story-page"><div class="story-not-found"><p class="kicker">GET CONNECTED / 404</p><h1>Some paths end.<br/><em>Let's find another.</em></h1><p>The page you're looking for isn't here, but there's always a way to reconnect.</p><a class="button" href="/">Return to Get Connected ↗</a></div></main>
+<footer class="origin-footer"><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><p>Your network is your net worth.</p><div><span>© {new Date().getFullYear()} Get Connected</span><a href="/">Home ↑</a></div></footer>
+</div>
+</BaseLayout>
