@@ -12,6 +12,7 @@ import {
   Image01Icon,
   Mail01Icon,
   Settings01Icon,
+  ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 
 type NavigationItem = { label: string; href: string; icon: ComponentProps<typeof HugeiconsIcon>["icon"]; group?: string; type?: "program" | "event" };
@@ -62,7 +63,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="admin-workspace">
         <header className="admin-topbar">
           <span>Get Connected <span>/</span> Admin workspace</span>
-          <a href="/website-content">Edit website <span aria-hidden="true">↗</span></a>
+          <a href="/website-content">Edit website <HugeiconsIcon icon={ArrowRight02Icon} size={15} strokeWidth={1.7} /></a>
         </header>
         {children}
       </div>
