@@ -39,9 +39,9 @@ document.querySelectorAll<HTMLFormElement>("[data-volunteer-form]").forEach(form
 .volunteer-form label{display:grid;gap:.45rem;font-size:.85rem}
 .volunteer-form input:not([type=checkbox]),.volunteer-form textarea{width:100%;border:1px solid rgba(15,52,71,.2);border-radius:.65rem;background:#fff;color:#123547;padding:.85rem;font:inherit}
 .volunteer-message{grid-column:1/-1}
-.volunteer-consent{display:flex!important;align-items:flex-start;gap:.65rem!important}
+.volunteer-consent{display:flex;align-items:flex-start;gap:.65rem}
 .volunteer-consent input{margin-top:.25rem}
-.volunteer-trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.volunteer-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .volunteer-config-note{font-size:.85rem;color:#6b7280}
 @media(max-width:600px){.volunteer-fields{grid-template-columns:1fr}.volunteer-message{grid-column:auto}}
 </style>
