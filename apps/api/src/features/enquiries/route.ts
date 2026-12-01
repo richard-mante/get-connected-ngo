@@ -18,14 +18,6 @@ async function consumeRateLimit(env:Env,key:string,now:number){
   const {results}=await env.DB.prepare("INSERT INTO enquiry_rate_limits (key,window_started,count) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET window_started=CASE WHEN window_started<=? THEN ? ELSE window_started END,count=CASE WHEN window_started<=? THEN 1 ELSE count+1 END WHERE window_started<=? OR count<? RETURNING count").bind(key,now,cutoff,now,cutoff,cutoff,maximum).all<{count:number}>();
   return Boolean(results?.length);
 }
-async function verifyTurnstile(env:Env,request:Request,token:string){
-  if(!env.TURNSTILE_SECRET_KEY)return env.APP_ENV!=="production";
-  if(!token)return false;
-  const form=new FormData();form.set("secret",env.TURNSTILE_SECRET_KEY);form.set("response",token);
-  const ip=request.headers.get("CF-Connecting-IP");if(ip)form.set("remoteip",ip);
-  try{const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:form});if(!response.ok)return false;const result=await response.json() as {success?:boolean};return result.success===true;}catch{return false;}
-}
-
 export async function handleEnquiryRoute(request:Request,env:Env,cors:Record<string,string>,authenticate:Auth):Promise<Response|null>{
   const path=new URL(request.url).pathname;
   const fail=(message:string,status:number)=>error(message,status,cors);
@@ -40,9 +32,6 @@ export async function handleEnquiryRoute(request:Request,env:Env,cors:Record<str
     const subject=clean(body.subject,160),message=clean(body.message,5000);
     if(name.length<2||!validEmail(email)||subject.length<3||message.length<10)return fail("Please check the required fields",400);
     if(body.consent!==true)return fail("Please confirm permission to contact you about this enquiry",400);
-    const token=clean(body["cf-turnstile-response"]??body.turnstileToken,2048);
-    if(env.APP_ENV==="production"&&!env.TURNSTILE_SECRET_KEY)return fail("Form verification is not configured",503);
-    if(env.TURNSTILE_SECRET_KEY&&!await verifyTurnstile(env,request,token))return fail("Please complete the form verification and try again",400);
     const id=crypto.randomUUID(),now=Math.floor(Date.now()/1000),hash=await clientHash(request);
     if(!await consumeRateLimit(env,hash,now))return fail("Too many enquiries from this connection. Please wait and try again.",429);
     await repo.create(id,{name,email,phone,subject,message},now,hash);
