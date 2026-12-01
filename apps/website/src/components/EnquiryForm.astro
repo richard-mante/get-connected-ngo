@@ -1,5 +1,6 @@
 ---
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
+const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 ---
 <form class="enquiry-form" data-enquiry-form data-api-base={apiBase}>
   <div class="enquiry-fields">
@@ -9,11 +10,13 @@ const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").rep
     <label>Subject <input name="subject" required minlength="3" maxlength="160" placeholder="What would you like to discuss?" /></label>
     <label class="enquiry-message">Message <textarea name="message" required minlength="10" maxlength="5000" rows="5" placeholder="Tell us a little more…"></textarea></label>
   </div>
+  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <label class="enquiry-consent"><input name="consent" type="checkbox" required /> <span>I agree that Get Connected may use these details to respond to my enquiry. Read our <a href="/privacy">privacy notice</a>.</span></label>
   <label class="enquiry-trap" aria-hidden="true">Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
   <button class="button" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
   <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite"></p>
 </form>
+{turnstileSiteKey&&<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]").forEach((form) => {
     const feedback=form.querySelector<HTMLElement>("[data-enquiry-feedback]");
