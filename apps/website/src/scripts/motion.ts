@@ -88,6 +88,81 @@ if (!reducedMotion) {
     scrollTrigger: { trigger: ".gc-hero", start: "top top", end: "bottom top", scrub: 0.8 },
   });
 
+  const animatedStatement = document.querySelector<HTMLElement>(".gc-animated-statement");
+  const animatedTitle = animatedStatement?.querySelector<HTMLElement>("[data-animated-words]");
+  if (animatedStatement && animatedTitle) {
+    const lines = Array.from(animatedTitle.querySelectorAll<HTMLElement>(".gc-animated-line"));
+    const inlinePhotos = [
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=240&h=240&q=80",
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=240&h=240&q=80",
+    ];
+    let photoIndex = 0;
+    let letterIndex = 0;
+    lines.forEach((line) => {
+      const words = (line.dataset.words ?? "").split(" ").filter(Boolean);
+      line.replaceChildren();
+      words.forEach((word, wordIndex) => {
+        if (wordIndex) line.append(document.createTextNode(" "));
+        const wordElement = document.createElement("span");
+        wordElement.className = "gc-statement-word";
+        for (const character of word) {
+          const letter = document.createElement("span");
+          letter.className = "gc-statement-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = character;
+          letter.style.setProperty("--letter-order", String(letterIndex++));
+          wordElement.append(letter);
+        }
+        line.append(wordElement);
+        if ((word === "GROW" || word === "WE") && photoIndex < inlinePhotos.length) {
+          const pill = document.createElement("span");
+          pill.className = "gc-statement-photo-pill";
+          pill.setAttribute("aria-hidden", "true");
+          const image = document.createElement("img");
+          image.src = inlinePhotos[photoIndex++];
+          image.alt = "";
+          pill.append(image);
+          line.append(pill);
+        }
+      });
+    });
+    animatedTitle.setAttribute("aria-label", "People grow when we connect");
+    if (reducedMotion) {
+      animatedStatement.classList.add("is-visible");
+    } else {
+      ScrollTrigger.create({
+        trigger: animatedStatement,
+        start: "top 72%",
+        once: true,
+        onEnter: () => {
+          animatedStatement.classList.add("is-visible");
+          gsap.fromTo(animatedStatement.querySelectorAll(".gc-statement-letter"),
+            { yPercent: 70, rotate: 4, opacity: 0, filter: "blur(8px)" },
+            { yPercent: 0, rotate: 0, opacity: 1, filter: "blur(0px)", stagger: 0.018, duration: 0.72, ease: "power3.out" }
+          );
+          gsap.fromTo(animatedStatement.querySelectorAll(".gc-statement-photo-pill"),
+            { scale: 0, opacity: 0, rotate: -14 },
+            { scale: 1, opacity: 1, rotate: 0, stagger: 0.12, duration: 0.8, ease: "back.out(1.7)", delay: 0.25 }
+          );
+          gsap.fromTo(animatedStatement.querySelector(".gc-animated-label"),
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, ease: "power2.out" }
+          );
+          gsap.fromTo(animatedStatement.querySelector(".gc-animated-emblem"),
+            { scale: 0.6, opacity: 0, rotate: -12 },
+            { scale: 1, opacity: 1, rotate: 0, duration: 0.8, ease: "power3.out", delay: 0.35 }
+          );
+        },
+      });
+      gsap.to(animatedStatement.querySelectorAll(".gc-statement-photo-pill img"), {
+        scale: 1,
+        duration: 1.3,
+        ease: "power2.out",
+        scrollTrigger: { trigger: animatedStatement, start: "top 72%", once: true },
+      });
+    }
+  }
+
   const statement = document.querySelector<HTMLElement>(".gc-statement-title");
   if (statement) {
     gsap.from(statement.querySelectorAll(".gc-letter"), {
