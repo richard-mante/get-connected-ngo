@@ -4,15 +4,15 @@
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Public Astro homepage and server-rendered story list/detail pages connected to published content endpoints.
 - Safe Tiptap JSON rendering with escaped text and constrained links/media.
-- Admin content editor with stories, programs, events, and pages; searchable/type/status-filtered content library; Tiptap rich text; structured program objectives and event date/time/location/registration fields; draft save and publish.
+- Admin content editor with stories, programs, events, and pages; searchable/type/status-filtered content library; Tiptap rich text; structured program objectives and event date/time/location/registration fields; draft save and publish. A separate Website content editor manages existing homepage section copy and featured public media without creating pages.
 - R2 media library workflow with S3 Signature Version 4 presigned PUT URLs: authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, private/public visibility, metadata editing, private preview, and reference-aware deletion. R2 S3 credentials stay server-side; browser upload CORS must be configured on the bucket.
 - Worker API with health route, published-content reads, Access-protected admin content/media routes, D1 persistence, R2 storage, and minimal feature-oriented Clean Architecture.
-- Public enquiry form, D1/API submission, protected admin inbox, status/note management, inbox search, and reply-by-email handoff are present in source.
+- Public contact form on the contact page and homepage, D1/API submission, protected admin inbox with message selection, status/internal-note updates, search/filter and pagination, and reply-by-email handoff are implemented in source.
 - Lightweight volunteer-interest form is available only when the organization enables recruitment in settings; submissions enter the protected enquiries inbox with volunteer details and follow-up status.
 - Program and event listing/detail routes on the public website; published content is fetched from the API, and event date/location details are rendered.
 - CMS-managed public pages can be published at their own slug (for example, an approved `about` page); contact and get-involved pages are present.
 - Sitemap and robots.txt endpoints, canonical URLs, Open Graph metadata, and a privacy-notice draft are present. The privacy wording requires organization review.
-- Organization settings editor and protected D1 API for approved organization name, contact channels, social URLs, footer text, and default SEO metadata; public SEO defaults and contact page use these settings.
+- Organization settings editor and protected D1 API for approved organization name, contact channels, social URLs, footer text, default SEO metadata, and structured homepage content; public SEO defaults, contact page, and homepage content use these settings.
 - D1 migrations added for organization settings, structured content metadata, and enquiry rate-limit storage.
 - Enquiry endpoint includes honeypot, server-side Turnstile verification (fails closed in production if the secret is absent), and D1-backed hashed-client rate limiting. Production sitekey/secret still require Cloudflare configuration.
 - GitHub Actions checks for workspace checks, static checks, and builds; workflow is configured for both main and development branches.
@@ -21,7 +21,7 @@
 ## Not yet end-to-end / launch blockers
 - No verified successful install, type-check, lint, or build yet. Recent Actions runs continue to fail very quickly with no job logs/steps available; this has not provided a code-level pass or actionable compiler output. Treat CI as unverified until a complete job runs.
 - The repository cannot be built in this working environment because outbound GitHub access is unavailable. Run the workflow again once runners are available and fix any actual code failures it reports.
-- Cloudflare D1 and R2 resources are not provisioned; `wrangler.jsonc` files still contain placeholder team/audience/admin/database/account values. R2 access key ID and secret must be set as Worker secrets.
+- Cloudflare D1 and R2 resources are not provisioned; `wrangler.jsonc` files still contain placeholder team/audience/admin/database/account values. R2 signing credentials and other Worker configuration values are declared under `vars` in `wrangler.jsonc` as requested; Wrangler vars are plaintext, so real credential values must never be committed.
 - Cloudflare Access applications, allowed origins, admin access, and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database; configure the R2 bucket CORS rule for the admin origin and test presigned image upload, metadata completion, public/private preview, and deletion against live Cloudflare resources.
 - Programs, events, and organization settings are now implemented in source but have not passed a verified workspace build or live deployment test. Team member management remains optional/not implemented.
@@ -39,4 +39,4 @@
 - Apply migrations, deploy API, deploy website, configure Access for the deployed admin/API, then test an actual admin login and public story publication.
 
 ## Honest readiness
-The foundation, program/event content workflow, organization settings, and initial enquiry workflow are present in source. The product is not launch-ready or proven end-to-end until CI completes, production Turnstile keys, privacy/retention controls, and optional team records are addressed, Cloudflare is configured, and live smoke tests pass.
+The foundation, program/event content workflow, organization settings, and initial enquiry workflow are present in source. The homepage content editor and contact inbox workflows have been added to the source, but the product is not launch-ready or proven end-to-end until CI completes, production Turnstile configuration, privacy/retention controls, Cloudflare resources, and live smoke tests are addressed.
