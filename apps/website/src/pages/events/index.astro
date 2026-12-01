@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import SiteIcon from "../../components/SiteIcon.astro";
-import { ArrowLeft01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type Item={id:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
 let items:Item[]=[];
@@ -12,7 +12,7 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=event`);if(respon
 <BaseLayout title="Events — Get Connected" description="Find published activities and events from Get Connected.">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="events" />
-<main class="story-page"><a class="story-back" href="/"><SiteIcon icon={ArrowLeft01Icon} size={16} /> Back to home</a><div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br /><em>with us.</em></h1><p>Discover activities and events shared by Get Connected.</p></div></div>
+<main class="story-page"><div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br /><em>with us.</em></h1><p>Discover activities and events shared by Get Connected.</p></div></div>
 {items.length?<div class="latest-stories">{items.map((item,index)=><article class="latest-story"><span class="story-number">{String(index+1).padStart(2,"0")}</span><div><small>{item.metadata?.startAt?new Date(item.metadata.startAt).toLocaleString("en-GH",{dateStyle:"medium",timeStyle:"short"}):"EVENT"}</small><h3><a href={`/events/${item.slug}`}>{item.title}</a></h3><p>{item.summary??"Find out more about this Get Connected event."}{item.metadata?.location?` · ${item.metadata.location}`:""}</p></div><a class="round" href={`/events/${item.slug}`} aria-label={`View ${item.title}`}><SiteIcon icon={ArrowUpRight01Icon} size={18} /></a></article>)}</div>:<div class="stories-empty"><p>Events will appear here when Get Connected publishes them.</p></div>}</main>
 <SiteFooter />
 </div>

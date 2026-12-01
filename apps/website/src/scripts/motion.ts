@@ -10,22 +10,78 @@ const menu = document.querySelector<HTMLButtonElement>("[data-menu]");
 const nav = document.querySelector<HTMLElement>("[data-nav]");
 
 function closeMenu() {
+  const wasOpen = menu?.getAttribute("aria-expanded") === "true";
   menu?.setAttribute("aria-expanded", "false");
   menu?.setAttribute("aria-label", "Open menu");
   nav?.classList.remove("open");
   document.body.classList.remove("menu-open");
+  document.documentElement.classList.remove("menu-open");
+  if (wasOpen) menu?.focus();
 }
 
 menu?.addEventListener("click", () => {
   const open = menu.getAttribute("aria-expanded") !== "true";
+  if (!open) {
+    closeMenu();
+    return;
+  }
   menu.setAttribute("aria-expanded", String(open));
-  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  nav?.classList.toggle("open", open);
-  document.body.classList.toggle("menu-open", open);
+  menu.setAttribute("aria-label", "Close menu");
+  nav?.classList.add("open");
+  document.body.classList.add("menu-open");
+  document.documentElement.classList.add("menu-open");
+  const links = nav?.querySelectorAll<HTMLAnchorElement>("a");
+  links?.[0]?.focus();
+  if (!reducedMotion && links?.length) {
+    gsap.fromTo(links, { autoAlpha: 0, y: 18 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.4,
+      stagger: 0.045,
+      ease: "power2.out",
+      clearProps: "transform,opacity,visibility",
+    });
+  }
 });
-nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => link.addEventListener("click", closeMenu));
+nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => link.addEventListener("click", () => {
+  menu?.setAttribute("aria-expanded", "false");
+  menu?.setAttribute("aria-label", "Open menu");
+  nav?.classList.remove("open");
+  document.body.classList.remove("menu-open");
+  document.documentElement.classList.remove("menu-open");
+}));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape") {
+    closeMenu();
+    return;
+  }
+  if (event.key === "Tab" && menu?.getAttribute("aria-expanded") === "true") {
+    const links = Array.from(nav?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+    const first = links[0] ?? menu;
+    const last = links[links.length - 1] ?? menu;
+    if (document.activeElement === menu && event.shiftKey) {
+      event.preventDefault();
+      last.focus();
+    } else if (document.activeElement === menu && !event.shiftKey) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      menu.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      menu.focus();
+    }
+  }
+});
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760) {
+    menu?.setAttribute("aria-expanded", "false");
+    menu?.setAttribute("aria-label", "Open menu");
+    nav?.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    document.documentElement.classList.remove("menu-open");
+  }
 });
 
 const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 24);
@@ -89,7 +145,14 @@ if (!reducedMotion) {
     }
     const heroImage = hero.querySelector(".gc-hero-media img");
     if (heroImage) {
-      gsap.from(heroImage, { scale: 1.08, duration: 1.4, ease: "power2.out", clearProps: "transform" });
+      gsap.fromTo(heroImage, { scale: 1.08 }, { scale: 1, duration: 1.4, ease: "power2.out" });
+      if (window.matchMedia("(min-width: 761px)").matches) {
+        gsap.fromTo(heroImage, { yPercent: -3 }, {
+          yPercent: 3,
+          ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+        });
+      }
     }
   }
 
@@ -139,25 +202,61 @@ if (!reducedMotion) {
       once: true,
       onEnter: () => {
         statement.classList.add("is-visible");
-        gsap.fromTo(statement.querySelectorAll(".gc-statement-letter"),
-          { yPercent: 30, rotate: 2 },
-          { yPercent: 0, rotate: 0, stagger: 0.012, duration: 0.65, ease: "power3.out", clearProps: "transform" }
-        );
-        gsap.fromTo(statement.querySelectorAll(".gc-statement-photo-pill"),
-          { scale: 0.85, rotate: -8 },
-          { scale: 1, rotate: 0, stagger: 0.1, duration: 0.7, ease: "back.out(1.5)", clearProps: "transform" }
-        );
+        const letters = statement.querySelectorAll(".gc-statement-letter");
+        if (letters.length) {
+          gsap.fromTo(letters,
+            { yPercent: 30, rotate: 2 },
+            { yPercent: 0, rotate: 0, stagger: 0.012, duration: 0.65, ease: "power3.out", clearProps: "transform" }
+          );
+        }
+        const photoPills = statement.querySelectorAll(".gc-statement-photo-pill");
+        if (photoPills.length) {
+          gsap.fromTo(photoPills,
+            { scale: 0.85, rotate: -8 },
+            { scale: 1, rotate: 0, stagger: 0.1, duration: 0.7, ease: "back.out(1.5)", clearProps: "transform" }
+          );
+        }
       },
     });
   }
 
-  gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
-    gsap.from(element, {
-      y: 18,
-      duration: 0.65,
+  gsap.utils.toArray<HTMLElement>(".reveal:not(.origin-program-card):not(.gc-statement-title)").forEach((element) => {
+    gsap.fromTo(element, { autoAlpha: 0, y: 30 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.75,
       ease: "power2.out",
-      clearProps: "transform",
-      scrollTrigger: { trigger: element, start: "top 90%", once: true },
+      clearProps: "transform,opacity,visibility",
+      scrollTrigger: { trigger: element, start: "top 88%", once: true },
     });
   });
+
+  gsap.utils.toArray<HTMLElement>(".origin-program-cards").forEach((group) => {
+    const cards = group.querySelectorAll<HTMLElement>(".origin-program-card");
+    if (cards.length) {
+      gsap.fromTo(cards, { autoAlpha: 0, y: 34 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: "power2.out",
+        clearProps: "transform,opacity,visibility",
+        scrollTrigger: { trigger: group, start: "top 82%", once: true },
+      });
+    }
+  });
+
+  if (window.matchMedia("(min-width: 761px)").matches) {
+    gsap.utils.toArray<HTMLElement>(".origin-feature-row").forEach((row) => {
+      const image = row.querySelector<HTMLElement>(".origin-feature-image img");
+      if (image) {
+        gsap.fromTo(image, { yPercent: -5, scale: 1.1 }, {
+          yPercent: 5,
+          scale: 1.1,
+          ease: "none",
+          scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.6 },
+        });
+      }
+    });
+  }
 }

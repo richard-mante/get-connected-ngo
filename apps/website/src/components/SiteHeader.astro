@@ -12,7 +12,7 @@ const { current, overlay = false } = Astro.props;
   <a class="origin-brand" href="/" aria-label="Get Connected home">
     <img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" />
   </a>
-  <nav class="origin-nav" data-nav aria-label="Main navigation">
+  <nav id="site-navigation" class="origin-nav" data-nav aria-label="Main navigation">
     <div class="origin-nav-group">
       <a href="/programs" aria-current={current === "programs" ? "page" : undefined}>Our work <SiteIcon icon={ArrowDown01Icon} size={16} /></a>
       <div class="origin-nav-dropdown">
@@ -26,7 +26,7 @@ const { current, overlay = false } = Astro.props;
     <a href="/contact" aria-current={current === "contact" ? "page" : undefined}>Contact</a>
   </nav>
   <a class="origin-header-cta" href="/get-involved" aria-current={current === "get-involved" ? "page" : undefined}>Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
-  <button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false">
+  <button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation">
     <SiteIcon class="origin-menu-open-icon" icon={Menu01Icon} size={21} />
     <SiteIcon class="origin-menu-close-icon" icon={Cancel01Icon} size={21} />
   </button>

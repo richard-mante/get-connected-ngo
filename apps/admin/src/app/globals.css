@@ -139,8 +139,17 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .editor-sidebar h2 { margin: 0 0 .8rem; font: 600 .9rem var(--gc-admin-display); }
 .editor-sidebar p, .editor-sidebar small { color: var(--gc-admin-muted); font-size: .72rem; line-height: 1.7; }
 .editor-sidebar button { width: 100%; margin: .3rem 0; }
-.editor-sidebar button.secondary, .site-image-field button.secondary, .upload-actions button.secondary, .media-detail-actions button.secondary { background: #eaf3f8; color: var(--gc-admin-deep); }
-.editor-sidebar button.secondary:hover, .site-image-field button.secondary:hover, .upload-actions button.secondary:hover, .media-detail-actions button.secondary:hover { background: #dcecf6; }
+.editor-sidebar button.secondary, .site-image-field button.secondary, .upload-actions button.secondary, .media-detail-actions button.secondary {
+  border: 1px solid var(--gc-admin-blue);
+  background: transparent;
+  color: var(--gc-admin-deep);
+}
+.editor-sidebar button.secondary:hover, .site-image-field button.secondary:hover, .upload-actions button.secondary:hover, .media-detail-actions button.secondary:hover {
+  border-color: var(--gc-admin-deep);
+  background: var(--gc-admin-soft);
+  color: var(--gc-admin-deep);
+  transform: none;
+}
 .editor-media-picker { margin: 1rem 0; padding: 1rem; border: 1px solid var(--gc-admin-line); border-radius: 1rem; background: #f8fbfd; }
 .content-json { margin-top: 1rem; }
 

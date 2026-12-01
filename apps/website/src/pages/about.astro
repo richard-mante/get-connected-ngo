@@ -3,13 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteIcon from "../components/SiteIcon.astro";
-import { ArrowLeft01Icon, ArrowUpRight01Icon, EarIcon, Link01Icon, Plant01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon, EarIcon, Link01Icon, Plant01Icon } from "@hugeicons/core-free-icons";
 ---
 <BaseLayout title="About Get Connected" description="Get Connected brings young people, communities, and opportunity closer through connection, belonging, and shared possibility.">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="about" />
 <main class="story-page about-page">
-<a class="story-back" href="/"><SiteIcon icon={ArrowLeft01Icon} size={16} /> Back to home</a>
 <header class="stories-heading"><div><p class="kicker">Get Connected / About</p><h1>Connection makes<br/><em>room for possibility.</em></h1><p>Get Connected exists because people should not have to navigate life, learning, or opportunity alone. We bring young people, communities, and people who care closer—so relationships can become a source of belonging and progress.</p></div></header>
 <section class="about-principles" aria-label="What guides Get Connected">
 <article><span class="principle-icon"><SiteIcon icon={EarIcon} size={22} /></span><span>01 / LISTEN</span><h2>Start with people.</h2><p>We listen to lived experience and community voices before deciding what meaningful support should look like.</p></article>
