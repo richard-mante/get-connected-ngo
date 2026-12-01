@@ -330,3 +330,7 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
 .event-meta-card { display: grid; gap: 1rem; padding: 1.2rem; border: 1px solid var(--gc-admin-line); border-radius: 1rem; background: #f8fbfd; }
 .event-meta-card h2 { margin: 0; font: 600 1rem var(--gc-admin-display); }
+
+.admin-topbar strong { color: var(--gc-admin-ink); font-weight: 700; }
+.admin-topbar a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .75rem; border-radius: 999px; transition: background .18s; }
+.admin-topbar a:hover { background: var(--gc-admin-soft); }
