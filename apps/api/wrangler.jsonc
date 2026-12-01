@@ -5,7 +5,7 @@
   "compatibility_date": "2025-02-14",
 
   // Wrangler vars are plaintext. Keep actual credentials out of Git.
-  // Local apps/api/.env values override these during local development.
+  // R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be configured as Worker secrets.
   "vars": {
     "APP_ENV": "production",
     "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
