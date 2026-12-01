@@ -31,8 +31,19 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <p class="origin-hero-sub">{home.heroDescription}</p>
 <div class="origin-hero-actions"><a class="origin-pill-button" href="/get-involved">{home.heroPrimaryLinkText} <span>↗</span></a><a class="origin-plain-link" href="/about">{home.heroSecondaryLinkText} <span>→</span></a></div></div>
 <div class="origin-hero-media gc-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=90"} alt={home.heroImageAlt} fetchpriority="high"/><div class="origin-image-caption"><span>{home.heroPhotoNoteTop}</span><strong>{home.heroPhotoNoteBottom}</strong></div></div>
-<div class="origin-hero-bottom"><span>{home.heroFoot}</span><a href="#suite">Explore our work <span>↓</span></a></div>
+<div class="origin-hero-bottom"><span>{home.heroFoot}</span><a href="#gc-animated-statement">Scroll to discover <span>↓</span></a></div>
 <div class="gc-hero-melt" aria-hidden="true"></div>
+</section>
+<section class="gc-animated-statement" id="gc-animated-statement" aria-labelledby="gc-animated-statement-title">
+  <div class="gc-animated-statement-inner">
+    <p class="origin-eyebrow gc-animated-label"><span></span> {home.statementEyebrow}</p>
+    <h2 class="gc-animated-title" id="gc-animated-statement-title" data-animated-words aria-label="People grow when we connect">
+      <span class="gc-animated-line" data-words="PEOPLE GROW"></span>
+      <span class="gc-animated-line" data-words="WHEN WE"></span>
+      <span class="gc-animated-line" data-words="CONNECT"></span>
+    </h2>
+    <div class="gc-animated-emblem" aria-hidden="true"><span>GC</span></div>
+  </div>
 </section>
 <section class="origin-suite gc-facts" id="suite"><div class="origin-section-heading reveal"><p class="origin-eyebrow"><span></span> {home.introLabel}</p><h2>{home.introTitle}<br/><em>{home.introEmphasis}</em></h2><p>{home.introDescription}</p><a class="origin-plain-link" href="/about">{home.introLinkText} <span>↗</span></a></div>
 <div class="origin-suite-panel reveal"><div class="origin-suite-top"><span>THE GET CONNECTED APPROACH</span><span>People first · Always</span></div><div class="origin-suite-grid">
