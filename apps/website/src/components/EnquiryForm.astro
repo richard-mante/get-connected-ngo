@@ -37,7 +37,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
         if(feedback)feedback.textContent="Thank you. Your enquiry has been received.";
       }catch(error){
         if(feedback)feedback.textContent=error instanceof Error?error.message:"We couldn't send your enquiry right now. Please try again shortly.";
-      }finally{if(submit)submit.disabled=false;}
+      }finally{(window as Window & {turnstile?:{reset:()=>void}}).turnstile?.reset();if(submit)submit.disabled=false;}
     });
   });
 </script>
