@@ -23,7 +23,7 @@
     {
       "binding": "DB",
       "database_name": "get-connected",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "4e80439a-a74e-4640-a283-b6c2c85ad228",
       "migrations_dir": "../../packages/database/drizzle"
     }
   ],
