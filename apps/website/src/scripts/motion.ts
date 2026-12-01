@@ -1,20 +1,128 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+
 gsap.registerPlugin(ScrollTrigger);
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const header = document.querySelector<HTMLElement>("[data-header]");
 const menu = document.querySelector<HTMLButtonElement>("[data-menu]");
 const nav = document.querySelector<HTMLElement>("[data-nav]");
-menu?.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));menu.setAttribute("aria-label",open?"Open menu":"Close menu");nav?.classList.toggle("open",!open);document.body.classList.toggle("menu-open",!open);});
-nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu?.setAttribute("aria-expanded","false");nav?.classList.remove("open");document.body.classList.remove("menu-open");}));
-const header=document.querySelector<HTMLElement>("[data-header]");
-const updateHeader=()=>header?.classList.toggle("scrolled",scrollY>20);
-updateHeader();addEventListener("scroll",updateHeader,{passive:true});
-if(!reduced){
- const lenis=new Lenis({lerp:.085,smoothWheel:true,syncTouch:false});
- lenis.on("scroll",ScrollTrigger.update);
- gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
- gsap.timeline({defaults:{ease:"power3.out"}}).from(".hero .eyebrow",{y:18,opacity:0,duration:.6}).from("[data-hero]",{y:42,opacity:0,duration:.9},"-=.3").from(".lead",{y:20,opacity:0,duration:.65},"-=.5").from(".actions>*",{y:14,opacity:0,stagger:.12,duration:.5},"-=.35").from("[data-hero-visual]",{y:28,opacity:0,duration:1},"-=.8");
- gsap.utils.toArray<HTMLElement>(".reveal").forEach(el=>gsap.from(el,{y:32,opacity:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 86%",once:true}}));
- gsap.to(".hero-photo img",{yPercent:6,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.7}});
+
+function closeMenu() {
+  menu?.setAttribute("aria-expanded", "false");
+  menu?.setAttribute("aria-label", "Open menu");
+  nav?.classList.remove("open");
+  document.body.classList.remove("menu-open");
+}
+
+menu?.addEventListener("click", () => {
+  const isOpen = menu.getAttribute("aria-expanded") === "true";
+  menu.setAttribute("aria-expanded", String(!isOpen));
+  menu.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+  nav?.classList.toggle("open", !isOpen);
+  document.body.classList.toggle("menu-open", !isOpen);
+});
+
+nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
+});
+
+const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 20);
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
+
+if (!reducedMotion) {
+  const lenis = new Lenis({
+    lerp: 0.085,
+    smoothWheel: true,
+    syncTouch: false,
+    anchors: { offset: -80 },
+  });
+
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // Hero: short, editorial entrance with the image arriving last.
+  const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
+  hero
+    .from(".hero .eyebrow", { y: 18, opacity: 0, duration: 0.55 })
+    .from("[data-hero]", { y: 44, opacity: 0, duration: 0.85 }, "-=0.25")
+    .from(".lead", { y: 20, opacity: 0, duration: 0.6 }, "-=0.45")
+    .from(".actions > *", { y: 14, opacity: 0, stagger: 0.1, duration: 0.45 }, "-=0.3")
+    .from(".hero-foot", { opacity: 0, y: 10, duration: 0.4 }, "-=0.2")
+    .from("[data-hero-visual]", { y: 32, opacity: 0, duration: 0.9 }, "-=0.7");
+
+  // Each section enters once; grouped cards arrive with a gentle stagger.
+  gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
+    gsap.from(element, {
+      y: 28,
+      opacity: 0,
+      duration: 0.75,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: element,
+        start: "top 88%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.from(".work-card", {
+    y: 38,
+    opacity: 0,
+    stagger: 0.16,
+    duration: 0.8,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: ".work-grid",
+      start: "top 82%",
+      once: true,
+    },
+  });
+
+  // A restrained image drift adds depth without locking or hijacking scroll.
+  gsap.to(".hero-photo img", {
+    yPercent: 7,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 0.7,
+    },
+  });
+
+  gsap.utils.toArray<HTMLElement>(".work-image img, .stories-photo img").forEach((image) => {
+    gsap.from(image, {
+      scale: 1.12,
+      duration: 1.1,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: image,
+        start: "top 90%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.from(".statement h2", {
+    y: 35,
+    opacity: 0,
+    duration: 0.9,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: ".statement",
+      start: "top 75%",
+      once: true,
+    },
+  });
+
+  // Keep ScrollTrigger in sync after responsive layout changes.
+  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
