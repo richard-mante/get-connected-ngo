@@ -14,14 +14,14 @@
 - Sitemap and robots.txt endpoints, canonical URLs, Open Graph metadata, and a privacy-notice draft are present. The privacy wording requires organization review.
 - Organization settings editor and protected D1 API for approved organization name, contact channels, social URLs, footer text, default SEO metadata, and structured homepage content; public SEO defaults, contact page, and homepage content use these settings.
 - D1 migrations added for organization settings, structured content metadata, and enquiry rate-limit storage.
-- Enquiry endpoint includes a honeypot and D1-backed hashed-client rate limiting. Turnstile is intentionally disabled for now.
+- Enquiry endpoint includes a honeypot and D1-backed hashed-client rate limiting. Optional Turnstile verification is implemented server-side and activates when both the public site key and Worker secret are configured.
 - GitHub Actions checks for workspace checks, static checks, and builds; workflow is configured for the `main` branch.
 - Product scope and release acceptance checklist documented in [LAUNCH_SCOPE.md](./LAUNCH_SCOPE.md). Sponsorships are explicitly excluded from this release.
 
 ## Not yet end-to-end / launch blockers
 - No verified successful install, type-check, lint, or build yet. Recent Actions runs continue to fail very quickly with no job logs/steps available; this has not provided a code-level pass or actionable compiler output. Treat CI as unverified until a complete job runs.
 - The repository cannot be built in this working environment because outbound GitHub access is unavailable. Run the workflow again once runners are available and fix any actual code failures it reports.
-- Cloudflare D1 and R2 resources are not provisioned; `wrangler.jsonc` files still contain placeholder team/audience/database/account values. R2 signing credentials and other Worker configuration values are declared under `vars` in `wrangler.jsonc` as requested; Wrangler vars are plaintext, so real credential values must never be committed.
+- Cloudflare D1 and R2 resources are not provisioned; `wrangler.jsonc` files still contain placeholder team/audience/database/account values. R2 signing credentials are configured as Worker secrets; non-secret Worker configuration remains in `wrangler.jsonc`. Previously committed R2 credentials were removed from the current file and must be rotated because repository history may still expose them.
 - Cloudflare Access applications, allowed origins, staff access policies, and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database; configure the R2 bucket CORS rule for the admin origin and test presigned image upload, metadata completion, public/private preview, and deletion against live Cloudflare resources.
 - Programs, events, and organization settings are now implemented in source but have not passed a verified workspace build or live deployment test. Team member management remains optional/not implemented.
@@ -33,7 +33,7 @@
 - Homepage program concepts, stock photography, and provisional copy must be confirmed/replaced with official NGO information before publication.
 
 ## Environment setup still required
-- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in local `apps/api/.env` or the uncommitted `wrangler.jsonc` `vars` configuration; no Wrangler secret commands are used.
+- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets for deployment or in the ignored local `apps/api/.env` for development.
 - Create the D1 database and R2 bucket; replace the D1 ID and verify bucket names.
 - Set NEXT_PUBLIC_API_BASE_URL for admin and PUBLIC_API_BASE_URL for the Astro website; 
 - Apply migrations, deploy API, deploy website, configure Access for the deployed admin/API, then test an actual admin login and public story publication.
