@@ -297,3 +297,33 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .detail-actions { flex-direction: column; }
   .detail-actions>* { width: 100%; }
 }
+
+
+/* Consistent finishing details across the CMS workspace. */
+.admin-dashboard .dashboard-welcome { align-items: center; }
+.admin-dashboard .dashboard-highlight { border: 1px solid #0b5b91; box-shadow: 0 18px 48px #062f5010; }
+.dashboard-tool { transition: border-color .2s, box-shadow .2s, transform .2s, background .2s; }
+.dashboard-tool:hover { border-color: #b7d9ef; box-shadow: 0 14px 32px #062f500c; transform: translateY(-2px); }
+.content-list-tools input:focus, .content-list-tools select:focus, .toolbar input:focus, .toolbar select:focus,
+.media-tools input:focus, .media-tools select:focus, .field-label input:focus, .field-label textarea:focus,
+.field-label select:focus, .enquiry-detail select:focus, .enquiry-detail textarea:focus {
+  outline: none; border-color: #70b8e5; box-shadow: 0 0 0 4px #0879c916; background: #fff;
+}
+.content-table-row { transition: background .16s, box-shadow .16s; }
+.content-table-row:hover { background: #f5fbff; box-shadow: inset 3px 0 var(--gc-admin-blue); }
+.enquiry-item { transition: background .16s, border-color .16s; }
+.enquiry-item:hover { background: #f5fbff; }
+.enquiry-item.selected { border-color: #a8d2ec; background: #edf7fd; }
+.settings-form-card { display: grid; gap: 1rem; padding: 1.5rem; border: 1px solid var(--gc-admin-line); border-radius: 1.1rem; background: #fff; }
+.settings-toggle-row { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; padding: 1rem; border: 1px solid var(--gc-admin-line); border-radius: .85rem; background: #fff; }
+.settings-toggle-row input { accent-color: var(--gc-admin-blue); width: 18px; height: 18px; }
+.settings-note { margin: .75rem 0 0; color: var(--gc-admin-muted); font-size: .72rem; line-height: 1.7; }
+.settings-save-row { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+.settings-save-row button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .75rem 1.2rem; border: 0; border-radius: 999px; background: var(--gc-admin-blue); color: #fff; font-size: .75rem; font-weight: 700; }
+.settings-save-row button:hover { background: var(--gc-admin-deep); }
+.settings-save-row button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .settings-form-card { padding: 1rem; }
+  .settings-save-row { align-items: stretch; flex-direction: column; }
+  .settings-save-row button { width: 100%; }
+}
