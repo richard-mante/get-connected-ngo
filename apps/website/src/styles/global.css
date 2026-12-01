@@ -490,3 +490,10 @@ h1, h2, h3 { text-wrap: balance; }
   .gc-editorial .gc-hero-inner { max-width: 640px; }
   .gc-editorial .origin-hero h1 { font-size: clamp(3.5rem, 6.2vw, 5.3rem); }
 }
+
+
+/* Hero copy shares the exact left content rail used by the sections below. */
+.gc-editorial .gc-hero-inner {
+  width: min(100%, 1200px);
+  max-width: none;
+}
