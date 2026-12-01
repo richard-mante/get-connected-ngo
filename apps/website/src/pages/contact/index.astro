@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import EnquiryForm from "../../components/EnquiryForm.astro";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type Settings={organizationName?:string;contactEmail?:string;contactPhone?:string;publicAddress?:string;websiteUrl?:string;facebookUrl?:string;instagramUrl?:string;linkedinUrl?:string;footerText?:string};
@@ -8,10 +10,10 @@ try{const response=await fetch(`${apiBase}/api/v1/settings`);if(response.ok){con
 ---
 <BaseLayout title="Contact — Get Connected" description="Contact Get Connected with a question or enquiry.">
 <div class="gc-editorial gc-inner-page">
-<header class="origin-header scrolled" data-header><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><nav class="origin-nav" data-nav aria-label="Main navigation"><a href="/programs">Programs</a><a href="/events">Events</a><a href="/stories">Stories</a><a href="/contact" aria-current="page">Contact</a></nav><a class="origin-header-cta" href="/#join">Get involved ↗</a><button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button></header>
+<SiteHeader current="contact" />
 <main class="story-page"><a class="story-back" href="/">← Back to home</a><div class="stories-heading"><div><p class="kicker">Get Connected / Contact</p><h1>Let's start<br /><em>a conversation.</em></h1><p>Have a question or want to connect with Get Connected? Send an enquiry and the team can follow up.</p></div></div>
 <div class="editor-grid"><section class="editor-main"><EnquiryForm /></section><aside class="editor-sidebar"><section><h2>Contact details</h2>{settings.contactEmail&&<p><strong>Email</strong><br/><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></p>}{settings.contactPhone&&<p><strong>Phone</strong><br/><a href={`tel:${settings.contactPhone}`}>{settings.contactPhone}</a></p>}{settings.publicAddress&&<p><strong>Address</strong><br/>{settings.publicAddress}</p>}{!settings.contactEmail&&!settings.contactPhone&&!settings.publicAddress&&<p>Official contact details will be added when confirmed by Get Connected.</p>}{(settings.websiteUrl||settings.facebookUrl||settings.instagramUrl||settings.linkedinUrl)&&<p><strong>Follow / visit</strong><br/>{settings.websiteUrl&&<><a href={settings.websiteUrl} target="_blank" rel="noopener noreferrer">Website</a>{" · "}</>}{settings.facebookUrl&&<><a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a>{" · "}</>}{settings.instagramUrl&&<><a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>{" · "}</>}{settings.linkedinUrl&&<a href={settings.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>}</p>}</section></aside></div>
 </main>
-<footer class="origin-footer"><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" /></a><p>{settings.footerText||"Your network is your net worth."}</p><div><span>© {new Date().getFullYear()} Get Connected</span><a href="/">Home ↑</a></div></footer>
+<SiteFooter footerText={settings.footerText} />
 </div>
 </BaseLayout>
