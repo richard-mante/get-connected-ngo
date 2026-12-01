@@ -69,7 +69,7 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
     <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">{home.storiesLabel}</p><h2 class="gc-home-heading">Real people.<br/><em>Shared possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <span aria-hidden="true">↗</span></a></div>
     {stories.length?<div class="gc-home-story-grid">
       <a class="gc-home-story-main reveal" href={"/stories/"+stories[0].slug}>
-        {stories[0].metadata?.coverImageId&&<img class="gc-home-story-cover" src={apiBase+"/media/"+stories[0].metadata.coverImageId} alt="" loading="lazy"/>}
+        <img class="gc-home-story-cover" src={stories[0].metadata?.coverImageId?apiBase+"/media/"+stories[0].metadata.coverImageId:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85"} alt="" loading="lazy"/>
         <div><p class="gc-home-kicker">{stories[0].publishedAt?new Date(stories[0].publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"short",day:"numeric"}):"COMMUNITY STORY"}</p><h3>{stories[0].title}</h3><p>{stories[0].summary??"A story from the Get Connected community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div>
       </a>
       <div class="gc-home-story-side">{stories.slice(1,3).map(story=><article class="gc-home-story-item reveal"><small>{story.publishedAt?new Date(story.publishedAt*1000).toLocaleDateString("en-GH",{year:"numeric",month:"short",day:"numeric"}):"GET CONNECTED"}</small><h3>{story.title}</h3><a href={"/stories/"+story.slug}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
