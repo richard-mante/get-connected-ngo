@@ -114,7 +114,7 @@ if (!reducedMotion) {
           wordElement.append(letter);
         }
         line.append(wordElement);
-        if ((word === "GROW" || word === "WE") && photoIndex < inlinePhotos.length) {
+        if ((word === "BELIEF" || word === "CHANGE") && photoIndex < inlinePhotos.length) {
           const pill = document.createElement("span");
           pill.className = "gc-statement-photo-pill";
           pill.setAttribute("aria-hidden", "true");
