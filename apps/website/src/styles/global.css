@@ -510,3 +510,63 @@
  .gc-editorial .origin-quote h2{font-size:clamp(2.8rem,11.4vw,5.2rem)}
  .gc-editorial .origin-program-image{aspect-ratio:4/4.8}
 }
+
+/* Shared editorial treatment for all secondary public pages */
+.gc-inner-page{min-height:100vh;background:#fff;color:#343a40}
+.gc-inner-page .origin-header.scrolled{position:fixed;top:0;left:0;right:0;height:76px;padding:0 clamp(22px,5.5vw,88px);background:rgba(255,255,255,.96);border-bottom:1px solid rgba(13,117,191,.14);backdrop-filter:blur(18px)}
+.gc-inner-page .origin-brand{background:#fff;padding:5px 10px;line-height:0}
+.gc-inner-page .origin-brand-logo{display:block;width:clamp(118px,13vw,158px);height:auto;max-height:68px;object-fit:contain}
+.gc-inner-page .origin-nav{gap:clamp(16px,2.4vw,34px);color:#26313a;font-size:.78rem}
+.gc-inner-page .origin-header-cta{background:#0D75BF;color:#fff;padding:13px 18px;border-radius:100px;font-size:.75rem;font-weight:700}
+.gc-inner-page .origin-header-cta:hover{background:#064B7A}
+.gc-inner-page .origin-menu{border:1px solid rgba(13,117,191,.2);color:#343a40}
+.gc-inner-page .story-page{max-width:1500px;margin:0 auto;padding:clamp(145px,17vh,190px) clamp(22px,7vw,110px) 110px;min-height:75vh}
+.gc-inner-page .story-back{display:inline-flex;align-items:center;gap:10px;color:#0D75BF;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:clamp(45px,7vw,90px)}
+.gc-inner-page .stories-heading{max-width:1100px;margin:0 0 clamp(55px,8vw,100px)}
+.gc-inner-page .stories-heading .kicker{color:#0D75BF;letter-spacing:.17em;font-size:.65rem}
+.gc-inner-page .stories-heading h1{font:500 clamp(4rem,9vw,9rem)/.92 "Bodoni Moda",Georgia,serif;letter-spacing:-.055em;color:#343a40;margin:25px 0}
+.gc-inner-page .stories-heading h1 em{color:#0D75BF;font-style:normal}
+.gc-inner-page .stories-heading p:not(.kicker){max-width:570px;color:#667681;font-size:clamp(.98rem,1.3vw,1.15rem);line-height:1.85}
+.gc-inner-page .latest-stories{margin-top:0;border-top:1px solid rgba(13,117,191,.18)}
+.gc-inner-page .latest-story{grid-template-columns:58px minmax(0,1fr) 50px;gap:24px;padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid rgba(13,117,191,.18)}
+.gc-inner-page .latest-story h3{font:500 clamp(1.8rem,3.2vw,3.3rem)/1.1 "Bodoni Moda",Georgia,serif;letter-spacing:-.035em;color:#343a40;margin:12px 0}
+.gc-inner-page .latest-story p{max-width:720px;color:#667681;font-size:.92rem;line-height:1.8}
+.gc-inner-page .latest-story small{color:#0D75BF;letter-spacing:.14em;font-size:.62rem}
+.gc-inner-page .story-number{color:#0D75BF;font-size:.72rem}
+.gc-inner-page .round{width:48px;height:48px;border-color:rgba(13,117,191,.25);color:#0D75BF}
+.gc-inner-page .round:hover{background:#0D75BF;color:#fff}
+.gc-inner-page .stories-empty{padding:clamp(30px,5vw,60px);background:#f3f8fb;border:0}
+.gc-inner-page .stories-empty p{color:#667681;max-width:600px;line-height:1.8}
+.gc-inner-page .story-header{max-width:980px;margin:0 auto clamp(60px,9vw,110px)}
+.gc-inner-page .story-header h1{font:500 clamp(3.6rem,8vw,8rem)/.98 "Bodoni Moda",Georgia,serif;letter-spacing:-.055em;color:#343a40}
+.gc-inner-page .story-header h1 em{color:#0D75BF;font-style:normal}
+.gc-inner-page .story-header .story-summary{color:#667681;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.85}
+.gc-inner-page .rich-content{max-width:760px;color:#465b68;font-size:1.04rem;line-height:1.95}
+.gc-inner-page .rich-content h2,.gc-inner-page .rich-content h3{font-family:"Bodoni Moda",Georgia,serif;color:#343a40}
+.gc-inner-page .rich-content blockquote{border-color:#0D75BF;color:#0D75BF}
+.gc-inner-page .editor-grid{max-width:1150px;margin:0 auto;gap:clamp(30px,6vw,90px)}
+.gc-inner-page .editor-sidebar section{padding:28px;background:#f3f8fb;border:0}
+.gc-inner-page .editor-sidebar h2{font:500 1.7rem "Bodoni Moda",Georgia,serif;color:#343a40}
+.gc-inner-page .editor-sidebar a{color:#0D75BF}
+.gc-inner-page .join-inner{max-width:1100px;margin:0 auto;background:#064B7A;color:#fff;padding:clamp(35px,6vw,80px);text-align:left}
+.gc-inner-page .join-inner h2{font:500 clamp(2.8rem,6vw,5.5rem)/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.04em;color:#fff}
+.gc-inner-page .join-inner h2 em{color:#a9dfff}
+.gc-inner-page .footer,.gc-inner-page .origin-footer{background:#fff}
+.gc-inner-page .origin-footer{padding:38px clamp(22px,5.5vw,88px) 22px}
+.gc-inner-page .origin-footer>p{color:#667681}
+@media(max-width:760px){
+ .gc-inner-page .origin-header.scrolled{height:68px;padding:0 18px}
+ .gc-inner-page .origin-brand{padding:4px 7px}
+ .gc-inner-page .origin-brand-logo{width:105px;max-height:56px}
+ .gc-inner-page .origin-header-cta{padding:11px 13px;font-size:.68rem;margin-left:auto;margin-right:10px}
+ .gc-inner-page .story-page{padding:115px 20px 75px}
+ .gc-inner-page .story-back{margin-bottom:38px}
+ .gc-inner-page .stories-heading{margin-bottom:45px}
+ .gc-inner-page .stories-heading h1{font-size:clamp(3.3rem,13vw,5.2rem);margin:18px 0}
+ .gc-inner-page .latest-story{grid-template-columns:25px minmax(0,1fr) 34px;gap:10px;padding:25px 0}
+ .gc-inner-page .latest-story h3{font-size:1.65rem}
+ .gc-inner-page .latest-story p{font-size:.82rem}
+ .gc-inner-page .round{width:34px;height:34px}
+ .gc-inner-page .story-header h1{font-size:clamp(3rem,12vw,5rem)}
+ .gc-inner-page .join-inner{padding:28px 20px}
+}
