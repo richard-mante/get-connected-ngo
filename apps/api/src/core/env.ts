@@ -4,6 +4,7 @@ export interface Env {
  ACCESS_TEAM_DOMAIN:string;
  ACCESS_AUD:string;
  ALLOWED_ORIGINS:string;
+ TURNSTILE_SECRET_KEY?:string;
  R2_ACCOUNT_ID:string;
  R2_BUCKET_NAME:string;
  R2_ACCESS_KEY_ID:string;
