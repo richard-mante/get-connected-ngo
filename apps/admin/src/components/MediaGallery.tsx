@@ -41,10 +41,18 @@ export function MediaGallery({items,onSelect,publicOnly=false}:Props){
  };
  const submitUpload=async()=>{
   if(!file)return;setUploading(true);setUploadError("");
-  try{const form=new FormData();form.set("file",file);form.set("alt",alt);form.set("caption",caption);form.set("visibility",visibility);
-   const response=await fetch(`${API_BASE}/api/v1/admin/media`,{method:"POST",body:form,credentials:"include"});
-   const data=await response.json() as {item?:MediaItem;error?:string};if(!response.ok)throw new Error(data.error??"Upload failed.");
-   if(items){setUploadError("Upload succeeded. Refresh this picker to see the new asset.");}else{setLoaded(current=>[data.item!,...current]);}
+  try{
+   const requestBody={filename:file.name,contentType:file.type,size:file.size,alt,caption,visibility};
+   const signedResponse=await fetch(`${API_BASE}/api/v1/admin/media/presign`,{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify(requestBody)});
+   const signedData=await signedResponse.json() as {upload?:{mediaId:string;objectKey:string;uploadUrl:string;headers:Record<string,string>;filename:string;contentType:string;size:number;alt:string|null;caption:string|null;visibility:"public"|"private"};error?:string};
+   if(!signedResponse.ok||!signedData.upload)throw new Error(signedData.error??"Could not prepare the R2 upload.");
+   const signed=signedData.upload;
+   const uploadResponse=await fetch(signed.uploadUrl,{method:"PUT",headers:signed.headers,body:file});
+   if(!uploadResponse.ok)throw new Error("Direct R2 upload failed. Check the R2 bucket CORS policy and ensure the signed Content-Type matches the file.");
+   const completedResponse=await fetch(`${API_BASE}/api/v1/admin/media/complete`,{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({mediaId:signed.mediaId,objectKey:signed.objectKey,filename:signed.filename,contentType:signed.contentType,size:signed.size,alt:signed.alt,caption:signed.caption,visibility:signed.visibility})});
+   const completedData=await completedResponse.json() as {item?:MediaItem;error?:string};
+   if(!completedResponse.ok||!completedData.item)throw new Error(completedData.error??"Upload completed but the media record could not be saved.");
+   if(items){setUploadError("Upload succeeded. Refresh this picker to see the new asset.");}else{setLoaded(current=>[completedData.item!,...current]);}
    setFile(null);setAlt("");setCaption("");
   }catch(e){setUploadError(e instanceof Error?e.message:"Upload failed.");}finally{setUploading(false);}
  };

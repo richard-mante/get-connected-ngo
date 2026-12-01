@@ -1,0 +1,74 @@
+---
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
+const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
+---
+<form class="enquiry-form" data-enquiry-form data-api-base={apiBase} data-turnstile={turnstileSiteKey?"true":"false"}>
+  <div class="enquiry-fields">
+    <label>Name <input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your name" /></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" /></label>
+    <label>Phone <span class="field-optional">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your phone number" /></label>
+    <label>Subject <input name="subject" required minlength="3" maxlength="160" placeholder="What would you like to discuss?" /></label>
+    <label class="enquiry-message">Message <textarea name="message" required minlength="10" maxlength="5000" rows="5" placeholder="Tell us a little more…"></textarea></label>
+  </div>
+  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
+  {!turnstileSiteKey&&<p class="enquiry-config-note">Form verification is not configured in this preview. Please contact Get Connected through its approved contact channel.</p>}
+  <label class="enquiry-consent"><input name="consent" type="checkbox" required /> <span>I agree that Get Connected may use these details to respond to my enquiry. Read our <a href="/privacy">privacy notice</a>.</span></label>
+  <label class="enquiry-trap" aria-hidden="true">Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <button class="button" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+  <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite"></p>
+</form>
+{turnstileSiteKey&&<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  declare global {
+    interface Window { turnstile?: { reset: () => void } }
+  }
+  document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]").forEach((form) => {
+    const feedback=form.querySelector<HTMLElement>("[data-enquiry-feedback]");
+    const submit=form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form.addEventListener("submit",async(event)=>{
+      event.preventDefault();
+      if(!form.reportValidity())return;
+      const values=new FormData(form);
+      const payload:Record<string,unknown>=Object.fromEntries(values.entries());
+      payload.consent=values.get("consent")==="on";
+      if(form.dataset.turnstile==="true"&&!values.get("cf-turnstile-response")){
+        if(feedback)feedback.textContent="Please complete the verification before sending.";
+        return;
+      }
+      if(submit)submit.disabled=true;
+      if(feedback)feedback.textContent="Sending your enquiry…";
+      try{
+        const response=await fetch(`${form.dataset.apiBase}/api/v1/enquiries`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+        const data=await response.json() as {error?:string};
+        if(!response.ok)throw new Error(data.error??"We couldn't send your enquiry.");
+        form.reset();
+        window.turnstile?.reset();
+        if(feedback)feedback.textContent="Thank you. Your enquiry has been received.";
+      }catch(error){
+        if(feedback)feedback.textContent=error instanceof Error?error.message:"We couldn't send your enquiry right now. Please try again shortly.";
+        window.turnstile?.reset();
+      }finally{if(submit)submit.disabled=false;}
+    });
+  });
+</script>
+<style>
+  .enquiry-form{display:grid;gap:1.15rem;margin-top:2rem;max-width:48rem;width:100%;padding:clamp(1.1rem,3vw,2rem);border:1px solid rgba(15,52,71,.1);border-radius:1.25rem;background:#fff;box-shadow:0 18px 50px rgba(10,47,65,.08)}
+  .enquiry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+  .enquiry-form label{display:grid;gap:.5rem;font-size:.8rem;font-weight:600;color:#214655}
+  .enquiry-form .field-optional{display:inline;color:#8497a0;font-size:.72rem;font-weight:400}
+  .enquiry-form input:not([type=checkbox]),.enquiry-form textarea{width:100%;min-width:0;border:1px solid #dce7eb;border-radius:.75rem;background:#fbfdfe;color:#123547;padding:.9rem 1rem;font:inherit;font-weight:400;transition:border-color .18s,box-shadow .18s,background .18s}
+  .enquiry-form input::placeholder,.enquiry-form textarea::placeholder{color:#9aabb2}
+  .enquiry-form input:focus,.enquiry-form textarea:focus{outline:none;border-color:#1785a0;background:#fff;box-shadow:0 0 0 3px rgba(23,133,160,.12)}
+  .enquiry-form textarea{resize:vertical;min-height:140px;line-height:1.65}
+  .enquiry-message{grid-column:1/-1}
+  .enquiry-consent{display:flex!important;align-items:flex-start;gap:.7rem!important;font-size:.75rem!important;line-height:1.6;font-weight:400!important;color:#71858e!important}
+  .enquiry-consent input{margin-top:.25rem;accent-color:#0b627a;flex-shrink:0}
+  .enquiry-consent a{color:#0b6f89;text-underline-offset:3px}
+  .enquiry-trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .enquiry-feedback{min-height:1.4rem;margin:0;font-size:.85rem;line-height:1.5;color:#0b6f89}
+  .enquiry-config-note{font-size:.8rem;line-height:1.5;color:#71858e;background:#f4f8fa;border-radius:.7rem;padding:.8rem}
+  .enquiry-form button:disabled{opacity:.6;cursor:wait}
+  .enquiry-form .button{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;width:max-content;max-width:100%;border:0;border-radius:.8rem;background:#0b627a;color:#fff;padding:1rem 1.25rem;font:inherit;font-weight:700;cursor:pointer;transition:transform .18s,background .18s}
+  .enquiry-form .button:hover{background:#084e63;transform:translateY(-1px)}
+  @media(max-width:600px){.enquiry-fields{grid-template-columns:1fr}.enquiry-message{grid-column:auto}.enquiry-form .button{width:100%}}
+</style>
