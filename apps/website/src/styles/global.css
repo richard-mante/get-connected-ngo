@@ -571,3 +571,5 @@ h1, h2, h3 { text-wrap: balance; }
   .gc-editorial .origin-footer-explore { gap: .7rem 1rem; }
   .gc-editorial .origin-footer-bottom { align-items: flex-start; flex-direction: column; gap: .65rem; }
 }
+
+.gc-editorial .origin-footer-brand>p { color: var(--gc-muted); font-size: .8rem; line-height: 1.7; }
