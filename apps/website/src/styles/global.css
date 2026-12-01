@@ -206,7 +206,7 @@
   --gc-sea:#0D75BF;
   --gc-blue:#2DA8DC;
   --gc-aqua:#91d5df;
-  --gc-line:rgba(13,117,191,.18);
+  --gc-line:rgba(13,117,191,.18);\n  --gc-green:#056839;\n  --gc-yellow:#FED504;\n  --gc-orange:#F7941D;\n  --gc-red:#EE1B24;
   --gc-display:"Bodoni Moda",Georgia,serif;
   --gc-body:"Inter","DM Sans",sans-serif;
   background:var(--gc-paper);
@@ -447,4 +447,4 @@
   .gc-editorial .gc-motion-ready .gc-statement-photo-pill,
   .gc-editorial .gc-motion-ready .gc-animated-emblem{opacity:1;transform:none;filter:none}
 }
-\n/* Brand logo sizing */\n.gc-editorial .origin-brand-logo{display:block;width:clamp(105px,12vw,145px);height:auto;max-height:76px;object-fit:contain}\n@media(max-width:760px){.gc-editorial .origin-brand-logo{width:100px;max-height:58px}}\n
+\n/* Brand logo sizing */\n.gc-editorial .origin-brand-logo{display:block;width:clamp(105px,12vw,145px);height:auto;max-height:76px;object-fit:contain}\n@media(max-width:760px){.gc-editorial .origin-brand-logo{width:100px;max-height:58px}}\n\n.gc-editorial .origin-footer-logo{width:clamp(110px,13vw,155px);max-height:84px}\n.gc-editorial .origin-header.scrolled .origin-brand-logo{width:clamp(95px,10vw,125px);max-height:64px}\n@media(max-width:760px){.gc-editorial .origin-header.scrolled .origin-brand-logo{width:90px;max-height:55px}.gc-editorial .origin-footer-logo{width:125px}}\n
