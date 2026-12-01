@@ -1,9 +1,19 @@
 import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
-const keys=["organizationName","contactEmail","contactPhone","publicAddress","websiteUrl","facebookUrl","instagramUrl","linkedinUrl","footerText","defaultSeoTitle","defaultSeoDescription","volunteerRecruitmentEnabled"] as const;
+const homeContentKeys=["heroEyebrow","heroTitleLine","heroTitleEmphasis","heroDescription","heroFoot","heroImageId","heroImageAlt","introLabel","introTitle","introEmphasis","introDescription","introLinkText","workLabel","workTitleLine","workTitleEmphasis","workDescription","workCard1Category","workCard1Title","workCard1ImageId","workCard1ImageAlt","workCard2Category","workCard2Title","workCard2ImageId","workCard2ImageAlt","statementEyebrow","statementTitleLine","statementTitleEmphasis","statementFooterLeft","statementFooterRight","storiesTitleLine","storiesTitleEmphasis","storiesDescription","eventsTitleLine","eventsTitleEmphasis","eventsDescription","ctaEyebrow","ctaTitleLine","ctaTitleEmphasis","ctaDescription"] as const;
+type HomeContent=Record<(typeof homeContentKeys)[number],string>;
+const defaultHomeContent:HomeContent={
+ heroEyebrow:"People. Possibility. Progress.",heroTitleLine:"When we connect,",heroTitleEmphasis:"we grow",heroDescription:"Every community has the power to thrive. We bring people, ideas, and opportunities together to make that possibility real.",heroFoot:"Creating change, side by side",heroImageId:"",heroImageAlt:"Community members gathering together",
+ introLabel:"Our belief",introTitle:"A better future doesn't happen",introEmphasis:"alone.",introDescription:"It starts when people come together—with care, courage, and the belief that every person deserves the chance to thrive.",introLinkText:"Discover our purpose",
+ workLabel:"What we do",workTitleLine:"Building possibility,",workTitleEmphasis:"together.",workDescription:"Real progress grows from listening, learning, and working side by side.",workCard1Category:"COMMUNITY",workCard1Title:"Stronger, together",workCard1ImageId:"",workCard1ImageAlt:"People working together around a table",workCard2Category:"OPPORTUNITY",workCard2Title:"Room to become",workCard2ImageId:"",workCard2ImageAlt:"Young people learning together",
+ statementEyebrow:"The heart of Get Connected",statementTitleLine:"Every connection",statementTitleEmphasis:"can change a story.",statementFooterLeft:"Listen deeply. Act together.",statementFooterRight:"Make room for possibility.",
+ storiesTitleLine:"Every connection",storiesTitleEmphasis:"has a story.",storiesDescription:"Meet the people, ideas, and moments behind our shared progress.",eventsTitleLine:"Moments to",eventsTitleEmphasis:"come together.",eventsDescription:"See activities and events published by Get Connected.",
+ ctaEyebrow:"There's a place for you here",ctaTitleLine:"Let's make good",ctaTitleEmphasis:"things happen.",ctaDescription:"Bring your time, ideas, energy—or simply your curiosity. A stronger future starts with showing up."
+};
+const keys=["organizationName","contactEmail","contactPhone","publicAddress","websiteUrl","facebookUrl","instagramUrl","linkedinUrl","footerText","defaultSeoTitle","defaultSeoDescription","volunteerRecruitmentEnabled","homeContent"] as const;
 type Settings=Record<(typeof keys)[number],string>;
-const defaults:Settings={organizationName:"Get Connected",contactEmail:"",contactPhone:"",publicAddress:"",websiteUrl:"",facebookUrl:"",instagramUrl:"",linkedinUrl:"",footerText:"",defaultSeoTitle:"Get Connected",defaultSeoDescription:"",volunteerRecruitmentEnabled:"false"};
+const defaults:Settings={organizationName:"Get Connected",contactEmail:"",contactPhone:"",publicAddress:"",websiteUrl:"",facebookUrl:"",instagramUrl:"",linkedinUrl:"",footerText:"Connection is where change begins.",defaultSeoTitle:"Get Connected",defaultSeoDescription:"",volunteerRecruitmentEnabled:"false",homeContent:JSON.stringify(defaultHomeContent)};
 function parseRows(rows:Array<{key:string;value:string}>):Settings{const result={...defaults};for(const row of rows){if(keys.includes(row.key as typeof keys[number]))result[row.key as keyof Settings]=row.value;}return result;}
 async function read(env:Env){const {results}=await env.DB.prepare("SELECT key,value FROM organization_settings").all<{key:string;value:string}>();return parseRows(results??[]);}
 export async function handleSettingsRoute(request:Request,env:Env,cors:Record<string,string>,authenticate:Auth):Promise<Response|null>{
@@ -20,12 +30,20 @@ export async function handleSettingsRoute(request:Request,env:Env,cors:Record<st
   const record=input as Record<string,unknown>;
   if(Object.keys(record).some(key=>!keys.includes(key as typeof keys[number])))return fail("Unknown settings field",400);
   for(const [key,value] of Object.entries(record)){
-   if(typeof value!=="string"||value.length>2000)return fail("Invalid value for "+key,400);
+   const maximum=key==="homeContent"?30000:2000;
+   if(typeof value!=="string"||value.length>maximum)return fail("Invalid value for "+key,400);
    if(key==="volunteerRecruitmentEnabled"&&value!=="true"&&value!=="false")return fail("Invalid volunteer recruitment setting",400);
    if(key==="contactEmail"&&value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))return fail("Invalid contact email",400);
    if(["websiteUrl","facebookUrl","instagramUrl","linkedinUrl"].includes(key)&&value){
     try{const url=new URL(value);if(url.protocol!=="https:"&&url.protocol!=="http:")return fail("Invalid URL for "+key,400);}
     catch{return fail("Invalid URL for "+key,400);}
+   }
+   if(key==="homeContent"){
+    let home:unknown;try{home=JSON.parse(value);}catch{return fail("Website content must be valid JSON",400);}
+    if(!home||typeof home!=="object"||Array.isArray(home))return fail("Website content must be an object",400);
+    const fields=home as Record<string,unknown>;
+    if(Object.keys(fields).some(field=>!homeContentKeys.includes(field as typeof homeContentKeys[number])))return fail("Unknown website content field",400);
+    if(Object.values(fields).some(field=>typeof field!=="string"||field.length>1500))return fail("Website content fields must be text under 1500 characters",400);
    }
   }
   if("organizationName" in record&&typeof record.organizationName==="string"&&!record.organizationName.trim())return fail("Organization name cannot be empty",400);
