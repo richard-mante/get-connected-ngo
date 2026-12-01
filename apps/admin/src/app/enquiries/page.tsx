@@ -7,7 +7,7 @@ const api=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replac
 
 export default function EnquiriesPage(){
  const [items,setItems]=useState<Enquiry[]>([]);
- const [filter,setFilter]=useState("new");const [search,setSearch]=useState("");
+ const [filter,setFilter]=useState("new");const [search,setSearch]=useState("");const [offset,setOffset]=useState(0);
  const [selected,setSelected]=useState<Enquiry|null>(null);
  const [note,setNote]=useState("");
  const [loading,setLoading]=useState(true);
@@ -16,7 +16,7 @@ export default function EnquiriesPage(){
  const load=useCallback(async()=>{
   setLoading(true);setError("");
   try{
-   const params=new URLSearchParams({limit:"50"});
+   const params=new URLSearchParams({limit:"50",offset:String(offset)});
    if(filter!=="all")params.set("status",filter);
    if(search.trim())params.set("q",search.trim());
    const response=await fetch(api+"/api/v1/admin/enquiries?"+params.toString(),{credentials:"include"});
@@ -25,7 +25,7 @@ export default function EnquiriesPage(){
    const next=data.items??[];setItems(next);
   }catch(e){setError(e instanceof Error?e.message:"Unable to load enquiries");}
   finally{setLoading(false);}
- },[filter,search]);
+ },[filter,search,offset]);
  useEffect(()=>{const timer=setTimeout(()=>void load(),250);return()=>clearTimeout(timer);},[load]);
  const open=(item:Enquiry)=>{setSelected(item);setNote(item.internalNote??"");setMessage("");};
  const update=async()=>{
@@ -40,7 +40,7 @@ export default function EnquiriesPage(){
  };
  return <main className="admin-page">
   <header className="page-header"><div><p className="eyebrow">COMMUNICATIONS</p><h1>Enquiries</h1><p>Every message from your public website, in one private inbox.</p></div><button onClick={()=>void load()} disabled={loading}>↻ Refresh</button></header>
-  <div className="toolbar"><label htmlFor="enquiry-search">Search</label><input id="enquiry-search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Name, email, subject, or message"/><label htmlFor="enquiry-filter">Status</label><select id="enquiry-filter" value={filter} onChange={e=>setFilter(e.target.value)}><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="archived">Archived</option><option value="all">All enquiries</option></select><span>{items.length} shown</span></div>
+  <div className="toolbar"><label htmlFor="enquiry-search">Search</label><input id="enquiry-search" value={search} onChange={e=>{setSearch(e.target.value);setOffset(0);}} placeholder="Name, email, subject, or message"/><label htmlFor="enquiry-filter">Status</label><select id="enquiry-filter" value={filter} onChange={e=>{setFilter(e.target.value);setOffset(0);}}><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="archived">Archived</option><option value="all">All enquiries</option></select><span>{items.length} shown</span></div>
   {error&&<p role="alert" className="error-message">{error}</p>}{message&&<p className="editor-alert" role="status">{message}</p>}
   {loading?<div className="empty-state"><h2>Loading your inbox…</h2><p>Fetching messages securely.</p></div>:items.length===0?<div className="empty-state"><h2>{search?"No matching enquiries":"Your inbox is clear"}</h2><p>{search?"Try another search term.":"New messages from the website contact form will appear here."}</p></div>:
   <section className="enquiry-layout"><div className="enquiry-list" aria-label="Enquiry list">{items.map(item=><button className={selected?.id===item.id?"enquiry-item selected":"enquiry-item"} key={item.id} onClick={()=>open(item)}><span className="enquiry-item-top"><strong>{item.name}</strong><small>{new Date(item.createdAt*1000).toLocaleDateString()}</small></span><strong>{item.subject}</strong><span>{item.message.slice(0,110)}{item.message.length>110?"…":""}</span><small>{item.status.replace("_"," ")}</small></button>)}</div>
