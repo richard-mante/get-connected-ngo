@@ -34,7 +34,7 @@ window.addEventListener("scroll", updateHeader, { passive: true });
 
 function splitLetters(element: HTMLElement) {
   if (element.dataset.splitReady === "true") return;
-  const accessibleText = element.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  const accessibleText = element.getAttribute("aria-label") ?? element.textContent?.replace(/\s+/g, " ").trim() ?? "";
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const textNodes: Text[] = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
