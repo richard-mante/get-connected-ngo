@@ -14,7 +14,7 @@ let programs:StoryPreview[]=[];
 try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(response.ok){const data=await response.json() as {items:StoryPreview[]};programs=(data.items??[]).filter(item=>item.type==="program").slice(0,3);}}catch{}
 ---
 <BaseLayout>
-<div class="origin-home">
+<div class="origin-home gc-editorial">
 <header class="origin-header" data-header>
 <a class="origin-brand" href="/" aria-label="Get Connected home"><span class="origin-brand-mark">GC</span><span>get connected</span></a>
 <nav class="origin-nav" data-nav aria-label="Main navigation">
@@ -25,21 +25,21 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <button class="menu origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main>
-<section class="origin-hero">
-<div class="origin-hero-inner"><p class="origin-eyebrow"><span></span> {home.heroEyebrow}</p>
-<h1 data-hero>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
+<section class="origin-hero gc-hero">
+<div class="origin-hero-inner gc-hero-inner"><p class="origin-eyebrow"><span></span> {home.heroEyebrow}</p>
+<h1 data-hero data-letter-reveal>{home.heroTitleLine}<br/><em>{home.heroTitleEmphasis}</em></h1>
 <p class="origin-hero-sub">{home.heroDescription}</p>
 <div class="origin-hero-actions"><a class="origin-pill-button" href="/get-involved">{home.heroPrimaryLinkText} <span>↗</span></a><a class="origin-plain-link" href="/about">{home.heroSecondaryLinkText} <span>→</span></a></div></div>
-<div class="origin-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=90"} alt={home.heroImageAlt} fetchpriority="high"/><div class="origin-image-caption"><span>{home.heroPhotoNoteTop}</span><strong>{home.heroPhotoNoteBottom}</strong></div></div>
+<div class="origin-hero-media gc-hero-media" data-hero-visual><img src={home.heroImageId?apiBase+"/media/"+home.heroImageId:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=90"} alt={home.heroImageAlt} fetchpriority="high"/><div class="origin-image-caption"><span>{home.heroPhotoNoteTop}</span><strong>{home.heroPhotoNoteBottom}</strong></div></div>
 <div class="origin-hero-bottom"><span>{home.heroFoot}</span><a href="#suite">Explore our work <span>↓</span></a></div>
 </section>
-<section class="origin-suite" id="suite"><div class="origin-section-heading reveal"><p class="origin-eyebrow"><span></span> {home.introLabel}</p><h2>{home.introTitle}<br/><em>{home.introEmphasis}</em></h2><p>{home.introDescription}</p><a class="origin-plain-link" href="/about">{home.introLinkText} <span>↗</span></a></div>
+<section class="origin-suite gc-facts" id="suite"><div class="origin-section-heading reveal"><p class="origin-eyebrow"><span></span> {home.introLabel}</p><h2>{home.introTitle}<br/><em>{home.introEmphasis}</em></h2><p>{home.introDescription}</p><a class="origin-plain-link" href="/about">{home.introLinkText} <span>↗</span></a></div>
 <div class="origin-suite-panel reveal"><div class="origin-suite-top"><span>THE GET CONNECTED APPROACH</span><span>People first · Always</span></div><div class="origin-suite-grid">
 <article><span class="origin-suite-icon">01</span><h3>Listen to communities</h3><p>Start with the people, their experiences, and what matters most to them.</p></article>
 <article><span class="origin-suite-icon">02</span><h3>Connect opportunity</h3><p>Bring people, resources, and ideas into meaningful relationships.</p></article>
 <article><span class="origin-suite-icon">03</span><h3>Grow together</h3><p>Turn shared effort into lasting progress, one step at a time.</p></article>
 <article class="origin-suite-feature"><span class="origin-suite-icon">✳</span><h3>Change starts when we show up for one another.</h3><a href="/get-involved">Find your place <span>↗</span></a></article></div></div></section>
-<section class="origin-quote"><p class="origin-eyebrow reveal"><span></span> {home.statementEyebrow}</p><h2 class="reveal">“{home.statementTitleLine} <em>{home.statementTitleEmphasis}</em>”</h2><div class="origin-quote-footer"><span>{home.statementFooterLeft}</span><span>{home.statementFooterRight}</span></div></section>
+<section class="origin-quote"><p class="origin-eyebrow reveal"><span></span> {home.statementEyebrow}</p><h2 class="reveal gc-statement-title" data-letter-reveal>“{home.statementTitleLine} <em>{home.statementTitleEmphasis}</em>”</h2><div class="origin-quote-footer"><span>{home.statementFooterLeft}</span><span>{home.statementFooterRight}</span></div></section>
 <section class="origin-features"><div class="origin-features-heading reveal"><p class="origin-eyebrow"><span></span> {home.workLabel}</p><h2>{home.workTitleLine}<br/><em>{home.workTitleEmphasis}</em></h2><p>{home.workDescription}</p></div>
 <div class="origin-feature-row reveal"><div class="origin-feature-copy"><span class="origin-feature-index">01 / COMMUNITY</span><h3>{home.workCard1Title}</h3><p>We nurture relationships and create opportunities for people to support one another, share knowledge, and build a stronger sense of belonging.</p><a href="/programs">Explore our programs <span>↗</span></a></div><div class="origin-feature-image"><img src={home.workCard1ImageId?apiBase+"/media/"+home.workCard1ImageId:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1500&q=85"} alt={home.workCard1ImageAlt} loading="lazy"/></div></div>
 <div class="origin-feature-row reverse reveal"><div class="origin-feature-copy"><span class="origin-feature-index">02 / OPPORTUNITY</span><h3>{home.workCard2Title}</h3><p>We believe every person should have the chance to discover their potential and take part in shaping a hopeful future.</p><a href="/get-involved">Find an opportunity <span>↗</span></a></div><div class="origin-feature-image"><img src={home.workCard2ImageId?apiBase+"/media/"+home.workCard2ImageId:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1500&q=85"} alt={home.workCard2ImageAlt} loading="lazy"/></div></div></section>
