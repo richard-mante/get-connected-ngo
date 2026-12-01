@@ -5,7 +5,7 @@
 - Public Astro homepage and server-rendered story list/detail pages connected to published content endpoints.
 - Safe Tiptap JSON rendering with escaped text and constrained links/media.
 - Admin content editor with stories, programs, events, and pages; searchable/type/status-filtered content library; Tiptap rich text; structured program objectives and event date/time/location/registration fields; draft save and publish.
-- R2 media library workflow: upload, private/public visibility, metadata editing, private preview, and reference-aware deletion.
+- R2 media library workflow with S3 Signature Version 4 presigned PUT URLs: authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, private/public visibility, metadata editing, private preview, and reference-aware deletion. R2 S3 credentials stay server-side; browser upload CORS must be configured on the bucket.
 - Worker API with health route, published-content reads, Access-protected admin content/media routes, D1 persistence, R2 storage, and minimal feature-oriented Clean Architecture.
 - Public enquiry form, D1/API submission, protected admin inbox, status/note management, inbox search, and reply-by-email handoff are present in source.
 - Lightweight volunteer-interest form is available only when the organization enables recruitment in settings; submissions enter the protected enquiries inbox with volunteer details and follow-up status.
@@ -21,9 +21,9 @@
 ## Not yet end-to-end / launch blockers
 - No verified successful install, type-check, lint, or build yet. Recent Actions runs continue to fail very quickly with no job logs/steps available; this has not provided a code-level pass or actionable compiler output. Treat CI as unverified until a complete job runs.
 - The repository cannot be built in this working environment because outbound GitHub access is unavailable. Run the workflow again once runners are available and fix any actual code failures it reports.
-- Cloudflare D1 and R2 resources are not provisioned; Wrangler still contains placeholder team/audience/admin/database values.
+- Cloudflare D1 and R2 resources are not provisioned; `wrangler.jsonc` files still contain placeholder team/audience/admin/database/account values. R2 access key ID and secret must be set as Worker secrets.
 - Cloudflare Access applications, allowed origins, admin access, and production environment variables must be configured and tested.
-- D1 migrations must be applied in order against the real database; media upload/public/private flows need a live Cloudflare smoke test.
+- D1 migrations must be applied in order against the real database; configure the R2 bucket CORS rule for the admin origin and test presigned image upload, metadata completion, public/private preview, and deletion against live Cloudflare resources.
 - Programs, events, and organization settings are now implemented in source but have not passed a verified workspace build or live deployment test. Team member management remains optional/not implemented.
 - Enquiry flow is not yet proven end-to-end. Configure `PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, approve privacy/retention wording, configure email notification if required, and run a live submission-to-admin test.
 - Volunteer-interest intake is implemented using the existing enquiry inbox and is disabled by default; Get Connected must confirm recruitment and explicitly enable it.
@@ -33,7 +33,7 @@
 - Homepage program concepts, stock photography, and provisional copy must be confirmed/replaced with official NGO information before publication.
 
 ## Environment setup still required
-- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS, and ALLOWED_ORIGINS.
+- Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY as Worker secrets.
 - Create the D1 database and R2 bucket; replace the D1 ID and verify bucket names.
 - Set NEXT_PUBLIC_API_BASE_URL for admin and PUBLIC_API_BASE_URL for the Astro website; set `PUBLIC_TURNSTILE_SITE_KEY` for the website build and `TURNSTILE_SECRET_KEY` as a Worker secret.
 - Apply migrations, deploy API, deploy website, configure Access for the deployed admin/API, then test an actual admin login and public story publication.
