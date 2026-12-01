@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
-<title id="title">Get Connected Global</title><desc id="desc">A colorful symbol of connected people above the Get Connected Global wordmark.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="title desc">
+<title id="title">Get Connected</title><desc id="desc">A colorful symbol representing people, connection, and shared growth above the Get Connected wordmark.</desc>
 <g transform="translate(380 178)">
 <path fill="#2DA8DC" d="M0-105 30-65 72-82 75-38 118-20 94 18 119 58 73 67 59 108 17 89 0 126-22 89-64 108-76 67-120 58-95 18-119-20-76-38-72-82-30-65Z"/>
 <g fill="#F7941D"><circle cx="0" cy="-147" r="26"/><path d="M-124-127q54 0 101 45l-46 43q-8-53-55-88Z"/><path d="M124-127q-54 0-101 45l46 43q8-53 55-88Z"/></g>
@@ -9,5 +9,4 @@
 <g fill="#0D75BF"><circle cx="112" cy="130" r="25"/><path d="M95 67q42 29 102 22l-57 61q-9-48-45-83Z"/><path d="M70 87q24 47 14 108l-44-69q26-10 30-39Z"/></g>
 </g>
 <text x="380" y="385" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" letter-spacing="2" fill="#0D75BF">GET CONNECTED</text>
-<text x="380" y="451" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" letter-spacing="3" fill="#0D75BF">GLOBAL</text>
 </svg>
