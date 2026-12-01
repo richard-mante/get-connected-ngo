@@ -30,7 +30,7 @@ Requires Node.js 20+ and pnpm 9.
 Create a local `.env` file in each app that needs environment values:
 - `apps/api/.env` — Worker local variables and credentials
 - `apps/admin/.env` — admin API base URL
-- `apps/website/.env` — public API URL and public Turnstile site key
+- `apps/website/.env` — public API URL
 
 Use `.env` only. Do not create `.dev.env`, `.dev.vars`, or example env files. All `.env` files are ignored by Git.
 
@@ -57,8 +57,8 @@ pnpm build
 ## Cloudflare setup
 1. Create the D1 database and R2 bucket referenced by `apps/api/wrangler.jsonc`.
 2. Replace the D1 database ID and Cloudflare account ID placeholders; keep the R2 bucket name consistent with the configured bucket.
-3. Configure Cloudflare Access for the admin app and API. Set the Access team issuer, application audience, allowed staff email(s), and allowed CORS origins in Wrangler variables.
-4. Configure `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `TURNSTILE_SECRET_KEY` under `vars` in `apps/api/wrangler.jsonc`, as requested. Wrangler vars are plaintext and not encrypted. Keep placeholders in Git; do not commit real credential values. For local development, set these values in `apps/api/.env`.
+3. Configure Cloudflare Access for the admin app and API. Set the Access team issuer, application audience, and allowed CORS origins in Wrangler variables. Restrict staff access through the Cloudflare Access application policies.
+4. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` under `vars` in `apps/api/wrangler.jsonc`. Wrangler vars are plaintext and not encrypted. Keep placeholders in Git; do not commit real credential values. For local development, set these values in `apps/api/.env`.
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
 7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` (and in the website build environment) to the API's public origin.
