@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 const homeDefaults={heroEyebrow:"Your network is your net worth",heroTitleLine:"No one should have to",heroTitleEmphasis:"grow alone.",heroDescription:"A conversation can open a door. Someone believing in you can change what you think is possible. Get Connected brings young people, communities, and opportunity closer—so more people can find the support, confidence, and room to shape their future.",heroFoot:"Every future deserves a chance",heroPrimaryLinkText:"Get involved",heroSecondaryLinkText:"Explore our work",heroImageId:"",heroImageAlt:"Community members gathering together",heroPhotoNoteTop:"Small steps.",heroPhotoNoteBottom:"Shared futures.",heroFloatNoteLine1:"Connection is",heroFloatNoteLine2:"where change begins.",introLabel:"Our belief",introTitle:"We start by",introEmphasis:"showing up.",introDescription:"Sometimes the thing that changes a life is not a grand gesture. It is someone who listens, a door that opens, or a chance to discover what you are capable of. We believe every young person deserves those moments.",introLinkText:"Discover our purpose",introFooter:"Community is our starting point",workLabel:"Our programs",workTitleLine:"Building possibility,",workTitleEmphasis:"together.",workDescription:"Real progress grows from listening, learning, and working side by side.",workCard1Category:"COMMUNITY",workCard1Title:"Stronger, together",workCard1ImageId:"",workCard1ImageAlt:"People working together around a table",workCard2Category:"OPPORTUNITY",workCard2Title:"Room to become",workCard2ImageId:"",workCard2ImageAlt:"Young people learning together",workNote:"Our programs and priorities will be shaped by the needs and voices of the communities we serve.",workNoteLinkText:"Explore published programs",statementEyebrow:"The heart of Get Connected",statementTitleLine:"Belief in someone",statementTitleEmphasis:"can change everything.",statementFooterLeft:"Listen deeply. Act together.",statementFooterRight:"Make room for possibility.",storiesLabel:"Stories from our community",storiesTitleLine:"Every connection",storiesTitleEmphasis:"has a story.",storiesDescription:"Meet the people, ideas, and moments behind our shared progress.",storiesEmptyText:"Stories from our community will appear here as Get Connected publishes updates.",eventsLabel:"Gather with us",eventsTitleLine:"Moments to",eventsTitleEmphasis:"come together.",eventsDescription:"See activities and events published by Get Connected.",eventsEmptyText:"Events will appear here when Get Connected publishes them.",ctaEyebrow:"There's a place for you here",ctaTitleLine:"There is room",ctaTitleEmphasis:"for you here.",ctaDescription:"Bring your time, your experience, your ideas, or your willingness to listen. You do not have to change the whole world to help change another person’s world."};
 type HomeContent=typeof homeDefaults;
@@ -15,15 +17,7 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 ---
 <BaseLayout>
 <div class="origin-home gc-editorial">
-<header class="origin-header" data-header>
-<a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="190" height="118" /></a>
-<nav class="origin-nav" data-nav aria-label="Main navigation">
-<div class="origin-nav-group"><a href="/programs">Our work <span>⌄</span></a><div class="origin-nav-dropdown"><a href="/programs">Programs</a><a href="/events">Events</a><a href="/stories">Community stories</a></div></div>
-<div class="origin-nav-group"><a href="/about">Who we are <span>⌄</span></a><div class="origin-nav-dropdown"><a href="/about">About Get Connected</a><a href="/get-involved">Get involved</a></div></div>
-<a href="/stories">Stories</a><a href="/contact">Contact</a></nav>
-<a class="origin-header-cta" href="/get-involved">Join our community <span>↗</span></a>
-<button class="menu origin-menu" data-menu aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-</header>
+<SiteHeader overlay />
 <main>
 <section class="origin-hero gc-hero">
 <div class="origin-hero-inner gc-hero-inner"><p class="origin-eyebrow"><span></span> {home.heroEyebrow}</p>
@@ -63,6 +57,6 @@ try{const response=await fetch(`${apiBase}/api/v1/content?type=program`);if(resp
 <section class="origin-final-cta" id="join"><div class="origin-final-inner reveal"><p class="origin-eyebrow"><span></span> {home.ctaEyebrow}</p><h2>{home.ctaTitleLine}<br/><em>{home.ctaTitleEmphasis}</em></h2><p>{home.ctaDescription}</p><a class="origin-pill-button" href="/get-involved">{home.heroPrimaryLinkText} <span>↗</span></a></div></section>
 <section class="origin-contact-strip"><div><span>Have a question or an idea?</span><strong>We'd love to hear from you.</strong></div><a href="/contact">Get in touch <span>↗</span></a></section>
 </main>
-<footer class="origin-footer"><a class="origin-brand" href="/" aria-label="Get Connected home"><img class="origin-brand-logo origin-footer-logo" src="/logo.svg" alt="Get Connected" width="150" height="93" /></a><p>{publicSettings.footerText||"Your network is your net worth."}</p><div><span>© {new Date().getFullYear()} Get Connected</span><span>Made for people, with people.</span><a href="#">Back to top ↑</a></div></footer>
+<SiteFooter footerText={publicSettings.footerText} />
 </div>
 </BaseLayout>
