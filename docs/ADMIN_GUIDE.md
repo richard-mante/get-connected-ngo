@@ -1,42 +1,51 @@
-# Get Connected CMS — staff guide
+# Get Connected — staff guide
 
-This guide is for authorized Get Connected staff. Admin access is protected by Cloudflare Access.
+This guide describes the admin/CMS tools retained in the repository and the current public website behaviour. Admin access is protected by Cloudflare Access.
 
-## Website content
-Use **Website content** to edit the existing homepage sections: hero copy, introduction, feature cards, statement, story/event headings, call-to-action, and featured images. This edits the homepage content settings, not the page structure or new CMS pages. For images, choose an approved public asset from the media gallery. Published stories, programs, and events populate their homepage listings automatically.
+## Important: public website is currently API-independent
+The public Astro website is maintained directly in `apps/website/src`. It does not currently fetch content, media, or organization settings from the Worker API. Changes made in the admin CMS do **not** automatically appear on the public website at this time.
 
-## Stories and pages
+The public site currently uses:
+- Authored homepage copy and local images.
+- A founder-led About page.
+- Static program focus areas.
+- A static past-event archive using images in `apps/website/public/events`.
+- A contact form that is not yet connected to an API or email destination.
+
+## Admin CMS retained for future use
+
+### Website content
+The **Website content** editor changes homepage content settings in the API. Those settings are retained for future use but are not currently consumed by the public website.
+
+### Stories and pages
 1. Open **Content** in the admin.
-2. Choose the content type when creating a record.
+2. Choose a content type when creating a record.
 3. Add a title, URL slug, summary, and rich-text body.
 4. Use the media picker only for approved public images; provide meaningful alt text.
-5. Save as draft or publish. Only published records appear on the public website.
-6. CMS-managed pages use their slug as the public path (for example, a page with slug `about` appears at `/about`). Avoid reserved paths such as `stories`, `programs`, `events`, `contact`, `privacy`, and `get-involved`.
+5. Save as draft or publish.
 
-## Programs
-Create a **Program** record and provide the approved focus area, who it serves, objectives, summary, and full description. Published programs appear at `/programs` and `/programs/{slug}`.
+CMS stories and pages can be managed in the admin, but public story and CMS page routes have been removed. Publishing a record does not create a public page.
 
-## Events
-Create an **Event** record. A valid start date/time is required. Add an optional end date/time, location or online details, and a public HTTP(S) registration/information link if one exists. Published events appear at `/events` and `/events/{slug}`. Confirm the intended local timezone and display time with the organization before publishing; date-time fields currently use the staff browser's local date/time entry.
+### Programs
+Program records and their structured objectives can still be managed in the admin. The public Programs page currently presents authored focus areas in `apps/website/src/pages/programs/index.astro`; it does not display CMS program records.
 
-## Organization settings
-Use **Organization settings** to maintain only approved organization information:
-- public organization name and contact details
-- website and social URLs
-- footer statement
-- default SEO title/description
+### Events
+Event records can still be managed in the admin. The public Events page currently displays a static archive of three past events. To update the public archive, edit `apps/website/src/pages/events/index.astro` and add approved event poster/image files under `apps/website/public/events`. The public site does not currently display CMS events or event detail routes.
 
-The contact page reads approved contact and social settings. The website uses default SEO values where a page has no specific title/description.
+### Organization settings
+The admin settings editor and protected settings API remain available. Public website contact details, footer copy, and homepage content are currently authored in the website source rather than read from these settings.
 
-## Media gallery\nUse **Media gallery** to upload approved images and other supported assets, search/filter them, update alt text and captions, set public/private visibility, preview them, and delete unused assets. Homepage image pickers only show public media. The CMS prevents deleting an asset referenced by published content.\n\n## Volunteer interest
-The volunteer interest form is **disabled by default**. Enable it in Organization settings only after Get Connected confirms it is currently accepting volunteers. Submissions are stored as enquiries with a subject beginning “Volunteer interest”; staff can search the inbox, update status, add an internal note, and reply by email. This is a lightweight interest intake, not a volunteer CRM.
+## Media gallery
+Use **Media gallery** to upload approved images and other supported assets, search/filter them, update alt text and captions, set public/private visibility, preview them, and delete unused assets. The public website currently uses local files from `apps/website/public`, not the API's media route or R2 gallery. Copy approved public website images into that folder and reference them with root-relative paths.
 
-## Enquiries
-Use the Enquiries inbox to search by name, email, subject, or message and filter by status. Open a message to read it, add an internal note, update status, or use Reply by email. The reply link opens your mail client; the CMS does not send email itself.
+## Volunteer interest and enquiries
+The Get Involved page currently directs visitors to the Contact page. There is no public volunteer-interest submission form.
+
+The Enquiries inbox and API endpoint remain in the repository for future use, but the public contact form does not call the API. Until the official contact email is configured, the form clearly tells visitors that their message has not been sent. Once the email is confirmed, set the `data-contact-email` attribute in `apps/website/src/components/EnquiryForm.astro`; the form will prepare a message in the visitor's email application.
 
 ## Launch and privacy reminders
-- Replace all provisional text and stock imagery with approved Get Connected materials.
-- Review the privacy notice and set a retention/deletion policy before collecting live enquiries.
-- Configure Turnstile site key/secret for production; the API requires server verification in production.
+- Confirm the official email address and public domain.
+- Review and approve the privacy notice and retention/deletion policy.
+- Do not configure `PUBLIC_API_BASE_URL` or Turnstile for the public website while the form remains disconnected.
 - Never put confidential or sensitive personal information into public pages or story content.
 - Do not publish sponsor-related sections or features; sponsorships are outside the current release.
