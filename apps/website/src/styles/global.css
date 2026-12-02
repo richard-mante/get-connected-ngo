@@ -973,3 +973,33 @@ h1, h2, h3 { text-wrap: balance; }
 .gc-quote-gallery figure { display: grid; place-items: center; margin: 0; padding: clamp(.75rem,2vw,1.5rem); overflow: hidden; border: 1px solid var(--gc-line); border-radius: var(--gc-radius); background: var(--gc-ice); }
 .gc-quote-gallery img { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: contain; }
 @media (max-width: 700px) { .gc-quote-gallery { grid-template-columns: 1fr; } .gc-editorial .gc-event-cards { grid-template-columns: 1fr; } }
+
+
+/* Mobile header: keep the transparent brand artwork on an opaque navigation surface. */
+@media (max-width: 760px) {
+  .gc-editorial .origin-header,
+  .gc-editorial .origin-header.scrolled,
+  .gc-inner-page .origin-header {
+    background: #f5f9fc;
+    border-bottom: 1px solid var(--gc-line);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 28px #062f500a;
+  }
+  .gc-editorial .origin-brand {
+    padding: 0;
+    background: transparent;
+  }
+  .gc-editorial .origin-brand-logo {
+    width: 122px;
+    max-height: 62px;
+  }
+  .gc-editorial .origin-menu {
+    background: #fff;
+    color: var(--gc-blue-deep);
+  }
+  .gc-editorial .origin-menu[aria-expanded="true"] {
+    border-color: var(--gc-line);
+    background: #fff;
+    color: var(--gc-blue-deep);
+  }
+}
