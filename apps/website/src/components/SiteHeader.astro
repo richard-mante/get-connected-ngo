@@ -3,7 +3,7 @@ import { ArrowDown01Icon, ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from "@
 import SiteIcon from "./SiteIcon.astro";
 
 interface Props {
-  current?: "about" | "programs" | "events" | "stories" | "contact" | "get-involved";
+  current?: "about" | "programs" | "events" | "contact" | "get-involved";
   overlay?: boolean;
 }
 const { current, overlay = false } = Astro.props;
@@ -18,12 +18,11 @@ const { current, overlay = false } = Astro.props;
       <div class="origin-nav-dropdown">
         <a href="/programs" aria-current={current === "programs" ? "page" : undefined}>Programs</a>
         <a href="/events" aria-current={current === "events" ? "page" : undefined}>Events</a>
-        <a href="/stories" aria-current={current === "stories" ? "page" : undefined}>Community stories</a>
       </div>
     </div>
     <a href="/about" aria-current={current === "about" ? "page" : undefined}>About</a>
-    <a href="/stories" aria-current={current === "stories" ? "page" : undefined}>Stories</a>
     <a href="/contact" aria-current={current === "contact" ? "page" : undefined}>Contact</a>
+    <a class="origin-nav-mobile-cta" href="/get-involved" aria-current={current === "get-involved" ? "page" : undefined}>Get involved <SiteIcon icon={ArrowUpRight01Icon} size={18} /></a>
   </nav>
   <a class="origin-header-cta" href="/get-involved" aria-current={current === "get-involved" ? "page" : undefined}>Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
   <button class="origin-menu" data-menu aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation">

@@ -1,23 +1,20 @@
 ---
 import "../styles/global.css";
 const { title, description } = Astro.props;
-const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
-let publicSettings:{defaultSeoTitle?:string;defaultSeoDescription?:string;organizationName?:string}={};
-try{const response=await fetch(`${apiBase}/api/v1/settings`);if(response.ok){const data=await response.json() as {settings:typeof publicSettings};publicSettings=data.settings??{};}}catch{}
-const pageTitle=title||publicSettings.defaultSeoTitle||"Get Connected — Your network is your net worth";
-const pageDescription=description||publicSettings.defaultSeoDescription||"Get Connected brings young people, communities, and opportunity closer—helping every young person find support, belonging, and room to grow.";
+const pageTitle = title || "Get Connected — Your network is your net worth";
+const pageDescription = description || "Get Connected brings young people, communities, and opportunity closer—helping every young person find support, belonging, and room to grow.";
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0D75BF" /><meta name="description" content={pageDescription} />
+<meta name="theme-color" content="#0879c9" /><meta name="description" content={pageDescription} />
 <title>{pageTitle}</title>
 <meta property="og:title" content={pageTitle} /><meta property="og:description" content={pageDescription} /><meta property="og:type" content="website" /><meta property="og:url" content={Astro.url.href} /><meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href={Astro.url.origin+Astro.url.pathname} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@11..96,500&family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body><slot /><script>import "../scripts/motion";</script></body>
 </html>

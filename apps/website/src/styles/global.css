@@ -876,3 +876,10 @@ h1, h2, h3 { text-wrap: balance; }
     justify-self: start;
   }
 }
+
+
+/* Keep the primary conversion action available inside the mobile navigation. */
+.gc-editorial .origin-nav-mobile-cta { display: none; }
+@media (max-width: 760px) {
+  .gc-editorial .origin-nav-mobile-cta { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1rem; padding: .85rem 1.2rem; border: 1px solid #ffffff70; border-radius: 999px; color: #fff; font-size: 1rem; }
+}
