@@ -3,7 +3,7 @@ import { ArrowDown01Icon, ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from "@
 import SiteIcon from "./SiteIcon.astro";
 
 interface Props {
-  current?: "about" | "programs" | "events" | "contact" | "get-involved";
+  current?: "about" | "events" | "contact" | "get-involved";
   overlay?: boolean;
 }
 const { current, overlay = false } = Astro.props;
@@ -13,13 +13,7 @@ const { current, overlay = false } = Astro.props;
     <img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" />
   </a>
   <nav id="site-navigation" class="origin-nav" data-nav aria-label="Main navigation">
-    <div class="origin-nav-group">
-      <a href="/programs" aria-current={current === "programs" ? "page" : undefined}>Our work <SiteIcon icon={ArrowDown01Icon} size={16} /></a>
-      <div class="origin-nav-dropdown">
-        <a href="/programs" aria-current={current === "programs" ? "page" : undefined}>Programs</a>
-        <a href="/events" aria-current={current === "events" ? "page" : undefined}>Events</a>
-      </div>
-    </div>
+    <a href="/events" aria-current={current === "events" ? "page" : undefined}>Events</a>
     <a href="/about" aria-current={current === "about" ? "page" : undefined}>About</a>
     <a href="/contact" aria-current={current === "contact" ? "page" : undefined}>Contact</a>
     <a class="origin-nav-mobile-cta" href="/get-involved" aria-current={current === "get-involved" ? "page" : undefined}>Get involved <SiteIcon icon={ArrowUpRight01Icon} size={18} /></a>
