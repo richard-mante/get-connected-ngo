@@ -10,7 +10,7 @@ const { current, overlay = false } = Astro.props;
 ---
 <header class:list={["origin-header", !overlay && "scrolled"]} data-header>
   <a class="origin-brand" href="/" aria-label="Get Connected home">
-    <img class="origin-brand-logo" src="/logo.svg" alt="Get Connected" width="150" height="81" />
+    <img class="origin-brand-logo" src="/logo.png" alt="Get Connected" width="150" height="81" />
   </a>
   <nav id="site-navigation" class="origin-nav" data-nav aria-label="Main navigation">
     <a href="/events" aria-current={current === "events" ? "page" : undefined}>Events</a>
