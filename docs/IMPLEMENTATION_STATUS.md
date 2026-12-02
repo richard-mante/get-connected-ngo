@@ -2,19 +2,19 @@
 
 ## Implemented in the repository
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
-- Public Astro homepage and server-rendered story list/detail pages connected to published content endpoints.
-- Safe Tiptap JSON rendering with escaped text and constrained links/media.
-- Admin content editor with stories, programs, events, and pages; searchable/type/status-filtered content library; Tiptap rich text; structured program objectives and event date/time/location/registration fields; draft save and publish. A separate Website content editor manages existing homepage section copy and featured public media without creating pages.
+- Public Astro homepage and pages are authored locally; the public website no longer fetches content or settings from the Worker API. The About page is founder-led, Programs presents static focus areas, and Events displays a static archive.
+- Public CMS rendering and dynamic CMS routes have been removed from the website; the admin CMS/API remains in the monorepo for future use.
+- Admin content editor, media library, and Website content editor remain available in the admin/API source. Their CMS content and settings are not currently consumed by the public website.
 - R2 media library workflow with S3 Signature Version 4 presigned PUT URLs: authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, private/public visibility, metadata editing, private preview, and reference-aware deletion. R2 S3 credentials stay server-side; browser upload CORS must be configured on the bucket.
 - Worker API with health route, published-content reads, Access-protected admin content/media routes, D1 persistence, R2 storage, and minimal feature-oriented Clean Architecture.
-- Public contact form on the contact page and homepage, D1/API submission, protected admin inbox with message selection, status/internal-note updates, search/filter and pagination, and reply-by-email handoff are implemented in source.
-- Lightweight volunteer-interest form is available only when the organization enables recruitment in settings; submissions enter the protected enquiries inbox with volunteer details and follow-up status.
-- Program and event listing/detail routes on the public website; published content is fetched from the API, and event date/location details are rendered.
-- CMS-managed public pages can be published at their own slug (for example, an approved `about` page); contact and get-involved pages are present.
+- Contact form is present on the contact page only. It does not call the API or send/store messages until the official contact email is configured. The protected admin inbox and enquiry API remain available for future use.
+- The Get Involved page now directs people to the contact form; volunteer-interest API intake is not connected to the public website.
+- Programs and Events are static public pages. Three dated past events are shown from the supplied posters; CMS detail routes and API fetches have been removed.
+- Public pages are maintained directly in the website source. CMS-created pages are not routed to the public site.
 - Sitemap and robots.txt endpoints, canonical URLs, Open Graph metadata, and a privacy-notice draft are present. The privacy wording requires organization review.
-- Organization settings editor and protected D1 API for approved organization name, contact channels, social URLs, footer text, default SEO metadata, and structured homepage content; public SEO defaults, contact page, and homepage content use these settings.
+- Admin organization settings and their protected API remain in source, but public SEO, homepage copy, and contact details are authored directly in the website. No settings API call is made from the public site.
 - D1 migrations added for organization settings, structured content metadata, and enquiry rate-limit storage.
-- Enquiry endpoint includes a honeypot and D1-backed hashed-client rate limiting. Optional Turnstile verification is implemented server-side and activates when both the public site key and Worker secret are configured.
+- The retained enquiry API endpoint includes a honeypot and D1-backed rate limiting. The public contact form does not currently call that endpoint; Turnstile is not used by the public site.
 - GitHub Actions checks for workspace checks, static checks, and builds; workflow is configured for the `main` branch.
 - Product scope and release acceptance checklist documented in [LAUNCH_SCOPE.md](./LAUNCH_SCOPE.md). Sponsorships are explicitly excluded from this release.
 
@@ -25,12 +25,12 @@
 - Cloudflare Access applications, allowed origins, staff access policies, and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database; configure the R2 bucket CORS rule for the admin origin and test presigned image upload, metadata completion, public/private preview, and deletion against live Cloudflare resources.
 - Programs, events, and organization settings are now implemented in source but have not passed a verified workspace build or live deployment test. Team member management remains optional/not implemented.
-- Enquiry flow is not yet proven end-to-end. Approve privacy/retention wording and run a live submission-to-admin test. Automatic email notifications are not included; staff reply through their own email client.
-- Volunteer-interest intake is implemented using the existing enquiry inbox and is disabled by default; Get Connected must confirm recruitment and explicitly enable it.
-- The public site has provisional organization copy and temporary stock images. Approved Get Connected details, images, email, and domain are needed before launch.
+- Public contact submission is intentionally disconnected pending the official email address. The privacy notice and retention wording still require organization approval; the retained API-to-admin flow has not been live-tested.
+- Volunteer-interest intake is not exposed on the public website; the Get Involved page links to Contact.
+- Founder portrait, citation, quote graphics, and event posters have been copied into `apps/website/public`. Abraham Addo's supplied profile is published; the official contact email and site domain still need confirmation.
 - Full SEO/structured-data review, accessibility audit, security review, backups/restore test, and deployment verification remain. The privacy notice is a draft only and needs approved contact and retention language.
 - Sponsorships, sponsor management, online donations, and fundraising/payment processing are outside the current release scope.
-- Homepage program concepts, stock photography, and provisional copy must be confirmed/replaced with official NGO information before publication.
+- Program focus areas are based on the founder's supplied profile, not presented as a CMS list of active programs. Confirm the exact program names and descriptions before launch.
 
 ## Environment setup still required
 - Configure ACCESS_TEAM_DOMAIN, ACCESS_AUD, ALLOWED_ORIGINS, R2_ACCOUNT_ID, and R2_BUCKET_NAME; set `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets for deployment or in the ignored local `apps/api/.env` for development.
@@ -39,4 +39,4 @@
 - Apply migrations, deploy API, deploy website, configure Access for the deployed admin/API, then test an actual admin login and public story publication.
 
 ## Honest readiness
-The foundation, program/event content workflow, organization settings, and initial enquiry workflow are present in source. The homepage content editor and contact inbox workflows have been added to the source, but the product is not launch-ready or proven end-to-end until CI completes, privacy/retention controls, Cloudflare resources, and live smoke tests are addressed.
+The admin/API foundation and CMS workflows remain in source, while the public website is now API-independent and maintained directly in Astro. The contact form is not connected to email or API yet. Launch readiness still depends on a successful CI/build, approved privacy/contact details, Cloudflare configuration, and live smoke tests.
