@@ -14,7 +14,7 @@ Do not invent NGO facts, programs, staff, outcomes, partners, statistics, testim
 
 ## Architecture
 - Turborepo monorepo with pnpm
-- Astro public website rendered on Cloudflare
+- Static Astro public website (HTML/CSS/JS)
 - Next.js admin CMS with Tiptap
 - Cloudflare Workers API with minimal feature-oriented Clean Architecture
 - Cloudflare D1 database with Drizzle ORM
