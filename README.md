@@ -30,7 +30,7 @@ Requires Node.js 20+ and pnpm 9.
 Create a local `.env` file in each app that needs environment values:
 - `apps/api/.env` — Worker local variables and credentials
 - `apps/admin/.env` — admin API base URL
-- `apps/website/.env` — public API URL
+- `apps/website` — public site (no public API URL required)
 
 Use `.env` only. Do not create `.dev.env`, `.dev.vars`, or example env files. All `.env` files are ignored by Git.
 
@@ -61,8 +61,8 @@ pnpm build
 4. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets—not `vars` in `wrangler.jsonc`. From `apps/api`, run `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY`. For local development, set these values in `apps/api/.env`. If any R2 credentials were previously committed, revoke and rotate them immediately.
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
-7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` (and in the website build environment) to the public API origin. To enable Turnstile protection, set `PUBLIC_TURNSTILE_SITE_KEY` in the website build environment and `TURNSTILE_SECRET_KEY` as an API Worker secret. When the secret is configured, both public enquiry forms require a verified challenge token.
-8. Apply D1 migrations in order, deploy the API, then build and deploy the Astro website.
+7. The public website no longer consumes the API. Do not configure `PUBLIC_API_BASE_URL` or Turnstile for `apps/website`. Its contact form is prepared for email integration but does not submit messages until the official contact email is configured.
+8. Apply D1 migrations and deploy the API only for the admin application. Build and deploy the public website independently; it does not depend on API availability.
 
 ```bash
 pnpm --filter @get-connected/api deploy
