@@ -1179,27 +1179,21 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 
-/* Consistent event-card artwork sizing across the homepage and event archive. */
+/* Event posters keep their natural proportions: fill card width, let height follow the image. */
 .gc-editorial .gc-event-cards .origin-program-image,
 .gc-inner-page .past-event-cards .past-event-card .origin-program-image {
-  height: 240px;
+  height: auto;
   min-height: 0;
   aspect-ratio: auto;
-  overflow: hidden;
-  background: #fff;
+  overflow: visible;
+  background: transparent;
 }
 .gc-editorial .gc-event-cards .origin-program-image img,
 .gc-inner-page .past-event-cards .past-event-card .origin-program-image img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-height: 0;
-  object-fit: contain;
+  object-fit: initial;
   object-position: center;
-}
-@media (max-width: 760px) {
-  .gc-editorial .gc-event-cards .origin-program-image,
-  .gc-inner-page .past-event-cards .past-event-card .origin-program-image {
-    height: 200px;
-  }
 }
