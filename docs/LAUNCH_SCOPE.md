@@ -1,10 +1,10 @@
 # Get Connected — launch scope and completion checklist
 
-This document defines the practical first release of the Get Connected NGO website and its staff CMS. The goal is for the organization to maintain its public information, publish activities, and respond to community enquiries without routine developer help.
+This document records the current public-site scope and the retained staff CMS/API. The public website is currently maintained directly in Astro and is not connected to the CMS/API. The admin CMS remains available in source for possible future integration.
 
 ## Product boundary
 
-**Included:** public information website, CMS, stories/news, programs, events, team information (if approved), media library, general enquiries, volunteer-interest submissions, organization settings, and basic operational/security requirements.
+**Current public website:** home, founder-led About, static Programs focus areas, static past Events archive, Get Involved, Contact, Privacy, and 404. **Retained admin/backend:** CMS, media library, organization settings, API, and enquiry inbox source; these are not currently connected to the public website.
 
 **Explicitly excluded from this release:** sponsorships of every kind (sponsor packages, sponsor tiers, sponsor applications, sponsor logos/sections, sponsor CRM or dashboards); online donations/fundraising and payment processing; e-commerce; ticketing; public member accounts/portals; mobile app; advanced volunteer CRM; newsletter automation; multi-tenant features; advanced analytics; AI content generation.
 
@@ -15,12 +15,12 @@ Sponsorships must not appear in navigation, public page content, admin modules, 
 ### Required pages
 - Home: approved introduction, mission/vision summary, approved featured programs, latest stories, upcoming events, participation/contact calls to action.
 - About: approved background, mission, vision, values, and organizational approach.
-- Programs index and individual program detail pages.
-- Stories/news index and individual article pages.
-- Events index with upcoming and past events, and event detail pages.
+- Programs index with authored focus areas; no CMS detail routes.
+- Stories/news are currently removed from public navigation and routes.
+- Events index with a static past-event archive and an upcoming-events empty state; no CMS detail routes.
 - Team page only when approved names, roles, and photographs are supplied.
 - Get involved page explaining verified participation opportunities, including volunteering where available.
-- Contact page with confirmed contact details and enquiry form.
+- Contact page with approved phone/social details and a form prepared for email integration; the form does not submit until the official email is configured.
 - Privacy notice and any required accessibility/legal information.
 - Custom 404 and useful empty, loading, and error states.
 
@@ -51,16 +51,16 @@ Every content type needs appropriate create/edit/preview/publish/unpublish/archi
 ## 3. Public participation and inboxes
 
 ### General enquiries
-- Accessible form with name, email, subject/type, message, optional phone, privacy notice, and consent where legally/operationally appropriate.
-- Client and server validation, honeypot, server-side D1 rate limiting, duplicate-submit prevention, and clear success/error feedback.
-- Store in D1; protect all enquiry records and internal notes behind staff authentication.
+- Contact form fields include name, email, subject, message, optional phone, privacy notice, and consent. The current form does not call the API or transmit/store submissions.
+- Client-side validation and an honest disconnected-state message. Server validation, honeypot, D1 rate limiting, and API submission are only applicable if the public form is reconnected to the retained API.
+- No public contact submissions are currently stored in D1. The protected API/admin inbox remains in source for future use.
 - Admin inbox: search/filter, newest first, pagination, detail view, status, internal note, optional assignee, received timestamp, and reply handoff.
 - Statuses: new, in progress, responded, archived.
 - Automatic email notifications are not included. Staff use the mailto reply handoff from the inbox; the platform does not send emails.
 - Never log full message bodies or personal contact details.
 
 ### Volunteer interest
-A lightweight volunteer-interest form is in scope if the NGO confirms it is currently recruiting. Collect only necessary details: name, email, optional phone, area of interest, availability, relevant skills (optional), and a short message. Staff can review, mark status, add internal notes, and contact the applicant. This is an interest inbox, not a full volunteer CRM, scheduling, or background-check system.
+The public Get Involved page currently links visitors to Contact. A volunteer-interest intake is not exposed until Get Connected confirms recruitment and chooses an email/API submission method.
 
 ## 4. Authentication, privacy, and operations
 - Admin protected by Cloudflare Access; configure authorized staff identities in Access policies and enforce server-side JWT validation on every protected API route.
@@ -75,23 +75,23 @@ A lightweight volunteer-interest form is in scope if the NGO confirms it is curr
 
 ## 5. Launch acceptance tests
 1. Staff can authenticate and access the admin CMS; unauthenticated users cannot access protected data.
-2. Staff can create, preview, publish, edit, and unpublish a story and program; public pages reflect the published version only.
-3. Staff can create and publish an event; date/time/location display correctly.
+2. Admin CMS records can be created and managed, but they do not currently appear on the public website.
+3. The public Events archive displays the three supplied past-event posters and accurate dates.
 4. Staff can upload media, add alt text/caption, choose visibility, reuse it, and delete only when safe.
-5. A public enquiry submits successfully, persists in D1, appears in the staff inbox, can be updated with a note/status, and supports reply handoff.
-6. If volunteer-interest is enabled, submission persists privately and staff can review it.
+5. The contact form clearly states that it is not connected until an official email is confirmed; it must not claim a message was sent.
+6. Get Involved routes to the Contact page; no volunteer form is active.
 7. Public forms reject invalid/spam submissions and are rate limited.
 8. SEO metadata, sitemap, robots, responsive layouts, keyboard accessibility, reduced motion, 404, and error states are checked.
 9. CI install/check/lint/build succeeds; deployed Cloudflare smoke tests pass.
 10. Approved official content, images, contact details, privacy notice, domain, and staff access list are in place.
 
 ## 6. Delivery order
-1. Verify and harden the existing stories/media/enquiries foundation.
-2. Add reusable content model/API/admin patterns for programs and events.
-3. Add public program and event pages wired to published API data.
-4. Add organization settings and optional team management.
-5. Complete volunteer-interest workflow only after the organization confirms recruitment.
+1. Polish and verify the public Astro pages, local image paths, responsive layouts, and SEO.
+2. Keep the admin CMS/API available but separate from the public website until integration is explicitly requested.
+3. Maintain static Programs focus areas and the static Events archive using approved content.
+4. Confirm official contact email, domain, and approved organizational content.
+5. Connect the contact form to the confirmed email destination; consider volunteer intake only after recruitment is confirmed.
 6. Finish SEO, accessibility, security, backup, deployment, and end-to-end validation.
 
 ## Organization inputs required before launch
-Get Connected must provide/approve its mission and description, program information, event details, team information if displayed, public contact channels, official logo and photographs, privacy/retention wording, domain, and authorized staff identities in Cloudflare Access.
+Get Connected must confirm the official contact email and domain, approve privacy/retention wording, and review the authored focus areas and event archive. Founder name, biography, portrait, citation, and event posters have been supplied.
