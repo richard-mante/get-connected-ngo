@@ -1,37 +1,26 @@
-# Enquiries — end-to-end workflow
+# Enquiries — current public-site behaviour
 
-Enquiry handling is a core launch feature of Get Connected, not a later add-on.
+The public website currently displays a contact form, but it is intentionally not connected to an API or email service yet.
 
 ## Public website
-- Provide an accessible enquiry form (name, email, subject, message; phone optional).
-- Explain what the form is for and provide a privacy notice link before submission.
-- Consent checkbox is required; do not request unrelated personal information.
-- Include a hidden honeypot field and submit to `POST /api/v1/enquiries`.
-- Validate in the browser for usability and again in the Worker. Never trust client validation.
-- Show clear success and recoverable error states; prevent duplicate submissions while pending.
-- Do not expose internal notes or enquiry records publicly.
+- Accessible form fields: name, email, subject, message; phone is optional.
+- A privacy notice link and required consent checkbox are shown.
+- The form does not call the Worker API, submit data to Get Connected, or store submissions.
+- Until the official contact email is confirmed, submitting the form displays a clear message that the enquiry has not been sent.
+- Once an official email is confirmed, set it on the form's `data-contact-email` attribute. The form will prepare a message in the visitor's default email application; the visitor must review and send it.
+- Do not present a success state or imply that an enquiry was received before an actual submission mechanism exists.
 
-## API
-- Public submission stores the enquiry in D1 with status `new`.
+## API and admin inbox retained for later
+The repository still contains the enquiry Worker route and protected admin inbox for future use:
+- Public endpoint: `POST /api/v1/enquiries`.
 - Admin list: `GET /api/v1/admin/enquiries?status=new&limit=25&offset=0`.
 - Admin update: `PATCH /api/v1/admin/enquiries/:id` with status and optional internal note.
 - Admin endpoints require valid Cloudflare Access authentication.
-- Status lifecycle: new → in progress → responded → archived (staff may update status as needed).
-- Keep private contact data out of public content APIs and logs. Do not log message bodies or email addresses.
 
-## Admin dashboard
-- Dedicated Enquiries inbox, newest first, with status filters and pagination.
-- Detail view with sender, subject, message, received date, and optional phone.
-- Staff can change status, add/update an internal note, and use a mailto link to reply externally.
-- Show unread/new count and empty/loading/error states.
-- The platform does not send emails or provide email notifications. The mailto action opens the staff member's own email client.
+These API capabilities are not currently called by the public website. Do not configure Turnstile or the public API URL for the website form while it remains disconnected.
 
-## Production safeguards required before launch
-- Keep the hidden honeypot and D1-backed limit of five submissions per hashed client key per ten-minute window. Turnstile is optional: it is inactive unless both the public site key and Worker secret are configured; when enabled, the API verifies the challenge token.
-- Add privacy/retention policy and a deletion/retention process for enquiries.
-- Ensure backups and access controls cover enquiry data.
-- Test public submission → D1 persistence → admin inbox → status/note update → reply handoff.
-- Confirm the organization's public contact details and privacy notice with Get Connected.
-
-## Current implementation note
-The main branch contains the public homepage form, Worker submission endpoint, D1 migration and Drizzle table, protected admin list/status/note API, and admin inbox UI with reply-by-email handoff. This is implemented in source, not a verified production workflow. The honeypot and D1 rate limit remain enabled. Turnstile verification is implemented and remains opt-in until the public site key and Worker secret are configured together. Privacy/retention approval and live Cloudflare validation remain outstanding.
+## Before enabling email or API submission
+- Confirm the organization's official email/contact details.
+- Review and approve the privacy notice, retention period, and deletion process.
+- If API submission is reintroduced, test public submission → D1 persistence → admin inbox → status/note update → reply handoff.
+- Keep message bodies and personal contact details out of logs.
