@@ -5,17 +5,25 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteIcon from "../components/SiteIcon.astro";
 import { ArrowUpRight01Icon, EarIcon, Link01Icon, Plant01Icon } from "@hugeicons/core-free-icons";
 ---
-<BaseLayout title="About Get Connected" description="Get Connected brings young people, communities, and opportunity closer through connection, belonging, and shared possibility.">
+<BaseLayout title="About Get Connected" description="Meet Abraham Addo, founder of Get Connected, and learn about the values behind the organisation.">
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="about" />
 <main class="story-page about-page">
 <header class="stories-heading"><div><p class="kicker">Get Connected / About</p><h1>Connection makes<br/><em>room for possibility.</em></h1><p>Get Connected exists because people should not have to navigate life, learning, or opportunity alone. We bring young people, communities, and people who care closer—so relationships can become a source of belonging and progress.</p></div></header>
+<section class="origin-feature-row about-founder reveal" aria-labelledby="founder-heading">
+<div class="origin-feature-image"><img src="/founder/founder.jpeg" alt="Abraham Addo, founder of Get Connected" loading="lazy" decoding="async"/></div>
+<div class="origin-feature-copy"><span class="origin-feature-index">MEET OUR FOUNDER</span><h2 id="founder-heading">Abraham <em>Addo.</em></h2><p class="founder-role">Founder, Get Connected</p><p>Abraham Addo is a graduate of the University of Professional Studies, where he earned a degree in Banking and Finance. He also holds a Leadership certification from Aspire Institute.</p><p>He currently serves as an Accounts &amp; Project Officer at POS Foundation, contributing to initiatives that align with organisational goals.</p><p>Passionate about youth empowerment and personal development, Abraham brings together leadership development, QuickBooks proficiency, and business networking to encourage collaboration and growth.</p></div>
+</section>
 <section class="about-principles" aria-label="What guides Get Connected">
 <article><span class="principle-icon"><SiteIcon icon={EarIcon} size={22} /></span><span>01 / LISTEN</span><h2>Start with people.</h2><p>We listen to lived experience and community voices before deciding what meaningful support should look like.</p></article>
 <article><span class="principle-icon"><SiteIcon icon={Link01Icon} size={22} /></span><span>02 / CONNECT</span><h2>Make opportunity reachable.</h2><p>We create space for relationships, ideas, and resources to meet in ways that open new possibilities.</p></article>
 <article><span class="principle-icon"><SiteIcon icon={Plant01Icon} size={22} /></span><span>03 / GROW</span><h2>Move forward together.</h2><p>We believe progress is stronger when people share responsibility, learn from one another, and keep showing up.</p></article>
 </section>
-<section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect.</p><a class="button" href="/get-involved">Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></section>
+<section class="origin-feature-row reverse reveal about-recognition">
+<div class="origin-feature-copy"><span class="origin-feature-index">A NOTE OF APPRECIATION</span><h2>Recognising the work of <em>connection.</em></h2><p>Abraham received a citation in honour of his contribution to the 3rd Edition of the End of Year MasterClass — Awakening, organised by the School of Astounding Results. The citation acknowledges his contribution to helping participants lead with clarity, confidence, and competence.</p></div>
+<div class="origin-feature-image"><img src="/founder/citation.jpeg" alt="Citation in honour of Abraham Addo for contributing to the School of Astounding Results End of Year MasterClass" loading="lazy" decoding="async"/></div>
+</section>
+<section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect. Through mentorship, training, and shared learning, we want to help people recognise their potential and create meaningful opportunities for others.</p><a class="button" href="/get-involved">Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></section>
 </main>
 <SiteFooter />
 </div>
