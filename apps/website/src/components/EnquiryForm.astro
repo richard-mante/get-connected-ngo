@@ -1,11 +1,8 @@
 ---
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import SiteIcon from "./SiteIcon.astro";
-
-const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
-const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 ---
-<form class="enquiry-form" data-enquiry-form data-api-base={apiBase}>
+<form class="enquiry-form" data-enquiry-form data-contact-email="">
   <div class="enquiry-fields">
     <label>Name <input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your name" /></label>
     <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" /></label>
@@ -13,34 +10,32 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
     <label>Subject <input name="subject" required minlength="3" maxlength="160" placeholder="What would you like to discuss?" /></label>
     <label class="enquiry-message">Message <textarea name="message" required minlength="10" maxlength="5000" rows="5" placeholder="Tell us a little more…"></textarea></label>
   </div>
-  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
   <label class="enquiry-consent"><input name="consent" type="checkbox" required /> <span>I agree that Get Connected may use these details to respond to my enquiry. Read our <a href="/privacy">privacy notice</a>.</span></label>
-  <label class="enquiry-trap" aria-hidden="true">Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
-  <button class="button" type="submit">Send enquiry <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
-  <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite"></p>
+  <button class="button" type="submit">Prepare email <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
+  <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite">The form is not connected yet. Your message will not be sent until an official email address is added.</p>
 </form>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-  document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]").forEach((form) => {
-    const feedback=form.querySelector<HTMLElement>("[data-enquiry-feedback]");
-    const submit=form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    form.addEventListener("submit",async(event)=>{
-      event.preventDefault();
-      if(!form.reportValidity())return;
-      const values=new FormData(form);
-      const payload:Record<string,unknown>=Object.fromEntries(values.entries());
-      payload.consent=values.get("consent")==="on";
-      if(submit)submit.disabled=true;
-      if(feedback)feedback.textContent="Sending your enquiry…";
-      try{
-        const response=await fetch(`${form.dataset.apiBase}/api/v1/enquiries`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
-        const data=await response.json() as {error?:string};
-        if(!response.ok)throw new Error(data.error??"We couldn't send your enquiry.");
-        form.reset();
-        if(feedback)feedback.textContent="Thank you. Your enquiry has been received.";
-      }catch(error){
-        if(feedback)feedback.textContent=error instanceof Error?error.message:"We couldn't send your enquiry right now. Please try again shortly.";
-      }finally{(window as Window & {turnstile?:{reset:()=>void}}).turnstile?.reset();if(submit)submit.disabled=false;}
-    });
+document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]").forEach((form)=>{
+  const feedback=form.querySelector<HTMLElement>("[data-enquiry-feedback]");
+  form.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const email=form.dataset.contactEmail?.trim();
+    if(!email){
+      if(feedback)feedback.textContent="The contact email has not been connected yet. Your message has not been sent.";
+      return;
+    }
+    const values=new FormData(form);
+    const subject=String(values.get("subject")??"Get Connected enquiry");
+    const body=[
+      "Name: "+String(values.get("name")??""),
+      "Email: "+String(values.get("email")??""),
+      "Phone: "+String(values.get("phone")??""),
+      "",
+      String(values.get("message")??"")
+    ].join("\n");
+    window.location.href="mailto:"+email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    if(feedback)feedback.textContent="Your email application should open with your message prepared.";
   });
+});
 </script>
