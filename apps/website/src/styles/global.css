@@ -1169,3 +1169,11 @@ h1, h2, h3 { text-wrap: balance; }
     flex: 0 0 14px;
   }
 }
+
+/* Slightly smaller brand marks across desktop and mobile headers/footers. */
+.gc-editorial .origin-brand-logo { width: 128px; max-height: 60px; }
+.gc-footer-logo { width: 136px; max-height: 74px; }
+@media (max-width: 760px) {
+  .gc-editorial .origin-brand-logo { width: 100px; max-height: 52px; }
+  .gc-footer-logo { width: 120px; max-height: 66px; }
+}
