@@ -4,7 +4,7 @@ A digital platform for Get Connected, organized as a pnpm/Turborepo monorepo.
 
 ## Stack
 - pnpm + Turborepo
-- Astro public website with Cloudflare SSR
+- Static Astro public website
 - Next.js admin CMS with Tiptap
 - Cloudflare Workers API
 - Cloudflare D1 + Drizzle ORM
