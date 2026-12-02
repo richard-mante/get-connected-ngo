@@ -1177,3 +1177,29 @@ h1, h2, h3 { text-wrap: balance; }
   .gc-editorial .origin-brand-logo { width: 100px; max-height: 52px; }
   .gc-footer-logo { width: 120px; max-height: 66px; }
 }
+
+
+/* Consistent event-card artwork sizing across the homepage and event archive. */
+.gc-editorial .gc-event-cards .origin-program-image,
+.gc-inner-page .past-event-cards .past-event-card .origin-program-image {
+  height: 240px;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #fff;
+}
+.gc-editorial .gc-event-cards .origin-program-image img,
+.gc-inner-page .past-event-cards .past-event-card .origin-program-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .gc-editorial .gc-event-cards .origin-program-image,
+  .gc-inner-page .past-event-cards .past-event-card .origin-program-image {
+    height: 200px;
+  }
+}
