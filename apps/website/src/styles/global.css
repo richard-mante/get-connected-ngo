@@ -1129,3 +1129,43 @@ h1, h2, h3 { text-wrap: balance; }
   .gc-footer-bottom { align-items: flex-start; flex-direction: column; gap: .65rem; }
   .gc-footer-tagline { margin-left: 0; }
 }
+
+
+/* Mobile hero hierarchy and side-by-side equal-width calls to action. */
+.gc-editorial .gc-hero-mobile-break { display: none; }
+@media (max-width: 760px) {
+  .gc-editorial .origin-hero h1 {
+    max-width: 100%;
+    font-size: clamp(3.35rem, 13.8vw, 4.8rem);
+    line-height: .94;
+    letter-spacing: -.078em;
+  }
+  .gc-editorial .gc-hero-mobile-break { display: block; }
+  .gc-editorial .origin-hero-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    gap: .5rem;
+    margin-top: 1.6rem;
+  }
+  .gc-editorial .origin-hero-actions .origin-pill-button,
+  .gc-editorial .origin-hero-actions .origin-plain-link {
+    display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    gap: .35rem;
+    padding: .7rem .4rem;
+    font-size: clamp(.62rem, 2.8vw, .72rem);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .gc-editorial .origin-hero-actions .origin-pill-button svg,
+  .gc-editorial .origin-hero-actions .origin-plain-link svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+  }
+}
