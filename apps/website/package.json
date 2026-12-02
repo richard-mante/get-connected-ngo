@@ -7,11 +7,9 @@
     "build": "astro build",
     "check": "astro check",
     "lint": "astro check",
-    "preview": "astro preview",
-    "deploy": "wrangler deploy --config wrangler.jsonc"
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.0",
     "@hugeicons/core-free-icons": "^4.4.0",
     "astro": "^5.7.0",
     "gsap": "^3.12.7",
@@ -19,7 +17,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.7.2",
-    "wrangler": "^4.4.0"
+    "typescript": "^5.7.2"
   }
 }
