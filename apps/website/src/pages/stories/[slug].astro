@@ -15,6 +15,6 @@ const body=story.body??story.content??"";
 <main class="story-page">
 <a class="story-back" href="/stories">← All stories</a>
 <header class="story-header"><p class="eyebrow"><b></b> GET CONNECTED GLOBAL / STORY</p><h1>{story.title}</h1>{story.summary&&<p>{story.summary}</p>}</header>
-<article class="privacy-content">{body.split("\\n").filter(Boolean).map(paragraph=><p>{paragraph}</p>)}</article>
+<article class="privacy-content">{body.split("\n").filter(Boolean).map(paragraph=><p>{paragraph}</p>)}</article>
 </main><SiteFooter footerText="Your network is your net worth."/></div>
 </BaseLayout>
