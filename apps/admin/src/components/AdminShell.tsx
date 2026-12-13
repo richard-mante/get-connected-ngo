@@ -28,6 +28,7 @@ const navigation: NavigationItem[] = [
   { label: "Media gallery", href: "/media", icon: Image01Icon, group: "LIBRARY" },
   { label: "Contact inbox", href: "/enquiries", icon: Mail01Icon },
   { label: "Community", href: "/community-registrations", icon: TeamWorkIcon },
+  { label: "Mentorship", href: "/mentorship-submissions", icon: BookOpen01Icon },
   { label: "Organization settings", href: "/settings", icon: Settings01Icon, group: "SETTINGS" },
 ];
 
