@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, index, uniqueIndex } from "drizzle-orm/sqlite-core";
 export const content=sqliteTable("content",{id:text("id").primaryKey(),type:text("type").notNull(),title:text("title").notNull(),slug:text("slug").notNull().unique(),summary:text("summary"),body:text("body"),metadata:text("metadata"),status:text("status").notNull().default("draft"),publishedAt:integer("published_at",{mode:"timestamp"}),createdAt:integer("created_at",{mode:"timestamp"}).notNull(),updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()});
 export const media=sqliteTable("media",{id:text("id").primaryKey(),objectKey:text("object_key").notNull().unique(),filename:text("filename").notNull(),contentType:text("content_type").notNull(),size:integer("size").notNull(),alt:text("alt"),caption:text("caption"),width:integer("width"),height:integer("height"),visibility:text("visibility").notNull().default("private"),createdAt:integer("created_at",{mode:"timestamp"}).notNull(),updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()});
 export const enquiries=sqliteTable("enquiries",{
@@ -51,4 +51,23 @@ export const opportunities=sqliteTable("opportunities",{
  category:index("opportunities_category_idx").on(table.category),
  country:index("opportunities_country_idx").on(table.country),
  type:index("opportunities_type_idx").on(table.opportunityType)
+}));
+
+export const communityRegistrations=sqliteTable("community_registrations",{
+ id:text("id").primaryKey(),
+ name:text("name").notNull(),
+ email:text("email").notNull(),
+ country:text("country").notNull(),
+ interests:text("interests").notNull(),
+ background:text("background").notNull(),
+ consentAt:integer("consent_at").notNull(),
+ status:text("status").notNull().default("new"),
+ confirmationEmailStatus:text("confirmation_email_status").notNull().default("not_configured"),
+ ipHash:text("ip_hash"),
+ createdAt:integer("created_at",{mode:"timestamp"}).notNull(),
+ updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()
+},table=>({
+ emailUnique:uniqueIndex("community_registrations_email_unique").on(table.email),
+ statusCreated:index("community_registrations_status_created_idx").on(table.status,table.createdAt),
+ created:index("community_registrations_created_idx").on(table.createdAt)
 }));

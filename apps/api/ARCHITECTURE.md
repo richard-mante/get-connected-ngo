@@ -18,6 +18,10 @@ src/
       route.ts              public directory and protected admin endpoints
       service.ts            opportunity validation and publishing rules
       repository.ts         D1 persistence and deadline status
+    community-registrations/
+      route.ts              public signup and protected administration
+      service.ts            shared-schema validation
+      repository.ts         D1 persistence, review status and deletion
     media/
       route.ts              media HTTP workflow and R2/D1 operations
 ```
@@ -42,5 +46,6 @@ Keep it pragmatic: add a layer only when it has a clear responsibility. Avoid co
 
 ## Runtime and security
 The API uses Cloudflare Access JWT verification for CMS routes. D1 is the source of content metadata and R2 stores file bytes. Public routes expose only published content and explicitly public media. Admin endpoints must remain behind Access and the allowlist.
+- Community registration is separate from general enquiries. It normalizes email addresses, records consent, rate-limits public submissions, supports optional Turnstile, and exposes personal records only through Access-protected admin routes.
 
 This structure is deliberately a minimal clean architecture, not a framework-heavy enterprise design.

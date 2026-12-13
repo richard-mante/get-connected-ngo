@@ -3,12 +3,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 ---
-<BaseLayout title="Privacy notice — Get Connected" description="How Get Connected handles information entered on its website.">
-<div class="gc-editorial gc-inner-page">
-<SiteHeader />
-<main class="story-page"><article class="story-header"><p class="kicker">Get Connected / Privacy</p><h1>Privacy<br/><em>notice.</em></h1><p class="story-summary">This notice describes the current website form experience. Get Connected should review and approve the final privacy notice before launch.</p></article>
-<section class="privacy-content"><h2>Information you enter</h2><p>The contact form asks for your name, email address, subject, and message. Phone number is optional. The form is not currently connected to an email service or website API.</p><h2>Submitting a message</h2><p>At present, the website does not transmit or store the form information on Get Connected's servers. When an official contact email is added, the form can prepare a message for your device's email application. You will review and send that message from your email application.</p><h2>Cookies and analytics</h2><p>The public website does not intentionally use analytics or advertising trackers as part of the contact form.</p><h2>Contact and policy review</h2><p>Get Connected should confirm its official privacy contact, retention practices, and any third-party services before enabling email submission. For questions, use the <a href="/contact">contact page</a>.</p></section>
-</main>
-<SiteFooter />
-</div>
+<BaseLayout title="Privacy notice — GET CONNECTED GLOBAL" description="How GET CONNECTED GLOBAL handles information submitted through its website.">
+<div class="gc-editorial gc-inner-page"><SiteHeader/>
+<main class="story-page"><article class="story-header"><p class="kicker">GET CONNECTED GLOBAL / PRIVACY</p><h1>Privacy<br/><em>notice.</em></h1><p class="story-summary">This is a working privacy notice for the current website experience. GET CONNECTED GLOBAL should review and approve it, including its retention period and privacy contact, before public launch.</p></article>
+<section class="privacy-content">
+<h2>Community registration information</h2>
+<p>If you join the GET CONNECTED GLOBAL community, the website collects your name, email address, country, areas of interest, professional or educational background, and your consent to receive relevant community and programme communications.</p>
+<p>We use this information to manage your community registration, understand the areas you are interested in, and contact you about relevant programmes and opportunities. Please do not include sensitive personal information in the background field.</p>
+<h2>How information is stored and protected</h2>
+<p>Community registration details are submitted to the GET CONNECTED GLOBAL API and stored in its database. Access to registration records in the administration workspace is protected by Cloudflare Access. The public website does not expose private registration records.</p>
+<h2>Confirmation and future communications</h2>
+<p>Automated confirmation email delivery is not currently configured. After submitting the form, the website will tell you whether an email confirmation was actually sent or whether email delivery is not yet enabled. We will not claim an email was sent unless the delivery provider confirms acceptance.</p>
+<h2>Spam prevention and technical information</h2>
+<p>The registration form uses a hidden anti-spam field and rate limiting. A Cloudflare Turnstile check is used only when it has been configured for the service. The API may process a hashed network identifier for abuse prevention; it does not intentionally store the raw IP address in the registration record.</p>
+<h2>Retention, access and deletion</h2>
+<p>GET CONNECTED GLOBAL should define and publish an approved retention period. Authorized administrators can review, update the status of, and delete individual registrations. You may request access to or deletion of your registration by contacting the organization through its <a href="/contact">contact page</a>. Requests will be handled by the organization after verifying the request.</p>
+<h2>Contact form and other website information</h2>
+<p>The general contact form is a separate feature and is not yet connected to the registration workflow. Its submission and email-delivery arrangements must be reviewed separately before being enabled.</p>
+<h2>Policy approval</h2>
+<p>Before launch, the organization should confirm its privacy contact, lawful basis and consent wording, retention schedule, and any third-party email or security services used. This notice should be updated whenever those arrangements change.</p>
+</section></main><SiteFooter/></div>
 </BaseLayout>
