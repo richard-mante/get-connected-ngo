@@ -28,3 +28,15 @@ export const opportunityInputSchema=z.object({
  status:opportunityStatusSchema.default("draft")
 });
 export type OpportunityInput=z.infer<typeof opportunityInputSchema>;
+
+export const communityInterestSchema=z.enum(["career-development","mentorship","leadership","entrepreneurship","skills-development","digital-development","youth-civic-engagement","women-empowerment","volunteering","other"]);
+export const communityRegistrationSchema=z.object({
+ name:z.string().trim().min(2).max(120),
+ email:z.string().trim().email().max(254).transform(value=>value.toLowerCase()),
+ country:z.string().trim().min(2).max(100),
+ interests:z.array(communityInterestSchema).min(1).max(8),
+ background:z.string().trim().min(2).max(2000),
+ consent:z.literal(true)
+});
+export type CommunityRegistrationInput=z.infer<typeof communityRegistrationSchema>;
+export const communityRegistrationStatusSchema=z.enum(["new","reviewed","archived"]);
