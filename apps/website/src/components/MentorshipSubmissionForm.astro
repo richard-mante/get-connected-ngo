@@ -1,0 +1,46 @@
+---
+interface Props { kind:"mentor"|"mentee"; }
+const {kind}=Astro.props;
+const isMentor=kind==="mentor";
+const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
+const focusAreas=[["career-guidance","Career guidance"],["entrepreneurship","Entrepreneurship"],["leadership","Leadership"],["personal-branding","Personal branding"],["digital-skills","Digital skills"],["education","Education"],["civic-engagement","Civic engagement"],["women-empowerment","Women empowerment"],["other","Other"]];
+---
+<section class="gc-mentorship-form-card" id={isMentor?"mentor-application":"mentorship-request"}>
+  <div><p class="kicker">{isMentor?"BECOME A MENTOR":"REQUEST A MENTOR"}</p><h2>{isMentor?"Share what you know.":"Take your next step."}</h2><p>{isMentor?"Offer your experience and areas of expertise to support the growth and development of young people.":"Tell us what you are working towards and the areas where guidance could help you grow."}</p></div>
+  <form class="gc-mentorship-form" data-kind={kind}>
+    <div class="gc-mentorship-fields">
+      <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="120"/></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"/></label>
+      <label>Country<input name="country" autocomplete="country-name" required minlength="2" maxlength="100"/></label>
+      <label class="gc-mentorship-wide">{isMentor?"Professional background":"Educational or professional background"}<textarea name="background" required minlength="2" maxlength="2000" rows="4" placeholder="Share a little about your experience and current context."></textarea></label>
+      {isMentor&&<label>Years of relevant experience<input name="yearsExperience" type="number" min="1" max="60" required/></label>}
+    </div>
+    <fieldset class="gc-mentorship-focus"><legend>{isMentor?"Areas where you can offer guidance":"Areas where you would value guidance"}</legend><div>{focusAreas.map(([value,label])=><label><input type="checkbox" name={isMentor?"expertise":"interests"} value={value}/>{label}</label>)}</div></fieldset>
+    {isMentor?<label class="gc-mentorship-block">Why would you like to mentor young people?<textarea name="motivation" required minlength="20" maxlength="3000" rows="5" placeholder="Tell us what motivates you to mentor and what you hope to contribute."></textarea></label>:<label class="gc-mentorship-block">What would you like to achieve through mentorship?<textarea name="goals" required minlength="20" maxlength="3000" rows="5" placeholder="Describe your goals and the kind of guidance you are looking for."></textarea></label>}
+    <label class="gc-mentorship-consent"><input type="checkbox" name="consent" required/><span>I agree that GET CONNECTED GLOBAL may use these details to review my {isMentor?"mentor application":"mentorship request"} and contact me about relevant mentorship activities. I have read the <a href="/privacy">privacy notice</a>.</span></label>
+    <label class="gc-mentorship-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"/></label>
+    {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+    <button type="submit" class="gc-home-button">{isMentor?"Submit mentor application":"Request mentorship"} <span aria-hidden="true">↗</span></button>
+    <p class="gc-mentorship-feedback" role="status" aria-live="polite"></p>
+    <p class="gc-mentorship-note">Submitting this form is an expression of interest. It does not guarantee mentor acceptance, assignment or matching.</p>
+  </form>
+</section>
+{turnstileSiteKey&&<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
+document.querySelectorAll<HTMLFormElement>(".gc-mentorship-form").forEach(form=>{
+ const feedback=form.querySelector<HTMLElement>(".gc-mentorship-feedback");
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();if(!feedback)return;
+  const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');if(!button)return;
+  const data=new FormData(form),kind=form.dataset.kind==="mentor"?"mentor":"mentee";
+  const selected=data.getAll(kind==="mentor"?"expertise":"interests").map(String);
+  if(!selected.length){feedback.textContent="Please select at least one focus area.";feedback.className="gc-mentorship-feedback error";return;}
+  const payload={name:String(data.get("name")??""),email:String(data.get("email")??""),country:String(data.get("country")??""),background:String(data.get("background")??""),consent:form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked===true,website:String(data.get("website")??""),"cf-turnstile-response":String(data.get("cf-turnstile-response")??""),...(kind==="mentor"?{expertise:selected,yearsExperience:Number(data.get("yearsExperience")),motivation:String(data.get("motivation")??"")}:{interests:selected,goals:String(data.get("goals")??"")})};
+  button.disabled=true;button.textContent="Submitting…";feedback.textContent="";feedback.className="gc-mentorship-feedback";
+  try{const response=await fetch(apiBase+(kind==="mentor"?"/api/v1/mentorship/mentor-applications":"/api/v1/mentorship/requests"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const result=await response.json() as {error?:string};if(!response.ok)throw new Error(result.error??"We could not submit your details. Please try again.");form.reset();feedback.textContent="Your submission has been received. Automated email confirmations are not enabled yet; the team will review your details.";feedback.className="gc-mentorship-feedback success";}
+  catch(error){feedback.textContent=error instanceof Error?error.message:"We could not submit your details. Please try again.";feedback.className="gc-mentorship-feedback error";}
+  finally{button.disabled=false;button.textContent=kind==="mentor"?"Submit mentor application ↗":"Request mentorship ↗";}
+ });
+});
+</script>
