@@ -1,0 +1,58 @@
+---
+const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
+---
+<section class="gc-community-registration" aria-labelledby="community-registration-title">
+  <div class="gc-community-form-intro"><p class="kicker">JOIN THE COMMUNITY</p><h2 id="community-registration-title">Stay connected.<br/><em>Keep growing.</em></h2><p>Tell us a little about yourself and the areas you care about. We’ll use these details to share relevant community and programme updates.</p></div>
+  <form id="gc-community-form" class="gc-community-form">
+    <div class="gc-community-fields">
+      <label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your full name"/></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"/></label>
+      <label>Country<input name="country" autocomplete="country-name" required minlength="2" maxlength="100" placeholder="Where are you based?"/></label>
+      <label>Professional or educational background<textarea name="background" rows="4" required minlength="2" maxlength="2000" placeholder="Tell us what you are studying, what you do, or what you are working towards."></textarea></label>
+    </div>
+    <fieldset class="gc-community-interests"><legend>What are you interested in? <span>Select all that apply.</span></legend>
+      <div class="gc-community-interest-grid">
+        <label><input type="checkbox" name="interests" value="career-development"/> Career development</label>
+        <label><input type="checkbox" name="interests" value="mentorship"/> Mentorship</label>
+        <label><input type="checkbox" name="interests" value="leadership"/> Leadership</label>
+        <label><input type="checkbox" name="interests" value="entrepreneurship"/> Entrepreneurship</label>
+        <label><input type="checkbox" name="interests" value="skills-development"/> Skills development</label>
+        <label><input type="checkbox" name="interests" value="digital-development"/> Digital development</label>
+        <label><input type="checkbox" name="interests" value="youth-civic-engagement"/> Youth civic engagement</label>
+        <label><input type="checkbox" name="interests" value="women-empowerment"/> Women empowerment</label>
+        <label><input type="checkbox" name="interests" value="volunteering"/> Volunteering</label>
+        <label><input type="checkbox" name="interests" value="other"/> Other interests</label>
+      </div>
+    </fieldset>
+    <label class="gc-community-consent"><input type="checkbox" name="consent" value="yes" required/><span>I agree that GET CONNECTED GLOBAL may use the information I provide to manage my community registration and contact me about relevant programmes and opportunities. I have read the <a href="/privacy">privacy notice</a>.</span></label>
+    <label class="gc-community-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"/></label>
+    {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+    <button type="submit" class="gc-home-button">Join the community <span aria-hidden="true">↗</span></button>
+    <p id="gc-community-feedback" class="gc-community-feedback" role="status" aria-live="polite"></p>
+    <p class="gc-community-privacy-note">You can request an update or deletion of your registration through our contact page.</p>
+  </form>
+</section>
+{turnstileSiteKey&&<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
+const form=document.querySelector<HTMLFormElement>("#gc-community-form");
+const feedback=document.querySelector<HTMLElement>("#gc-community-feedback");
+if(form&&feedback){
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');if(!button)return;
+  const data=new FormData(form),interests=data.getAll("interests").map(String);
+  if(!interests.length){feedback.textContent="Please select at least one area of interest.";feedback.className="gc-community-feedback error";return;}
+  const payload={name:String(data.get("name")??""),email:String(data.get("email")??""),country:String(data.get("country")??""),background:String(data.get("background")??""),interests,consent:form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked===true,website:String(data.get("website")??""),"cf-turnstile-response":String(data.get("cf-turnstile-response")??"")};
+  button.disabled=true;button.textContent="Submitting…";feedback.textContent="";feedback.className="gc-community-feedback";
+  try{
+   const response=await fetch(apiBase+"/api/v1/community-registrations",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+   const result=await response.json() as {ok?:boolean;confirmationEmail?:string;error?:string};
+   if(!response.ok)throw new Error(result.error??"We could not submit your registration. Please try again.");
+   form.reset();
+   feedback.textContent=result.confirmationEmail==="sent"?"Your registration is confirmed. We’ve sent a confirmation email.":"Your registration has been received. Email confirmations are not enabled yet; we’ll share updates when delivery is configured.";
+   feedback.className="gc-community-feedback success";
+  }catch(error){feedback.textContent=error instanceof Error?error.message:"We could not submit your registration. Please try again.";feedback.className="gc-community-feedback error";}
+  finally{button.disabled=false;button.textContent="Join the community ↗";}
+ });
+}
+</script>
