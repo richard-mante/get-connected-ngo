@@ -26,3 +26,29 @@ export const enquiryRateLimits=sqliteTable("enquiry_rate_limits",{
  windowStarted:integer("window_started").notNull(),
  count:integer("count").notNull()
 },table=>({window:index("enquiry_rate_limits_window_idx").on(table.windowStarted)}));
+
+export const opportunities=sqliteTable("opportunities",{
+ id:text("id").primaryKey(),
+ title:text("title").notNull(),
+ slug:text("slug").notNull().unique(),
+ summary:text("summary").notNull(),
+ description:text("description").notNull(),
+ category:text("category").notNull(),
+ country:text("country").notNull(),
+ educationLevel:text("education_level").notNull(),
+ opportunityType:text("opportunity_type").notNull(),
+ deadline:text("deadline").notNull(),
+ eligibility:text("eligibility").notNull(),
+ requirements:text("requirements").notNull(),
+ instructions:text("instructions").notNull(),
+ applicationUrl:text("application_url"),
+ status:text("status").notNull().default("draft"),
+ publishedAt:integer("published_at",{mode:"timestamp"}),
+ createdAt:integer("created_at",{mode:"timestamp"}).notNull(),
+ updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()
+},table=>({
+ statusDeadline:index("opportunities_status_deadline_idx").on(table.status,table.deadline),
+ category:index("opportunities_category_idx").on(table.category),
+ country:index("opportunities_country_idx").on(table.country),
+ type:index("opportunities_type_idx").on(table.opportunityType)
+}));
