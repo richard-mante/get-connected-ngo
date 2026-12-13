@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteIcon from "../components/SiteIcon.astro";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+---
+<BaseLayout title="Opportunities — GET CONNECTED GLOBAL" description="Find out how GET CONNECTED GLOBAL shares learning, career and development opportunities with young people.">
+<div class="gc-editorial gc-inner-page"><SiteHeader current="opportunities"/>
+<main class="story-page">
+<header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / OPPORTUNITIES</p><h1>Make room for<br/><em>what comes next.</em></h1><p>We believe access to the right information can help young people take meaningful next steps in education, careers and personal development.</p></div></header>
+<section class="about-join"><p class="kicker">Opportunity Hub</p><h2>Verified opportunities<br/><em>are on the way.</em></h2><p>We are preparing a dedicated hub for opportunities with clear eligibility details, deadlines and application instructions. Until that directory is available, contact our team with the area you are exploring. We will only share opportunities that have been reviewed and confirmed.</p><a class="button" href="/contact?subject=Opportunity%20enquiry">Ask about opportunities <SiteIcon icon={ArrowUpRight01Icon} size={16}/></a></section>
+</main><SiteFooter footerText="Your network is your net worth."/></div>
+</BaseLayout>
