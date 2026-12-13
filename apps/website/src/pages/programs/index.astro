@@ -7,7 +7,6 @@ const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
 type PublishedProgram={id:string;type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null};
 let cmsProgrammes:PublishedProgram[]=[];
 try{const response=await fetch(apiBase+"/api/v1/content?type=program");if(response.ok){const data=await response.json() as {items?:PublishedProgram[]};const existing=new Set(programmes.map(programme=>programme.slug));cmsProgrammes=(data.items??[]).filter(item=>item.type==="program"&&!existing.has(item.slug));}}catch{}
-;
 ---
 <BaseLayout title="Programmes — GET CONNECTED GLOBAL" description="Explore GET CONNECTED GLOBAL's youth development programme areas, from career development and mentorship to leadership, digital skills and civic engagement.">
 <div class="gc-editorial gc-redesign gc-inner-page"><SiteHeader current="programs"/>
