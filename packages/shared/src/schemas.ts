@@ -4,3 +4,27 @@ export const contentStatusSchema=z.enum(["draft","review","published","archived"
 export const contentTypeSchema=z.enum(["page","story","program","event"]);
 export const contentInputSchema=z.object({type:contentTypeSchema.default("story"),title:z.string().trim().min(1).max(180),slug:slugSchema,summary:z.string().trim().max(500).optional(),body:z.string().max(200000).optional(),metadata:z.record(z.string(),z.string().trim().max(1000)).optional(),status:contentStatusSchema.default("draft")});
 export type ContentInput=z.infer<typeof contentInputSchema>;
+export const opportunityTypeSchema=z.enum(["scholarship","internship","job","fellowship","grant","competition","training","other"]);
+export const opportunityStatusSchema=z.enum(["draft","published","archived"]);
+const validDateOnly=(value:string)=>{
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;
+  const parsed=new Date(value+"T00:00:00.000Z");
+  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+};
+export const opportunityInputSchema=z.object({
+ title:z.string().trim().min(4).max(180),
+ slug:slugSchema,
+ summary:z.string().trim().min(1).max(500),
+ description:z.string().trim().min(1).max(12000),
+ category:z.string().trim().min(2).max(80),
+ country:z.string().trim().min(2).max(100),
+ educationLevel:z.string().trim().min(2).max(120),
+ opportunityType:opportunityTypeSchema,
+ deadline:z.string().refine(validDateOnly,"Deadline must be a valid YYYY-MM-DD date"),
+ eligibility:z.string().trim().min(1).max(5000),
+ requirements:z.array(z.string().trim().min(1).max(500)).max(25),
+ instructions:z.string().trim().min(1).max(6000),
+ applicationUrl:z.union([z.string().trim().url().max(2000),z.literal("")]).optional(),
+ status:opportunityStatusSchema.default("draft")
+});
+export type OpportunityInput=z.infer<typeof opportunityInputSchema>;
