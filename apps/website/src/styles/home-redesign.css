@@ -263,3 +263,16 @@
 .gc-upcoming-event-summary,.gc-upcoming-event-location{margin:0;color:#587080;font-size:.8rem;line-height:1.75}
 .gc-upcoming-event-card .gc-home-text-link{justify-self:start}
 @media(max-width:700px){.gc-upcoming-events{grid-template-columns:1fr}}
+
+.gc-cms-program-section{margin:clamp(3rem,7vw,6rem) 0}
+.gc-cms-program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.gc-cms-program-card{display:flex;min-height:230px;flex-direction:column;align-items:flex-start;gap:.9rem;padding:1.5rem;border:1px solid #dce6ec;border-radius:1rem;background:#fff;color:var(--home-ink);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.gc-cms-program-card:hover{transform:translateY(-3px);border-color:var(--home-blue)}
+.gc-cms-program-card>span{color:var(--home-blue);font-size:.62rem;font-weight:800;letter-spacing:.08em}
+.gc-cms-program-card>strong{font:600 1.35rem/1.2 var(--gc-display);letter-spacing:-.035em}
+.gc-cms-program-card>p{margin:0;color:#587080;font-size:.78rem;line-height:1.7}
+.gc-cms-program-card>b{margin-top:auto;color:var(--home-blue);font-size:.72rem}
+.gc-redesign .cms-program-feature{grid-template-columns:minmax(0,1fr)}
+.gc-redesign .cms-program-feature .origin-feature-copy{max-width:850px}
+@media(max-width:900px){.gc-cms-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gc-cms-program-grid{grid-template-columns:1fr}}
