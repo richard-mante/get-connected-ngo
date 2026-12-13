@@ -17,7 +17,6 @@ export async function handleMentorshipSessionRoute(request:Request,env:Env,cors:
   if(!raw||typeof raw!=="object")return fail("Invalid registration details",400);
   const body=raw as Record<string,unknown>;if(clean(body.website,200))return json({ok:true},202,cors);
   const parsed=mentorshipSessionRegistrationSchema.safeParse(body);if(!parsed.success)return fail("Please check your name, email, country and consent.",400);
-  if(env.TURNSTILE_SECRET_KEY&&!await verifyTurnstile(clean(body["cf-turnstile-response"],2048),request,env.TURNSTILE_SECRET_KEY))return fail("Please complete the security check and try again.",400);
   const content=await new ContentRepository(env).findPublishedBySlug(publicMatch[1]);
   if(!content||content.type!=="event"||content.metadata?.eventCategory!=="mentorship_session")return fail("Mentorship session not found",404);
   const startAt=content.metadata.startAt;if(!startAt||!Number.isFinite(Date.parse(startAt)))return fail("This session does not have a valid start time.",409);
