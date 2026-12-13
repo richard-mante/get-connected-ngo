@@ -196,7 +196,7 @@
 .gc-community-page .gc-community-interest-grid label,.gc-community-page .gc-community-consent{display:flex;align-items:flex-start;gap:.55rem;color:#4e6675;font-size:.72rem;line-height:1.6}
 .gc-community-page .gc-community-interest-grid input,.gc-community-page .gc-community-consent input{flex:0 0 auto;margin:.15rem 0 0;accent-color:var(--gc-blue)}
 .gc-community-page .gc-community-consent a{color:var(--gc-blue);text-decoration:underline;text-underline-offset:3px}
-.gc-community-page .gc-community-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.gc-community-page .gc-community-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .gc-community-page .gc-community-form .gc-home-button{justify-self:start;border:0;cursor:pointer}
 .gc-community-page .gc-community-form .gc-home-button:disabled{opacity:.65;cursor:wait}
 .gc-community-page .gc-community-feedback{min-height:1.4rem;margin:0;font-size:.76rem;line-height:1.6}
