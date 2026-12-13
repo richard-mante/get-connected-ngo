@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import MentorshipSubmissionForm from "../components/MentorshipSubmissionForm.astro";
+---
+<BaseLayout title="Mentorship — GET CONNECTED GLOBAL" description="Become a mentor or request mentorship through GET CONNECTED GLOBAL.">
+<div class="gc-editorial gc-redesign gc-inner-page">
+<SiteHeader current="get-involved"/>
+<main class="story-page gc-mentorship-page">
+<header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / MENTORSHIP</p><h1>Knowledge shared.<br/><em>Potential unlocked.</em></h1><p>Mentorship creates room for learning, reflection and purposeful relationships. Whether you have experience to share or are looking for guidance, tell us how you would like to take part.</p><a class="gc-home-text-link" href="/programs">Explore our programme areas ↗</a></div></header>
+<div class="gc-mentorship-intro"><p class="kicker">TWO WAYS TO CONNECT</p><h2>Experience to share.<br/><em>Potential to grow.</em></h2><p>Mentor applications and mentorship requests are reviewed by the team. Submission does not guarantee acceptance or a mentor match. The organization will contact applicants when next steps are confirmed.</p></div>
+<MentorshipSubmissionForm kind="mentor"/>
+<MentorshipSubmissionForm kind="mentee"/>
+</main><SiteFooter footerText="Your network is your net worth."/></div>
+</BaseLayout>
