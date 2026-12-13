@@ -29,6 +29,7 @@ const navigation: NavigationItem[] = [
   { label: "Contact inbox", href: "/enquiries", icon: Mail01Icon },
   { label: "Community", href: "/community-registrations", icon: TeamWorkIcon },
   { label: "Mentorship", href: "/mentorship-submissions", icon: BookOpen01Icon },
+  { label: "Session registrations", href: "/mentorship-session-registrations", icon: BookOpen01Icon },
   { label: "Organization settings", href: "/settings", icon: Settings01Icon, group: "SETTINGS" },
 ];
 
@@ -47,6 +48,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     : pathname.startsWith("/opportunities") ? "Opportunities"
     : pathname.startsWith("/community-registrations") ? "Community registrations"
     : pathname.startsWith("/mentorship-submissions") ? "Mentorship submissions"
+    : pathname.startsWith("/mentorship-session-registrations") ? "Session registrations"
     : pathname.startsWith("/media") ? "Media gallery"
     : pathname.startsWith("/enquiries") ? "Contact inbox"
     : pathname.startsWith("/settings") ? "Organization settings"

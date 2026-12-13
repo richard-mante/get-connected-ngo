@@ -61,3 +61,12 @@ export const mentorshipRequestSchema=mentorshipCommon.extend({
 export const mentorshipSubmissionStatusSchema=z.enum(["new","reviewed","accepted","declined","archived"]);
 export type MentorApplicationInput=z.infer<typeof mentorApplicationSchema>;
 export type MentorshipRequestInput=z.infer<typeof mentorshipRequestSchema>;
+
+export const mentorshipSessionRegistrationSchema=z.object({
+ name:z.string().trim().min(2).max(120),
+ email:z.string().trim().email().max(254).transform(value=>value.toLowerCase()),
+ country:z.string().trim().min(2).max(100),
+ consent:z.literal(true)
+});
+export type MentorshipSessionRegistrationInput=z.infer<typeof mentorshipSessionRegistrationSchema>;
+export const mentorshipSessionRegistrationStatusSchema=z.enum(["new","confirmed","cancelled"]);

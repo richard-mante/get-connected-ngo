@@ -233,3 +233,25 @@
 .gc-mentorship-page .gc-mentorship-note{margin:0;color:var(--gc-muted);font-size:.65rem;line-height:1.6}
 @media(max-width:850px){.gc-mentorship-page .gc-mentorship-form-card{grid-template-columns:1fr}}
 @media(max-width:560px){.gc-mentorship-page .gc-mentorship-fields,.gc-mentorship-page .gc-mentorship-focus>div{grid-template-columns:1fr}.gc-mentorship-page .gc-mentorship-wide{grid-column:auto}}
+
+.gc-mentorship-page .gc-mentorship-programmes,.gc-mentorship-page .gc-mentorship-sessions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.gc-mentorship-page .gc-mentorship-programme-card,.gc-mentorship-page .gc-mentorship-session-card{padding:1.2rem;border:1px solid var(--gc-line);border-radius:.9rem;background:#fff}
+.gc-mentorship-page .gc-mentorship-programme-card h3,.gc-mentorship-page .gc-mentorship-session-card h3{margin:.4rem 0;font:600 1.2rem var(--gc-display)}
+.gc-mentorship-page .gc-mentorship-programme-card p,.gc-mentorship-page .gc-mentorship-session-summary,.gc-mentorship-page .gc-mentorship-session-location{color:var(--gc-muted);font-size:.78rem;line-height:1.7}
+.gc-mentorship-page .gc-mentorship-session-date{margin:0;color:var(--gc-blue);font-size:.68rem;font-weight:800}
+.gc-mentorship-page .gc-session-registration{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gc-line)}
+.gc-mentorship-page .gc-session-registration summary{color:var(--gc-blue);font-size:.75rem;font-weight:800;cursor:pointer}
+.gc-mentorship-page .gc-session-registration-form{display:grid;gap:.8rem;margin-top:1rem}
+.gc-mentorship-page .gc-session-registration-form>label{display:grid;gap:.4rem;color:var(--gc-ink);font-size:.68rem;font-weight:700}
+.gc-mentorship-page .gc-session-registration-form input:not([type="checkbox"]){width:100%;padding:.7rem .75rem;border:1px solid #d5e3ec;border-radius:.55rem;background:#fff;font:400 .76rem var(--gc-body)}
+.gc-mentorship-page .gc-session-registration-form .gc-session-consent{display:flex;align-items:flex-start;gap:.5rem;color:var(--gc-muted);font-size:.68rem;line-height:1.6}
+.gc-mentorship-page .gc-session-registration-form .gc-session-consent input{margin:.2rem 0 0;accent-color:var(--gc-blue)}
+.gc-mentorship-page .gc-session-registration-form .gc-session-privacy{color:var(--gc-blue);font-size:.68rem;text-decoration:underline;text-underline-offset:3px}
+.gc-mentorship-page .gc-session-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.gc-mentorship-page .gc-session-registration-form .gc-home-button{justify-self:start;border:0;cursor:pointer}
+.gc-mentorship-page .gc-session-registration-form .gc-home-button:disabled{opacity:.65;cursor:wait}
+.gc-mentorship-page .gc-session-feedback{min-height:1.2rem;margin:0;color:var(--gc-muted);font-size:.7rem;line-height:1.6}
+.gc-mentorship-page .gc-session-feedback.success{color:#267447}
+.gc-mentorship-page .gc-session-feedback.error{color:#a33b32}
+.gc-mentorship-page .gc-mentorship-empty{grid-column:1/-1;padding:1rem;border:1px dashed #b7cedd;border-radius:.8rem;color:var(--gc-muted);font-size:.8rem}
+@media(max-width:760px){.gc-mentorship-page .gc-mentorship-programmes,.gc-mentorship-page .gc-mentorship-sessions{grid-template-columns:1fr}}
