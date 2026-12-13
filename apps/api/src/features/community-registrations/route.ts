@@ -33,7 +33,7 @@ export async function handleCommunityRegistrationRoute(request:Request,env:Env,c
   if(!await consumeRateLimit(env,hash,now))return fail("Too many registration attempts. Please wait and try again.",429);
   if(await repo.findByEmail(parsed.input.email))return fail("This email address is already registered.",409);
   const id=crypto.randomUUID();
-  try{await repo.create(id,parsed.input,now,hash);}catch{return fail("This email address may already be registered.",409);}
+  try{await repo.create(id,parsed.input,now,hash);}catch{if(await repo.findByEmail(parsed.input.email))return fail("This email address is already registered.",409);return fail("Could not save your registration. Please try again.",500);}
   return json({ok:true,id,confirmationEmail:"not_configured"},201,cors);
  }
  if(!path.startsWith("/api/v1/admin/community-registrations"))return null;
