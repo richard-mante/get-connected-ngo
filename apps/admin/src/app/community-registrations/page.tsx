@@ -1,7 +1,7 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
 import {HugeiconsIcon} from "@hugeicons/react";
-import {Refresh01Icon,Delete02Icon,Mail01Icon} from "@hugeicons/core-free-icons";
+import {Refresh01Icon,Delete02Icon} from "@hugeicons/core-free-icons";
 type Registration={id:string;name:string;email:string;country:string;interests:string[];background:string;consentAt:number;status:"new"|"reviewed"|"archived";confirmationEmailStatus:string;createdAt:number;updatedAt:number};
 const API=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 const statuses=["new","reviewed","archived"] as const;
