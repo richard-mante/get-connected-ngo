@@ -75,7 +75,7 @@ const programmes = [
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Our programme areas</p><h2 class="gc-home-heading">Knowledge for life.<br/><em>Skills for tomorrow.</em></h2></div><a class="gc-home-text-link" href="/programs">Explore programmes <span aria-hidden="true">↗</span></a></div>
         <div class="gc-home-program-grid">
-          {programmes.map((programme) => <a class="gc-home-program-card reveal" href={"/programs/" + programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / {programme.number}</small><strong>{programme.title}</strong><p>{programme.description}</p></div><b aria-hidden="true">↗</b></div></article>)}
+          {programmes.map((programme) => <a class="gc-home-program-card reveal" href={"/programs/" + programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / {programme.number}</small><strong>{programme.title}</strong><p>{programme.description}</p></div><b aria-hidden="true">↗</b></div></a>)}
         </div>
       </div>
     </section>
