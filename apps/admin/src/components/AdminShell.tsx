@@ -10,7 +10,8 @@ import {
   BookOpen01Icon,
   Calendar03Icon,
   Image01Icon,
-  Mail01Icon,\n  TeamWorkIcon,
+  Mail01Icon,
+  TeamWorkIcon,
   Settings01Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
@@ -25,7 +26,8 @@ const navigation: NavigationItem[] = [
   { label: "Opportunities", href: "/opportunities", icon: BookOpen01Icon },
   { label: "Events", href: "/content?type=event", icon: Calendar03Icon, type: "event" },
   { label: "Media gallery", href: "/media", icon: Image01Icon, group: "LIBRARY" },
-  { label: "Contact inbox", href: "/enquiries", icon: Mail01Icon },\n  { label: "Community", href: "/community-registrations", icon: TeamWorkIcon },
+  { label: "Contact inbox", href: "/enquiries", icon: Mail01Icon },
+  { label: "Community", href: "/community-registrations", icon: TeamWorkIcon },
   { label: "Organization settings", href: "/settings", icon: Settings01Icon, group: "SETTINGS" },
 ];
 
