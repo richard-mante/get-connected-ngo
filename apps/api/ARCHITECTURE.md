@@ -18,6 +18,10 @@ src/
       route.ts              public directory and protected admin endpoints
       service.ts            opportunity validation and publishing rules
       repository.ts         D1 persistence and deadline status
+    community-registrations/
+      route.ts              public signup and protected administration
+      service.ts            shared-schema validation
+      repository.ts         D1 persistence, review status and deletion
     media/
       route.ts              media HTTP workflow and R2/D1 operations
 ```
