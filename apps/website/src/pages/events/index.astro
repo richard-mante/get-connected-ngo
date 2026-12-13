@@ -13,7 +13,7 @@ const pastEvents=[
 <SiteHeader current="events" />
 <main class="story-page">
 <div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br/><em>with us.</em></h1><p>We create spaces for learning, reflection, and connection. Explore the online gatherings hosted by Get Connected Global—spaces for thoughtful conversation, shared learning, and new relationships.</p></div></div>
-<section aria-labelledby="upcoming-events-heading"><div class="origin-programs-heading"><div><p class="kicker">What's next</p><h2 id="upcoming-events-heading">Upcoming <em>events.</em></h2></div></div><div class="stories-empty"><p>No upcoming events have been announced yet. Follow Get Connected for future gatherings and announcements.</p><a class="button" href="/contact">Ask about upcoming events</a></div></section>
+<section aria-labelledby="upcoming-events-heading"><div class="origin-programs-heading"><div><p class="kicker">What's next</p><h2 id="upcoming-events-heading">Upcoming <em>events.</em></h2></div></div><div id="gc-upcoming-events" class="gc-upcoming-events" aria-live="polite"><p class="stories-empty">Loading published events…</p></div></section>
 <section aria-labelledby="past-events-heading"><div class="origin-programs-heading"><div><p class="kicker">Looking back</p><h2 id="past-events-heading">Past <em>events.</em></h2><p>Every gathering leaves behind ideas, conversations, and connections worth carrying forward.</p></div></div>
 <div class="origin-program-cards past-event-cards">{pastEvents.map((event,index)=><article class="origin-program-card past-event-card"><div class="origin-program-image"><img src={event.image} alt={event.alt} loading="lazy" decoding="async"/></div><div class="origin-program-card-foot"><span>{event.date.toUpperCase()}</span><strong>{event.title}</strong></div></article>)}</div>
 </section>
@@ -21,3 +21,32 @@ const pastEvents=[
 <SiteFooter />
 </div>
 </BaseLayout>
+<script>
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
+type EventItem={id:string;type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null};
+const root=document.querySelector<HTMLElement>("#gc-upcoming-events");
+function eventNode<K extends keyof HTMLElementTagNameMap>(tag:K,className:string,text?:string){const node=document.createElement(tag);node.className=className;if(text!==undefined)node.textContent=text;return node;}
+async function loadUpcomingEvents(){
+ if(!root)return;
+ try{
+  const response=await fetch(apiBase+"/api/v1/content?type=event");
+  if(!response.ok)throw new Error("Published event information is temporarily unavailable.");
+  const data=await response.json() as {items:EventItem[]};
+  const upcoming=(data.items??[]).filter(item=>item.metadata?.eventCategory!=="mentorship_session"&&item.metadata?.startAt&&Number.isFinite(Date.parse(item.metadata.startAt))&&Date.parse(item.metadata.startAt)>Date.now()).sort((a,b)=>Date.parse(a.metadata!.startAt)-Date.parse(b.metadata!.startAt));
+  root.replaceChildren();
+  if(!upcoming.length){const empty=eventNode("div","stories-empty");empty.append(eventNode("p","","No upcoming events have been published yet. Please check back for confirmed dates and details."));const link=eventNode("a","button","Ask about upcoming events");link.href="/contact";empty.append(link);root.append(empty);return;}
+  for(const item of upcoming){
+   const card=eventNode("article","gc-upcoming-event-card");
+   const date=new Date(item.metadata!.startAt!);
+   card.append(eventNode("p","gc-upcoming-event-date",date.toLocaleString("en-GH",{dateStyle:"full",timeStyle:"short",timeZone:"Africa/Accra"})),eventNode("h3","",item.title),eventNode("p","gc-upcoming-event-summary",item.summary??"A GET CONNECTED GLOBAL community event."));
+   if(item.metadata?.location)card.append(eventNode("p","gc-upcoming-event-location",item.metadata.location));
+   const href=item.metadata?.registrationUrl;
+   let safeUrl:string|undefined;try{if(href){const parsed=new URL(href);if(parsed.protocol==="https:"||parsed.protocol==="http:")safeUrl=parsed.toString();}}catch{}
+   if(safeUrl){const link=eventNode("a","gc-home-text-link","Event information / registration ↗");link.href=safeUrl;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
+   else{const link=eventNode("a","gc-home-text-link","Enquire about this event ↗");link.href="/contact?subject="+encodeURIComponent("Enquiry: "+item.title);card.append(link);}
+   root.append(card);
+  }
+ }catch(error){root.replaceChildren(eventNode("p","stories-empty",error instanceof Error?error.message:"Could not load published events."));}
+}
+void loadUpcomingEvents();
+</script>
