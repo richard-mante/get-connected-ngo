@@ -18,7 +18,7 @@ export default function OpportunitiesPage(){
  const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [message,setMessage]=useState("");const [failed,setFailed]=useState(false);const [query,setQuery]=useState("");
  const refresh=useCallback(async()=>{setLoading(true);try{const response=await fetch(`${API}/api/v1/admin/opportunities`,{credentials:"include"});const data=await response.json() as {items?:Opportunity[];error?:string};if(!response.ok)throw new Error(data.error??"Could not load opportunities.");setItems(data.items??[]);}catch(error){setFailed(true);setMessage(error instanceof Error?error.message:"Could not load opportunities.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void refresh();},[refresh]);
- const set=(key:keyof FormState,value:string)=>setForm(current=>({...current,[key]:value}));
+ const set=(key:keyof FormState,value:string)=>setForm(current=>({...current,[key]:value} as FormState));
  const edit=(item:Opportunity)=>{setEditing(item.id);setForm({title:item.title,slug:item.slug,summary:item.summary,description:item.description,category:item.category,country:item.country,educationLevel:item.educationLevel,opportunityType:item.opportunityType,deadline:item.deadline,eligibility:item.eligibility,requirementsText:item.requirements.join("\n"),instructions:item.instructions,applicationUrl:item.applicationUrl??"",status:item.status});setMessage("");setFailed(false);};
  const reset=()=>{setEditing(null);setForm(empty);setMessage("");setFailed(false);};
  const updateTitle=(value:string)=>setForm(current=>({...current,title:value,slug:value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
