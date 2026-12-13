@@ -205,3 +205,31 @@
 .gc-community-page .gc-community-privacy-note{margin:0;color:var(--gc-muted);font-size:.65rem}
 @media(max-width:850px){.gc-community-page .gc-community-registration{grid-template-columns:1fr}}
 @media(max-width:560px){.gc-community-page .gc-community-fields,.gc-community-page .gc-community-interest-grid{grid-template-columns:1fr}.gc-community-page .gc-community-fields label:nth-child(4){grid-column:auto}.gc-community-page .gc-community-registration{padding:1rem}}
+
+.gc-mentorship-page .gc-mentorship-intro{margin:3rem 0 1rem;padding:clamp(1.5rem,4vw,3rem);border-radius:1.1rem;background:#f4f9fc}
+.gc-mentorship-page .gc-mentorship-intro h2{margin:.7rem 0;font:600 clamp(2rem,4vw,3.5rem)/1.1 var(--gc-display);letter-spacing:-.06em}
+.gc-mentorship-page .gc-mentorship-intro>p:last-child{max-width:720px;color:var(--gc-muted);font-size:.85rem;line-height:1.8}
+.gc-mentorship-page .gc-mentorship-form-card{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(2rem,5vw,5rem);margin:1.2rem 0;padding:clamp(1.4rem,4vw,3rem);border:1px solid var(--gc-line);border-radius:1.1rem;background:#fff}
+.gc-mentorship-page .gc-mentorship-form-card h2{margin:.6rem 0;font:600 clamp(1.8rem,3.5vw,2.8rem)/1.1 var(--gc-display);letter-spacing:-.06em}
+.gc-mentorship-page .gc-mentorship-form-card>div>p:last-child{max-width:360px;color:var(--gc-muted);font-size:.82rem;line-height:1.8}
+.gc-mentorship-page .gc-mentorship-form{display:grid;gap:1.1rem}
+.gc-mentorship-page .gc-mentorship-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gc-mentorship-page .gc-mentorship-fields label,.gc-mentorship-page .gc-mentorship-block{display:grid;gap:.45rem;color:var(--gc-ink);font-size:.7rem;font-weight:700}
+.gc-mentorship-page .gc-mentorship-fields input,.gc-mentorship-page .gc-mentorship-fields textarea,.gc-mentorship-page .gc-mentorship-block textarea{width:100%;min-width:0;padding:.8rem .85rem;border:1px solid #d5e3ec;border-radius:.65rem;background:#fff;color:var(--gc-ink);font:400 .78rem var(--gc-body)}
+.gc-mentorship-page .gc-mentorship-fields textarea,.gc-mentorship-page .gc-mentorship-block textarea{resize:vertical;line-height:1.6}
+.gc-mentorship-page .gc-mentorship-wide{grid-column:1/-1}
+.gc-mentorship-page .gc-mentorship-focus{margin:0;padding:1rem;border:1px solid #d5e3ec;border-radius:.8rem;background:#f8fbfd}
+.gc-mentorship-page .gc-mentorship-focus legend{padding:0 .4rem;color:var(--gc-ink);font-size:.72rem;font-weight:800}
+.gc-mentorship-page .gc-mentorship-focus>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gc-mentorship-page .gc-mentorship-focus label,.gc-mentorship-page .gc-mentorship-consent{display:flex;align-items:flex-start;gap:.55rem;color:#4e6675;font-size:.7rem;line-height:1.6}
+.gc-mentorship-page .gc-mentorship-focus input,.gc-mentorship-page .gc-mentorship-consent input{flex:0 0 auto;margin:.15rem 0 0;accent-color:var(--gc-blue)}
+.gc-mentorship-page .gc-mentorship-consent a{color:var(--gc-blue);text-decoration:underline;text-underline-offset:3px}
+.gc-mentorship-page .gc-mentorship-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.gc-mentorship-page .gc-mentorship-form .gc-home-button{justify-self:start;border:0;cursor:pointer}
+.gc-mentorship-page .gc-mentorship-form .gc-home-button:disabled{opacity:.65;cursor:wait}
+.gc-mentorship-page .gc-mentorship-feedback{min-height:1.4rem;margin:0;font-size:.76rem;line-height:1.6}
+.gc-mentorship-page .gc-mentorship-feedback.success{color:#267447}
+.gc-mentorship-page .gc-mentorship-feedback.error{color:#a33b32}
+.gc-mentorship-page .gc-mentorship-note{margin:0;color:var(--gc-muted);font-size:.65rem;line-height:1.6}
+@media(max-width:850px){.gc-mentorship-page .gc-mentorship-form-card{grid-template-columns:1fr}}
+@media(max-width:560px){.gc-mentorship-page .gc-mentorship-fields,.gc-mentorship-page .gc-mentorship-focus>div{grid-template-columns:1fr}.gc-mentorship-page .gc-mentorship-wide{grid-column:auto}}
