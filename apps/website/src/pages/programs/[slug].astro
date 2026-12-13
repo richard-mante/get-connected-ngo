@@ -4,8 +4,8 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 const programmes = [{"slug":"career-development","title":"Career Development","short":"Build practical career readiness and explore professional pathways.","description":"Career development helps young people connect what they learn in school with the expectations and opportunities of the world of work. Through learning engagements and practical guidance, participants can strengthen career awareness, workplace readiness and the confidence to take their next steps.","focus":["Career awareness and exploration","Workplace readiness and professional conduct","CV, interview and job-search preparation","Personal development and career planning"],"image":"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85","alt":"Young professionals collaborating around a table"},{"slug":"mentorship-personal-branding","title":"Mentorship and Personal Branding","short":"Learn from others, recognise your strengths and communicate your value.","description":"Mentorship and personal branding create space for young people to learn from experience, reflect on their strengths and communicate their value with clarity. The focus is on purposeful relationships, confidence and intentional personal development.","focus":["Mentorship and guided learning","Personal identity and values","Communication and professional presence","Building meaningful networks"],"image":"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85","alt":"A mentor and young professional in conversation"},{"slug":"leadership-entrepreneurship","title":"Leadership and Entrepreneurship","short":"Develop leadership capacity and the confidence to turn ideas into action.","description":"This programme area encourages young people to take initiative, solve problems and explore entrepreneurship as a pathway for creating value. It centres on leadership, responsibility, creativity and purposeful action.","focus":["Leadership and self-management","Entrepreneurial thinking","Problem-solving and innovation","Turning ideas into practical action"],"image":"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85","alt":"Young people sharing ideas in a workshop"},{"slug":"skills-digital-development","title":"Skills and Digital Development","short":"Strengthen relevant skills and digital confidence for a changing world.","description":"Skills and digital development support young people to keep learning and adapt to a changing social and professional environment. This area focuses on transferable capabilities and digital confidence that can support education, work and entrepreneurship.","focus":["Transferable and practical skills","Digital literacy and confidence","Continuous learning and adaptability","Responsible use of digital tools"],"image":"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85","alt":"A learner working on a laptop"},{"slug":"youth-civic-engagement","title":"Youth Civic Engagement","short":"Encourage informed participation and constructive community leadership.","description":"Young people have an important role in shaping the communities and societies they belong to. This programme area encourages civic awareness, dialogue, participation and constructive contributions to public life.","focus":["Civic awareness and participation","Community leadership","Dialogue and collaboration","Responsible citizenship"],"image":"https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=1600&q=85","alt":"Community members participating in a discussion"},{"slug":"women-youth-empowerment","title":"Women and Youth Empowerment","short":"Support confidence, agency and access to meaningful opportunities.","description":"Women and youth empowerment is about recognising potential, strengthening agency and creating environments where people can participate fully in shaping their futures. The work is grounded in inclusion, opportunity and shared progress.","focus":["Confidence and personal development","Leadership and participation","Access to knowledge and opportunity","Inclusive community engagement"],"image":"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85","alt":"A young woman participating in a professional discussion"}];
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
-type PublishedProgram={type:string;title:string;slug:string;summary:string|null;body:string|null;metadata:Record<string,string>|null};
-function plainText(body:string|null){if(!body)return "";try{const document=JSON.parse(body) as {content?:unknown[]};const lines:string[]=[];const visit=(node:unknown)=>{if(!node||typeof node!=="object")return;const value=node as {type?:string;text?:string;content?:unknown[]};if(value.type==="text"&&typeof value.text==="string")lines.push(value.text);if(Array.isArray(value.content)){if(value.type==="paragraph"||value.type==="heading"||value.type==="listItem")lines.push("\\n");value.content.forEach(visit);if(value.type==="paragraph"||value.type==="heading"||value.type==="listItem")lines.push("\\n");}};visit(document);return lines.join("").replace(/\\n{3,}/g,"\\n\\n").trim();}catch{return body;}}
+type PublishedProgram={type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null};
+function plainText(body:string|null|undefined){if(!body)return "";try{const document=JSON.parse(body) as {content?:unknown[]};const paragraphs:string[]=[];const visit=(node:unknown)=>{if(!node||typeof node!=="object")return;const value=node as {type?:string;text?:string;content?:unknown[]};if(value.type==="text"&&typeof value.text==="string")paragraphs.push(value.text);if(Array.isArray(value.content))value.content.forEach(visit);};visit(document);return paragraphs.join(" ").replace(/\\s+/g," ").trim();}catch{return body;}}
 export async function getStaticPaths() {
   const staticPaths=programmes.map((programme) => ({ params: { slug: programme.slug }, props: { programme } }));
   const existing=new Set(programmes.map(programme=>programme.slug));
@@ -13,17 +13,22 @@ export async function getStaticPaths() {
     const response=await fetch(apiBase+"/api/v1/content?type=program");
     if(!response.ok)return staticPaths;
     const data=await response.json() as {items?:PublishedProgram[]};
-    const cmsPaths=(data.items??[]).filter(item=>item.type==="program"&&!existing.has(item.slug)).map(item=>({
-      params:{slug:item.slug},
-      props:{programme:{
-        slug:item.slug,
-        title:item.title,
-        short:item.summary??"A programme from GET CONNECTED GLOBAL.",
-        description:plainText(item.body)||item.metadata?.objectives||item.summary||"Contact GET CONNECTED GLOBAL to learn more about this programme.",
-        focus:[item.metadata?.focusArea,item.metadata?.beneficiaries].filter((value):value is string=>Boolean(value)),
-        image:null,
-        alt:item.title
-      }}
+    const cmsItems=(data.items??[]).filter(item=>item.type==="program"&&!existing.has(item.slug));
+    const cmsPaths=await Promise.all(cmsItems.map(async item=>{
+      let body:string|null=null;
+      try{const detailResponse=await fetch(apiBase+"/api/v1/content/"+encodeURIComponent(item.slug));if(detailResponse.ok){const detailData=await detailResponse.json() as {item?:{body?:string|null}};body=detailData.item?.body??null;}}catch{}
+      return {
+        params:{slug:item.slug},
+        props:{programme:{
+          slug:item.slug,
+          title:item.title,
+          short:item.summary??"A programme from GET CONNECTED GLOBAL.",
+          description:plainText(body)||item.metadata?.objectives||item.summary||"Contact GET CONNECTED GLOBAL to learn more about this programme.",
+          focus:[item.metadata?.focusArea,item.metadata?.beneficiaries].filter((value):value is string=>Boolean(value)),
+          image:null,
+          alt:item.title
+        }}
+      };
     }));
     return [...staticPaths,...cmsPaths];
   }catch{return staticPaths;}
