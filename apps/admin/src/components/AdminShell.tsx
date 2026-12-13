@@ -46,6 +46,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     : pathname.startsWith("/content") ? (contentType === "program" ? "Programs" : contentType === "event" ? "Events" : pathname.includes("/new") || pathname.split("/").length > 2 ? "Content editor" : "Content library")
     : pathname.startsWith("/opportunities") ? "Opportunities"
     : pathname.startsWith("/community-registrations") ? "Community registrations"
+    : pathname.startsWith("/mentorship-submissions") ? "Mentorship submissions"
     : pathname.startsWith("/media") ? "Media gallery"
     : pathname.startsWith("/enquiries") ? "Contact inbox"
     : pathname.startsWith("/settings") ? "Organization settings"
