@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { programme } = Astro.props;
 ---
 <BaseLayout title={programme.title + " — GET CONNECTED GLOBAL"} description={programme.short}>
-<div class="gc-editorial gc-inner-page"><SiteHeader current="programs"/>
+<div class="gc-editorial gc-redesign gc-inner-page"><SiteHeader current="programs"/>
 <main class="story-page">
 <a class="story-back" href="/programs">← All programmes</a>
 <header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / PROGRAMME AREA</p><h1>{programme.title.split(" ").slice(0, -1).join(" ")}<br/><em>{programme.title.split(" ").slice(-1).join("")}.</em></h1><p>{programme.short}</p></div></header>
