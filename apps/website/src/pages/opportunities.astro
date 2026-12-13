@@ -82,7 +82,7 @@ async function loadDetail(slug:string){
  }catch(error){detail.replaceChildren(node("p","gc-opportunity-empty",error instanceof Error?error.message:"Could not load this opportunity."));}
 }
 if(params.get("slug")){void loadDetail(params.get("slug")!);}
-else if(results){
+else if(results&&search&&category&&country&&education&&type){
  fetch(apiBase+"/api/v1/opportunities").then(async response=>{if(!response.ok)throw new Error("Could not load published opportunities.");const data=await response.json() as {items:Opportunity[]};opportunities=data.items??[];addOptions(category,[...new Set(opportunities.map(item=>item.category))]);addOptions(country,[...new Set(opportunities.map(item=>item.country))]);addOptions(education,[...new Set(opportunities.map(item=>item.educationLevel))]);render();}).catch(error=>{results.replaceChildren(node("p","gc-opportunity-empty",error instanceof Error?error.message:"Could not load opportunities."));if(count)count.textContent="Unable to load";});
  for(const control of [search,category,country,education,type])control?.addEventListener("input",render);
 }
