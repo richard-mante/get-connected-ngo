@@ -34,7 +34,7 @@ export const communityRegistrationSchema=z.object({
  name:z.string().trim().min(2).max(120),
  email:z.string().trim().email().max(254).transform(value=>value.toLowerCase()),
  country:z.string().trim().min(2).max(100),
- interests:z.array(communityInterestSchema).min(1).max(8),
+ interests:z.array(communityInterestSchema).min(1).max(8).refine(values=>new Set(values).size===values.length,"Choose each interest only once"),
  background:z.string().trim().min(2).max(2000),
  consent:z.literal(true)
 });
