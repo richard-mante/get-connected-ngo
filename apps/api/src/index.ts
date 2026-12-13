@@ -5,6 +5,7 @@ import { handleContentRoute } from "./features/content/route";
 import { handleMediaRoute } from "./features/media/route";
 import { handleEnquiryRoute } from "./features/enquiries/route";
 import { handleSettingsRoute } from "./features/settings/route";
+import { handleOpportunityRoute } from "./features/opportunities/route";
 
 function allowedOrigins(env:Env){return env.ALLOWED_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
 function corsHeaders(request:Request,env:Env){
@@ -18,6 +19,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  try{
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"get-connected-api"},200,cors);
+  const opportunityResponse=await handleOpportunityRoute(request,env,cors,requireAdmin);if(opportunityResponse)return opportunityResponse;
   const contentResponse=await handleContentRoute(request,env,cors,requireAdmin);if(contentResponse)return contentResponse;
   const enquiryResponse=await handleEnquiryRoute(request,env,cors,requireAdmin);if(enquiryResponse)return enquiryResponse;
   const settingsResponse=await handleSettingsRoute(request,env,cors,requireAdmin);if(settingsResponse)return settingsResponse;

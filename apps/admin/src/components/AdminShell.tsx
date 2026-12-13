@@ -22,6 +22,7 @@ const navigation: NavigationItem[] = [
   { label: "Website content", href: "/website-content", icon: WebDesign01Icon },
   { label: "Content library", href: "/content", icon: FolderLibraryIcon },
   { label: "Programs", href: "/content?type=program", icon: BookOpen01Icon, type: "program" },
+  { label: "Opportunities", href: "/opportunities", icon: BookOpen01Icon },
   { label: "Events", href: "/content?type=event", icon: Calendar03Icon, type: "event" },
   { label: "Media gallery", href: "/media", icon: Image01Icon, group: "LIBRARY" },
   { label: "Contact inbox", href: "/enquiries", icon: Mail01Icon },

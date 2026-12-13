@@ -2,13 +2,88 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import SiteIcon from "../components/SiteIcon.astro";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 ---
-<BaseLayout title="Opportunities — GET CONNECTED GLOBAL" description="Find out how GET CONNECTED GLOBAL shares learning, career and development opportunities with young people.">
-<div class="gc-editorial gc-inner-page"><SiteHeader current="opportunities"/>
-<main class="story-page">
-<header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / OPPORTUNITIES</p><h1>Make room for<br/><em>what comes next.</em></h1><p>We believe access to the right information can help young people take meaningful next steps in education, careers and personal development.</p></div></header>
-<section class="about-join"><p class="kicker">Opportunity Hub</p><h2>Verified opportunities<br/><em>are on the way.</em></h2><p>We are preparing a dedicated hub for opportunities with clear eligibility details, deadlines and application instructions. Until that directory is available, contact our team with the area you are exploring. We will only share opportunities that have been reviewed and confirmed.</p><a class="button" href="/contact?subject=Opportunity%20enquiry">Ask about opportunities <SiteIcon icon={ArrowUpRight01Icon} size={16}/></a></section>
-</main><SiteFooter footerText="Your network is your net worth."/></div>
+<BaseLayout title="Opportunities — GET CONNECTED GLOBAL" description="Search verified scholarships, internships, jobs, fellowships, grants, competitions and learning opportunities.">
+<div class="gc-editorial gc-inner-page">
+<SiteHeader current="opportunities"/>
+<main class="story-page gc-opportunities-page">
+<header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / OPPORTUNITY HUB</p><h1>Find your next<br/><em>opportunity.</em></h1><p>Explore published opportunities with clear deadlines, eligibility information and application instructions. Listings are reviewed before publication.</p></div></header>
+<section id="opportunity-directory" class="gc-opportunity-directory" aria-labelledby="opportunity-list-heading">
+  <div class="gc-opportunity-heading"><div><p class="kicker">OPPORTUNITY DIRECTORY</p><h2 id="opportunity-list-heading">Explore what’s open.</h2></div><p id="opportunity-count" role="status" aria-live="polite">Loading opportunities…</p></div>
+  <div class="gc-opportunity-filters">
+    <label>Search opportunities<input id="opportunity-search" type="search" placeholder="Search title, skills or keywords"/></label>
+    <label>Category<select id="opportunity-category"><option value="">All categories</option></select></label>
+    <label>Country<select id="opportunity-country"><option value="">All countries</option></select></label>
+    <label>Education level<select id="opportunity-education"><option value="">All levels</option></select></label>
+    <label>Opportunity type<select id="opportunity-type"><option value="">All types</option><option value="scholarship">Scholarship</option><option value="internship">Internship</option><option value="job">Job</option><option value="fellowship">Fellowship</option><option value="grant">Grant</option><option value="competition">Competition</option><option value="training">Training</option><option value="other">Other</option></select></label>
+  </div>
+  <div id="opportunity-results" class="gc-opportunity-results" aria-live="polite"><p class="gc-opportunity-empty">Loading published opportunities…</p></div>
+</section>
+<section id="opportunity-detail" class="gc-opportunity-detail" hidden></section>
+</main>
+<SiteFooter footerText="Your network is your net worth."/>
+</div>
 </BaseLayout>
+
+<script>
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
+type Opportunity={id:string;title:string;slug:string;summary:string;description:string;category:string;country:string;educationLevel:string;opportunityType:string;deadline:string;eligibility:string;requirements:string[];instructions:string;applicationUrl:string|null;deadlineStatus:"open"|"closing-soon"|"closed"};
+const directory=document.querySelector<HTMLElement>("#opportunity-directory");
+const detail=document.querySelector<HTMLElement>("#opportunity-detail");
+const results=document.querySelector<HTMLElement>("#opportunity-results");
+const count=document.querySelector<HTMLElement>("#opportunity-count");
+const search=document.querySelector<HTMLInputElement>("#opportunity-search");
+const category=document.querySelector<HTMLSelectElement>("#opportunity-category");
+const country=document.querySelector<HTMLSelectElement>("#opportunity-country");
+const education=document.querySelector<HTMLSelectElement>("#opportunity-education");
+const type=document.querySelector<HTMLSelectElement>("#opportunity-type");
+const params=new URLSearchParams(window.location.search);
+let opportunities:Opportunity[]=[];
+function node<K extends keyof HTMLElementTagNameMap>(tag:K,className:string,text?:string){const item=document.createElement(tag);item.className=className;if(text!==undefined)item.textContent=text;return item;}
+function statusLabel(value:string){return value==="closing-soon"?"Closing soon":value==="closed"?"Closed":"Open";}
+function addOptions(select:HTMLSelectElement,values:string[]){for(const value of values.sort((a,b)=>a.localeCompare(b))){const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option);}}
+function render(){
+ if(!results||!search||!category||!country||!education||!type)return;
+ const q=search.value.trim().toLowerCase();
+ const filtered=opportunities.filter(item=>(!q||[item.title,item.summary,item.description,item.category,item.country].join(" ").toLowerCase().includes(q))&&(!category.value||item.category===category.value)&&(!country.value||item.country===country.value)&&(!education.value||item.educationLevel===education.value)&&(!type.value||item.opportunityType===type.value));
+ results.replaceChildren();
+ if(count)count.textContent=filtered.length+" opportunit"+(filtered.length===1?"y":"ies");
+ if(!filtered.length){results.append(node("p","gc-opportunity-empty","No opportunities match these filters. Try changing your search or check back later."));return;}
+ for(const item of filtered){
+  const card=node("article","gc-opportunity-card");
+  const meta=node("div","gc-opportunity-meta",item.category+" · "+item.country+" · "+item.educationLevel);
+  const heading=node("h3","",item.title);
+  const summary=node("p","gc-opportunity-summary",item.summary);
+  const foot=node("div","gc-opportunity-card-foot");
+  const badge=node("span","gc-opportunity-status "+item.deadlineStatus,statusLabel(item.deadlineStatus));
+  const deadline=node("span","gc-opportunity-deadline","Deadline: "+item.deadline);
+  const link=node("a","gc-home-text-link","View details →");link.href="/opportunities?slug="+encodeURIComponent(item.slug);
+  foot.append(badge,deadline,link);card.append(meta,heading,summary,foot);results.append(card);
+ }
+}
+async function loadDetail(slug:string){
+ if(!directory||!detail)return;
+ directory.hidden=true;detail.hidden=false;detail.replaceChildren(node("p","gc-opportunity-empty","Loading opportunity details…"));
+ try{
+  const response=await fetch(apiBase+"/api/v1/opportunities/"+encodeURIComponent(slug));
+  if(!response.ok)throw new Error("This opportunity is no longer available.");
+  const data=await response.json() as {item:Opportunity};const item=data.item;
+  detail.replaceChildren();
+  const back=node("a","story-back","← Back to all opportunities");back.href="/opportunities";detail.append(back);
+  const header=node("header","gc-opportunity-detail-header");header.append(node("p","kicker","GET CONNECTED GLOBAL / OPPORTUNITY"),node("h1","",item.title),node("p","gc-opportunity-summary",item.summary));
+  const meta=node("div","gc-opportunity-detail-meta");meta.append(node("span","",item.category),node("span","",item.country),node("span","",item.educationLevel),node("span","",item.opportunityType));header.append(meta,node("p","gc-opportunity-deadline","Deadline: "+item.deadline+" · "+statusLabel(item.deadlineStatus)));detail.append(header);
+  const content=node("div","gc-opportunity-detail-content");
+  const section=(title:string,body:string)=>{const part=node("section","");part.append(node("h2","",title),node("p","",body));content.append(part);};
+  section("About this opportunity",item.description);section("Eligibility",item.eligibility);section("Application instructions",item.instructions);
+  const requirements=node("section","");requirements.append(node("h2","","Requirements"));const list=node("ul","");
+  for(const requirement of item.requirements??[])list.append(node("li","",requirement));requirements.append(list);content.append(requirements);
+  detail.append(content);
+  if(item.applicationUrl){const action=node("a","gc-home-button","Continue to application ↗");action.href=item.applicationUrl;action.target="_blank";action.rel="noopener noreferrer";detail.append(action);}
+ }catch(error){detail.replaceChildren(node("p","gc-opportunity-empty",error instanceof Error?error.message:"Could not load this opportunity."));}
+}
+if(params.get("slug")){void loadDetail(params.get("slug")!);}
+else if(results&&search&&category&&country&&education&&type){
+ fetch(apiBase+"/api/v1/opportunities").then(async response=>{if(!response.ok)throw new Error("Could not load published opportunities.");const data=await response.json() as {items:Opportunity[]};opportunities=data.items??[];addOptions(category,[...new Set(opportunities.map(item=>item.category))]);addOptions(country,[...new Set(opportunities.map(item=>item.country))]);addOptions(education,[...new Set(opportunities.map(item=>item.educationLevel))]);render();}).catch(error=>{results.replaceChildren(node("p","gc-opportunity-empty",error instanceof Error?error.message:"Could not load opportunities."));if(count)count.textContent="Unable to load";});
+ for(const control of [search,category,country,education,type])control?.addEventListener("input",render);
+}
+</script>
