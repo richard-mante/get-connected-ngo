@@ -5,26 +5,46 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteIcon from "../components/SiteIcon.astro";
 import { ArrowUpRight01Icon, EarIcon, Link01Icon, Plant01Icon } from "@hugeicons/core-free-icons";
 ---
-<BaseLayout title="About Get Connected" description="Meet Abraham Addo, founder of Get Connected, and learn about the values behind the organisation.">
+<BaseLayout title="About GET CONNECTED GLOBAL" description="Learn about GET CONNECTED GLOBAL, its vision and mission, and its founder Abraham Nii Addo.">
 <div class="gc-editorial gc-inner-page">
-<SiteHeader current="about" />
-<main class="story-page about-page">
-<header class="stories-heading"><div><p class="kicker">Get Connected / About</p><h1>Connection makes<br/><em>room for possibility.</em></h1><p>Get Connected exists because people should not have to navigate life, learning, or opportunity alone. We bring young people, communities, and people who care closer—so relationships can become a source of belonging, shared learning, and progress.</p></div></header>
-<section class="origin-feature-row about-founder reveal" aria-labelledby="founder-heading">
-<div class="origin-feature-image"><img src="/founder/founder.jpeg" alt="Abraham Addo, founder of Get Connected" loading="lazy" decoding="async"/></div>
-<div class="origin-feature-copy"><span class="origin-feature-index">MEET OUR FOUNDER</span><h2 id="founder-heading">Abraham <em>Addo.</em></h2><p class="founder-role">Founder, Get Connected</p><p>Abraham Addo is a graduate of the University of Professional Studies, where he earned a degree in Banking and Finance. He also holds a Leadership certification from Aspire Institute.</p><p>He currently serves as an Accounts &amp; Project Officer at POS Foundation, contributing to initiatives that align with organisational goals.</p><p>Passionate about youth empowerment and personal development, Abraham brings together leadership development, QuickBooks proficiency, and business networking to encourage collaboration and growth.</p><p>He is dedicated to creating meaningful opportunities for individuals to realise their potential through thoughtful community events and shared experiences.</p></div>
-</section>
-<section class="about-principles" aria-label="What guides Get Connected">
-<article><span class="principle-icon"><SiteIcon icon={EarIcon} size={22} /></span><span>01 / LISTEN</span><h2>Start with people.</h2><p>We listen to lived experience and community voices before deciding what meaningful support should look like.</p></article>
-<article><span class="principle-icon"><SiteIcon icon={Link01Icon} size={22} /></span><span>02 / CONNECT</span><h2>Make opportunity reachable.</h2><p>We create space for relationships, ideas, and resources to meet in ways that open new possibilities.</p></article>
-<article><span class="principle-icon"><SiteIcon icon={Plant01Icon} size={22} /></span><span>03 / GROW</span><h2>Move forward together.</h2><p>We believe progress is stronger when people share responsibility, learn from one another, and keep showing up.</p></article>
-</section>
-<section class="origin-feature-row reverse reveal about-recognition">
-<div class="origin-feature-copy"><span class="origin-feature-index">A NOTE OF APPRECIATION</span><h2>Recognising the work of <em>connection.</em></h2><p>Abraham received a citation in honour of his contribution to the 3rd Edition of the End of Year MasterClass — Awakening, organised by the School of Astounding Results. The citation acknowledges his contribution to helping participants lead with clarity, confidence, and competence.</p></div>
-<div class="origin-feature-image"><img src="/founder/citation.jpeg" alt="Citation in honour of Abraham Addo for contributing to the School of Astounding Results End of Year MasterClass" loading="lazy" decoding="async"/></div>
-</section>
-<section class="about-join"><p class="kicker">Your network is your net worth.</p><h2>There is room<br/><em>for you here.</em></h2><p>Bring your time, your ideas, or simply your willingness to connect. Through our events and the relationships formed there, we hope to help people recognise their potential and create meaningful opportunities for one another.</p><a class="button" href="/get-involved">Get involved <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></section>
-</main>
-<SiteFooter />
+  <SiteHeader current="about" />
+  <main class="story-page about-page">
+    <header class="stories-heading" id="our-story">
+      <div><p class="kicker">GET CONNECTED GLOBAL / ABOUT US</p><h1>Bridging learning<br/><em>and real-world readiness.</em></h1>
+      <p>Founded in Ghana in 2020, GET CONNECTED GLOBAL is a youth-driven development initiative helping young people connect classroom education with the knowledge, skills, relationships and confidence needed to thrive in life and work.</p></div>
+    </header>
+
+    <section class="origin-feature-row about-founder reveal" id="vision-mission">
+      <div class="origin-feature-image"><img src="/founder/founder.jpeg" alt="Abraham Nii Addo, Founder and Executive Lead of GET CONNECTED GLOBAL" loading="lazy" decoding="async"/></div>
+      <div class="origin-feature-copy"><span class="origin-feature-index">OUR VISION</span><h2>A globally accredited force for <em>youth development.</em></h2>
+        <p>To become a globally accredited youth development organization championing change and impact.</p>
+        <span class="origin-feature-index">OUR MISSION</span><h2>Purpose-driven lives.<br/><em>Meaningful careers.</em></h2>
+        <p>To bridge the gap between classroom education and real-world readiness, empowering young people to build purpose-driven lives and careers.</p>
+      </div>
+    </section>
+
+    <section class="about-principles" id="our-values" aria-label="Our values">
+      <article><span class="principle-icon"><SiteIcon icon={EarIcon} size={22} /></span><span>01 / PURPOSE</span><h2>Lead with purpose.</h2><p>We encourage young people to recognise their potential and make intentional choices about the lives and careers they want to build.</p></article>
+      <article><span class="principle-icon"><SiteIcon icon={Link01Icon} size={22} /></span><span>02 / CONNECTION</span><h2>Build meaningful relationships.</h2><p>We believe in value-based relationships, collaboration and cross-cultural exchange as pathways to shared growth.</p></article>
+      <article><span class="principle-icon"><SiteIcon icon={Plant01Icon} size={22} /></span><span>03 / GROWTH</span><h2>Keep learning.</h2><p>We champion lifelong learning, practical skills, leadership and the confidence to contribute to our communities.</p></article>
+    </section>
+
+    <section class="origin-feature-row reverse reveal" id="our-founder">
+      <div class="origin-feature-copy"><span class="origin-feature-index">FOUNDED 15 JUNE 2020</span><h2>Meet Abraham Nii <em>Addo.</em></h2><p class="founder-role">Founder &amp; Executive Lead, GET CONNECTED GLOBAL</p>
+        <p>Abraham Nii Addo is a Ghanaian youth development advocate, human rights practitioner and Pan-Africanist committed to helping young people and women realise their potential through career development, mentorship, leadership, entrepreneurship, personal branding and skills development.</p>
+        <p>He holds a degree in Banking and Finance from the University of Professional Studies, Accra (UPSA). His experience spans human rights advocacy, justice sector reform, project coordination and stakeholder engagement.</p>
+        <p>Abraham believes collaboration and cross-cultural exchange can unlock the potential of young people as architects of Africa's future. He founded GET CONNECTED GLOBAL to inspire, develop and transform young people through career development sessions, training and mentorship.</p>
+        <p>His work is grounded in a simple conviction: young people should have access to the relationships, knowledge and practical opportunities that help them turn ambition into action.</p>
+      </div>
+      <div class="origin-feature-image"><img src="/founder/founder.jpeg" alt="Portrait of Abraham Nii Addo" loading="lazy" decoding="async"/></div>
+    </section>
+
+    <section class="about-join">
+      <p class="kicker">A thought that guides our work</p><h2>Make use of<br/><em>your today.</em></h2>
+      <p>“The only time you get to materialize your dream is here and now, not there and then. Tomorrow isn’t promised and thus you only make provision for your future by making use of your today.”</p>
+      <a class="button" href="/get-involved">Be part of the community <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
+    </section>
+  </main>
+  <SiteFooter footerText="Your network is your net worth." />
 </div>
 </BaseLayout>
