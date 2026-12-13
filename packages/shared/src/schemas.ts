@@ -40,3 +40,24 @@ export const communityRegistrationSchema=z.object({
 });
 export type CommunityRegistrationInput=z.infer<typeof communityRegistrationSchema>;
 export const communityRegistrationStatusSchema=z.enum(["new","reviewed","archived"]);
+
+export const mentorshipFocusSchema=z.enum(["career-guidance","entrepreneurship","leadership","personal-branding","digital-skills","education","civic-engagement","women-empowerment","other"]);
+const mentorshipCommon=z.object({
+ name:z.string().trim().min(2).max(120),
+ email:z.string().trim().email().max(254).transform(value=>value.toLowerCase()),
+ country:z.string().trim().min(2).max(100),
+ background:z.string().trim().min(2).max(2000),
+ consent:z.literal(true)
+});
+export const mentorApplicationSchema=mentorshipCommon.extend({
+ expertise:z.array(mentorshipFocusSchema).min(1).max(8).refine(values=>new Set(values).size===values.length),
+ yearsExperience:z.number().int().min(1).max(60),
+ motivation:z.string().trim().min(20).max(3000)
+});
+export const mentorshipRequestSchema=mentorshipCommon.extend({
+ interests:z.array(mentorshipFocusSchema).min(1).max(8).refine(values=>new Set(values).size===values.length),
+ goals:z.string().trim().min(20).max(3000)
+});
+export const mentorshipSubmissionStatusSchema=z.enum(["new","reviewed","accepted","declined","archived"]);
+export type MentorApplicationInput=z.infer<typeof mentorApplicationSchema>;
+export type MentorshipRequestInput=z.infer<typeof mentorshipRequestSchema>;
