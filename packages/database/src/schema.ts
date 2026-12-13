@@ -71,3 +71,25 @@ export const communityRegistrations=sqliteTable("community_registrations",{
  statusCreated:index("community_registrations_status_created_idx").on(table.status,table.createdAt),
  created:index("community_registrations_created_idx").on(table.createdAt)
 }));
+
+export const mentorshipSubmissions=sqliteTable("mentorship_submissions",{
+ id:text("id").primaryKey(),
+ submissionType:text("submission_type").notNull(),
+ name:text("name").notNull(),
+ email:text("email").notNull(),
+ country:text("country").notNull(),
+ background:text("background").notNull(),
+ expertise:text("expertise"),
+ interests:text("interests"),
+ yearsExperience:integer("years_experience"),
+ motivation:text("motivation"),
+ goals:text("goals"),
+ consentAt:integer("consent_at").notNull(),
+ status:text("status").notNull().default("new"),
+ ipHash:text("ip_hash"),
+ createdAt:integer("created_at",{mode:"timestamp"}).notNull(),
+ updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()
+},table=>({
+ typeStatusCreated:index("mentorship_submissions_type_status_created_idx").on(table.submissionType,table.status,table.createdAt),
+ created:index("mentorship_submissions_created_idx").on(table.createdAt)
+}));
