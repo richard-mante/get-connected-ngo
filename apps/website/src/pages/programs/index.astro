@@ -8,7 +8,7 @@ const programmes = [{"slug":"career-development","title":"Career Development","s
 <div class="gc-editorial gc-inner-page"><SiteHeader current="programs"/>
 <main class="story-page">
 <header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / PROGRAMMES</p><h1>Learning beyond<br/><em>the classroom.</em></h1><p>Our programme areas are designed to help young people develop the knowledge, skills, confidence and relationships needed to build purpose-driven lives and careers.</p></div></header>
-<section class="gc-home-section gc-home-programs" style="padding:2rem 0;background:transparent"><div class="gc-home-program-grid">
+<section class="gc-home-section gc-home-programs gc-program-list-section"><div class="gc-home-program-grid">
 {programmes.map((programme,index)=><a class="gc-home-program-card" href={"/programs/"+programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / 0{index+1}</small><strong>{programme.title}</strong><p>{programme.short}</p></div><b aria-hidden="true">↗</b></div></a>)}
 </div></section>
 <section class="about-join"><p class="kicker">Your next step starts today</p><h2>Grow with<br/><em>GET CONNECTED.</em></h2><p>Explore ways to join our community, volunteer, mentor or connect with our team.</p><a class="button" href="/get-involved">Get involved</a></section>
