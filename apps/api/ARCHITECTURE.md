@@ -48,6 +48,6 @@ Keep it pragmatic: add a layer only when it has a clear responsibility. Avoid co
 The API uses Cloudflare Access JWT verification for CMS routes. D1 is the source of content metadata and R2 stores file bytes. Public routes expose only published content and explicitly public media. Admin endpoints must remain behind Access and the allowlist.
 - Community registration is separate from general enquiries. It normalizes email addresses, records consent, rate-limits public submissions, supports optional Turnstile, and exposes personal records only through Access-protected admin routes.
 - Mentorship intake stores mentor applications and mentee requests separately from general enquiries. Public submissions are rate-limited and personal records are only available through Access-protected admin routes.
-- Mentorship session registration is accepted only for published event content explicitly categorized as a mentorship session. Session attendees are managed through protected admin routes.
+- Mentorship session registration is accepted only for published event content explicitly categorized as a mentorship session. Session attendees are managed through protected admin routes. Event start and end times are stored as timezone-explicit UTC timestamps; the CMS labels entry as Ghana time (GMT), and the public site displays times in Africa/Accra.
 
 This structure is deliberately a minimal clean architecture, not a framework-heavy enterprise design.
