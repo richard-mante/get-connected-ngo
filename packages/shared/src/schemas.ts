@@ -7,7 +7,7 @@ export type ContentInput=z.infer<typeof contentInputSchema>;
 export const opportunityTypeSchema=z.enum(["scholarship","internship","job","fellowship","grant","competition","training","other"]);
 export const opportunityStatusSchema=z.enum(["draft","published","archived"]);
 const validDateOnly=(value:string)=>{
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
   const parsed=new Date(value+"T00:00:00.000Z");
   return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
 };
