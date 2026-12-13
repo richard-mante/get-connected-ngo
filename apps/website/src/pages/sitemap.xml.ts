@@ -1,6 +1,24 @@
 import type { APIRoute } from "astro";
 
-const publicPaths = ["/", "/about", "/events", "/get-involved", "/contact", "/privacy"];
+const publicPaths = [
+  "/",
+  "/about",
+  "/programs",
+  "/programs/career-development",
+  "/programs/mentorship-personal-branding",
+  "/programs/leadership-entrepreneurship",
+  "/programs/skills-digital-development",
+  "/programs/youth-civic-engagement",
+  "/programs/women-youth-empowerment",
+  "/opportunities",
+  "/mentorship",
+  "/community",
+  "/events",
+  "/stories",
+  "/get-involved",
+  "/contact",
+  "/privacy",
+];
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
