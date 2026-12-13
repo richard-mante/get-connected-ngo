@@ -145,3 +145,5 @@
  .gc-editorial .origin-nav-dropdown{position:static;min-width:0;padding:0 0 .6rem .8rem;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;visibility:visible;transform:none}
  .gc-editorial .origin-nav-dropdown a{display:block;padding:.55rem .4rem}
 }
+.gc-editorial .gc-program-list-section{padding:2rem 0;background:transparent}
+@media(max-width:760px){.gc-editorial .gc-program-list-section{padding:1rem 0}}
