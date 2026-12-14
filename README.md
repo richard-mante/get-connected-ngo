@@ -61,7 +61,7 @@ pnpm build
 ## Cloudflare setup
 
 1. Create the D1 database and R2 bucket referenced by `apps/api/wrangler.jsonc`.
-2. Configure `ALLOWED_ORIGINS` with the exact admin origin, public site origin where required, and local development origin. Do not use wildcard origins.
+2. Host the admin and API on the same registrable domain (for example, `admin.example.org` and `api.example.org`) so browser cookie policies do not block the session. Configure `ALLOWED_ORIGINS` with the exact admin and public-site origins; configure `ADMIN_ORIGINS` with only the admin origin. Do not use wildcard origins.
 3. Set `ADMIN_BOOTSTRAP_EMAILS` to the exact initial owner email address.
 4. Configure Worker secrets (never commit them): `ADMIN_BOOTSTRAP_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET`. The bootstrap token and rate-limit secret must each contain at least 32 random bytes. Use `wrangler secret put SECRET_NAME` from `apps/api`.
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
