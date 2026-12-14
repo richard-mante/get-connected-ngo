@@ -19,8 +19,8 @@ export class OpportunityRepository{
   const where=["status=?"];const values:unknown[]=["published"];
   if(filters.q){where.push("(LOWER(title) LIKE ? OR LOWER(summary) LIKE ? OR LOWER(description) LIKE ?)");const term="%"+filters.q.toLowerCase()+"%";values.push(term,term,term);}
   for(const [key,column] of [["category","category"],["country","country"],["educationLevel","education_level"],["opportunityType","opportunity_type"]] as const){const value=filters[key];if(value){where.push("LOWER("+column+")=LOWER(?)");values.push(value);}}
-  const {results}=await this.env.DB.prepare("SELECT id,title,slug,summary,description,category,country,education_level AS educationLevel,opportunity_type AS opportunityType,deadline,eligibility,requirements,instructions,application_url AS applicationUrl,published_at AS publishedAt,created_at AS createdAt,updated_at AS updatedAt FROM opportunities WHERE "+where.join(" AND ")+" ORDER BY deadline ASC, published_at DESC LIMIT 100").bind(...values).all();
   const today=new Date().toISOString().slice(0,10);
+  const {results}=await this.env.DB.prepare("SELECT id,title,slug,summary,description,category,country,education_level AS educationLevel,opportunity_type AS opportunityType,deadline,eligibility,requirements,instructions,application_url AS applicationUrl,published_at AS publishedAt,created_at AS createdAt,updated_at AS updatedAt FROM opportunities WHERE "+where.join(" AND ")+" ORDER BY CASE WHEN deadline < ? THEN 1 ELSE 0 END ASC, deadline ASC, published_at DESC LIMIT 100").bind(...values,today).all();
   return (results??[]).map(row=>{const item=decode(row);return item?{...item,deadlineStatus:deadlineStatus(item.deadline,today)}:null;}).filter(Boolean);
  }
  async findPublishedBySlug(slug:string){
