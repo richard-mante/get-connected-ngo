@@ -3,18 +3,49 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
+type RichTextNode={type?:string;text?:string;content?:RichTextNode[]};
 type Story={id:string;type:string;title:string;slug:string;summary:string|null;body?:string|null;content?:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
 export async function getStaticPaths(){
-  try{const response=await fetch(`${apiBase}/api/v1/content?type=story`);if(!response.ok)return [];const data=await response.json() as {items?:Story[]};return (data.items??[]).filter(item=>item.type==="story").map(story=>({params:{slug:story.slug},props:{story}}));}catch{return [];}
+  try{
+    const response=await fetch(`${apiBase}/api/v1/content?type=story`);
+    if(!response.ok)return [];
+    const data=await response.json() as {items?:Story[]};
+    const stories=(data.items??[]).filter(item=>item.type==="story");
+    return await Promise.all(stories.map(async story=>{
+      try{
+        const detailResponse=await fetch(`${apiBase}/api/v1/content/${encodeURIComponent(story.slug)}`);
+        if(detailResponse.ok){
+          const detail=await detailResponse.json() as {item?:Story};
+          return {params:{slug:story.slug},props:{story:detail.item??story}};
+        }
+      }catch{}
+      return {params:{slug:story.slug},props:{story}};
+    }));
+  }catch{return [];}
 }
 const {story}=Astro.props;
 const body=story.body??story.content??"";
+function collectText(node:RichTextNode):string{
+  if(node.type==="text")return node.text??"";
+  return (node.content??[]).map(collectText).join(node.type==="hardBreak"?"\n":"");
+}
+function paragraphsFromBody(value:string):string[]{
+  if(!value)return [];
+  try{
+    const document=JSON.parse(value) as RichTextNode;
+    if(document.type==="doc"&&Array.isArray(document.content)){
+      return document.content.map(collectText).map(paragraph=>paragraph.trim()).filter(Boolean);
+    }
+  }catch{}
+  return value.split(/\r?\n/).map(paragraph=>paragraph.trim()).filter(Boolean);
+}
+const paragraphs=paragraphsFromBody(body);
 ---
 <BaseLayout title={story.title+" — GET CONNECTED GLOBAL"} description={story.summary??"A story from GET CONNECTED GLOBAL."}>
 <div class="gc-editorial gc-inner-page"><SiteHeader current="stories"/>
 <main class="story-page">
 <a class="story-back" href="/stories">← All stories</a>
 <header class="story-header"><p class="eyebrow"><b></b> GET CONNECTED GLOBAL / STORY</p><h1>{story.title}</h1>{story.summary&&<p>{story.summary}</p>}</header>
-<article class="privacy-content">{body.split("\n").filter(Boolean).map(paragraph=><p>{paragraph}</p>)}</article>
+<article class="privacy-content">{paragraphs.length?paragraphs.map(paragraph=><p>{paragraph}</p>):<p>{story.summary??"The full story content is not available yet."}</p>}</article>
 </main><SiteFooter footerText="Your network is your net worth."/></div>
 </BaseLayout>
