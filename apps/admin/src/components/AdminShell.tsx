@@ -53,7 +53,7 @@ export function AdminShell({children}:{children:React.ReactNode}){
   if(staffRole==="admin")return item.label!=="Staff access";
   return true;
  });
- const currentSection=pathname==="/ "?"Overview":pathname==="/"?"Overview"
+ const currentSection=pathname==="/"?"Overview"
   :pathname.startsWith("/content")?(contentType==="program"?"Programs":contentType==="event"?"Events":pathname.includes("/new")||pathname.split("/").length>2?"Content editor":"Content library")
   :pathname.startsWith("/opportunities")?"Opportunities"
   :pathname.startsWith("/community-registrations")?"Community registrations"
