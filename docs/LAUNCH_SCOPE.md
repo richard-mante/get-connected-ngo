@@ -65,7 +65,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 4. Upcoming published events appear on the public Events page; past-event archive items remain visible.
 5. Opportunity listings and public mentorship/community flows work against the deployed API and show useful empty/error states.
 6. Public registration endpoints reject invalid, duplicate and spam submissions and enforce rate limits.
-7. Admin users can review and manage community, mentorship and session registrations without exposing them publicly.
+7. Admin users can review and manage community, mentorship, session registrations and contact enquiries, including deleting records when required, without exposing them publicly.
 8. Media upload, metadata completion, public/private preview and reference-aware deletion work against the configured R2 bucket.
 9. Contact and automated email flows accurately communicate their configured/not-configured status.
 10. SEO metadata, sitemap, robots, responsive layouts, keyboard accessibility, reduced motion, 404 and error states are checked.
