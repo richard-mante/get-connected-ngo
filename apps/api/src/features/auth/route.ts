@@ -1,7 +1,7 @@
 import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 import {requireAdmin,readSessionCookie,sessionCookie,SESSION_SECONDS} from "../../core/access";
-import {digestToken,hashPassword,randomToken,verifyPassword} from "../../core/password";
+import {digestToken,hashPassword,hmacDigest,randomToken,verifyPassword} from "../../core/password";
 const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validPassword=(value:string)=>value.length>=12&&value.length<=128;
 const bootstrapEmails=(env:Env)=>new Set((env.ADMIN_BOOTSTRAP_EMAILS??"").split(",").map(value=>value.trim().toLowerCase()).filter(validEmail));
@@ -25,7 +25,7 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const email=String(fields.email??"").trim().toLowerCase(),password=String(fields.password??"");
   if(!validEmail(email)||password.length<1||password.length>128)return fail("Invalid email or password",401);
   const now=Math.floor(Date.now()/1000),ip=request.headers.get("cf-connecting-ip")??"unknown";
-  const bucket=await digestToken(`${email}|${ip}`);
+  const bucket=await hmacDigest(`${email}|${ip}`,env.RATE_LIMIT_SECRET);
   await env.DB.prepare("INSERT INTO auth_login_attempts (bucket_key,window_started,attempts) VALUES (?,?,1) ON CONFLICT(bucket_key) DO UPDATE SET window_started=CASE WHEN window_started<? THEN excluded.window_started ELSE window_started END,attempts=CASE WHEN window_started<? THEN 1 ELSE attempts+1 END").bind(bucket,now,now-900,now-900).run();
   const attempt=await env.DB.prepare("SELECT attempts FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).first<{attempts:number}>();
   if(!attempt||attempt.attempts>8)return fail("Too many sign-in attempts. Try again in 15 minutes.",429);
