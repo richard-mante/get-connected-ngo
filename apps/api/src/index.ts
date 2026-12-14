@@ -1,4 +1,5 @@
 import { requireAdmin } from "./core/access";
+import { handleStaffRoute } from "./features/staff/route";
 import type { Env } from "./core/env";
 import { json, error } from "./core/http";
 import { handleContentRoute } from "./features/content/route";
@@ -22,6 +23,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  try{
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"get-connected-api"},200,cors);
+  const staffResponse=await handleStaffRoute(request,env,cors);if(staffResponse)return staffResponse;
   const mentorshipSessionResponse=await handleMentorshipSessionRoute(request,env,cors,requireAdmin);if(mentorshipSessionResponse)return mentorshipSessionResponse;
   const mentorshipResponse=await handleMentorshipRoute(request,env,cors,requireAdmin);if(mentorshipResponse)return mentorshipResponse;
   const communityResponse=await handleCommunityRegistrationRoute(request,env,cors,requireAdmin);if(communityResponse)return communityResponse;
