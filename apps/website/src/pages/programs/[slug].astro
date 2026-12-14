@@ -33,14 +33,14 @@ function renderNode(node:RichTextNode):string{
  if(node.type==="horizontalRule")return "<hr>";
  if(node.type==="codeBlock")return `<pre><code>${children}</code></pre>`;
  if(node.type==="image"&&typeof node.attrs?.src==="string"&&typeof node.attrs?.alt==="string"&&apiOrigin){
-  try{const image=new URL(node.attrs.src);if(image.origin===apiOrigin&&/^\\/media\\/[a-f0-9-]{36}$/i.test(image.pathname)&&node.attrs.alt.trim())return `<figure><img src="${escapeHtml(image.toString())}" alt="${escapeHtml(node.attrs.alt)}" loading="lazy" decoding="async"></figure>`;}catch{}
+  try{const image=new URL(node.attrs.src);if(image.origin===apiOrigin&&/^\/media\/[a-f0-9-]{36}$/i.test(image.pathname)&&node.attrs.alt.trim())return `<figure><img src="${escapeHtml(image.toString())}" alt="${escapeHtml(node.attrs.alt)}" loading="lazy" decoding="async"></figure>`;}catch{}
  }
  return children;
 }
 function renderBody(value:string):string{
  if(!value)return "";
  try{const document=JSON.parse(value) as RichTextNode;if(document.type==="doc"&&Array.isArray(document.content))return renderNode(document);}catch{}
- return value.split(/\\r?\\n/).map(value=>value.trim()).filter(Boolean).map(value=>`<p>${escapeHtml(value)}</p>`).join("");
+ return value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean).map(value=>`<p>${escapeHtml(value)}</p>`).join("");
 }
 
 export async function getStaticPaths() {
