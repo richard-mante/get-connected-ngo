@@ -596,6 +596,9 @@ body { color: var(--gc-ink); background: #fff; }
   .gc-editorial .origin-header-cta { padding-inline: .8rem; }
 }
 @media (max-width: 900px) {
+  .gc-editorial .origin-brand-logo { width: 112px; }
+  .gc-editorial .origin-header-cta { display: none; }
+  .gc-editorial .origin-nav { gap: .55rem; font-size: .68rem; }
   .gc-editorial.gc-redesign .gc-home-hero {
     grid-template-columns: minmax(0,1fr) minmax(280px,.85fr);
     gap: 2rem;
