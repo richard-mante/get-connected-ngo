@@ -5,7 +5,7 @@
   "compatibility_date": "2025-02-14",
 
   // Wrangler vars are plaintext. Keep actual credentials out of Git.
-  // R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be configured as Worker secrets.
+  // R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and RATE_LIMIT_SECRET must be configured as Worker secrets.
   // Set ADMIN_BOOTSTRAP_EMAILS to a comma-separated list of trusted initial owner emails.
   "vars": {
     "APP_ENV": "production",
