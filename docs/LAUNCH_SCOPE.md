@@ -41,7 +41,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 - Mentorship mentor applications and mentee requests collect relevant background, focus areas and consent.
 - Published mentorship sessions can accept registrations while registration is open. Duplicate registrations and excessive attempts are rejected.
 - Opportunities and upcoming events are published through the API. External registration links must be validated before rendering.
-- General contact email delivery remains unconfigured until the organization confirms its official destination and provider. Do not claim that an email was sent when delivery is not configured.
+- General contact enquiries are stored in D1 and appear in the protected admin inbox. Automated contact email delivery remains unconfigured until the organization confirms its official destination and provider. Do not claim that an email was sent when delivery is not configured.
 - Automated confirmation and programme-update emails remain pending provider selection and end-to-end configuration. The API currently reports when confirmation email delivery is not configured.
 - Public form endpoints require server-side validation, honeypot handling, rate limiting, and optional Cloudflare Turnstile verification when configured.
 - Staff-only registration and enquiry records must remain behind server-side Cloudflare Access JWT validation. Never expose personal registration details through public content endpoints.
@@ -67,7 +67,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 6. Public registration endpoints reject invalid, duplicate and spam submissions and enforce rate limits.
 7. Admin users can review and manage community, mentorship, session registrations and contact enquiries, including deleting records when required, without exposing them publicly.
 8. Media upload, metadata completion, public/private preview and reference-aware deletion work against the configured R2 bucket.
-9. Contact and automated email flows accurately communicate their configured/not-configured status.
+9. A public contact enquiry is stored in D1, appears in the protected admin inbox and can be deleted by an authorized administrator. Contact and automated email flows accurately communicate their configured/not-configured status.
 10. SEO metadata, sitemap, robots, responsive layouts, keyboard accessibility, reduced motion, 404 and error states are checked.
 11. CI install, checks, lint and builds complete successfully; deployed Cloudflare smoke tests pass.
 12. Approved organizational content, images, contact details, privacy notice, domain and staff access list are in place.
