@@ -24,6 +24,7 @@ async function readiness(env:Env){
   catch{return false;}
  })();
  const r2SigningConfigured=Boolean(env.R2_ACCOUNT_ID&&env.R2_BUCKET_NAME&&env.R2_ACCESS_KEY_ID&&env.R2_SECRET_ACCESS_KEY);
+ const rateLimitSecretConfigured=Boolean(env.RATE_LIMIT_SECRET&&new TextEncoder().encode(env.RATE_LIMIT_SECRET).byteLength>=32);
  const origins=allowedOrigins(env);
  const apiCorsConfigured=origins.length>0&&origins.every(origin=>{
   try{const parsed=new URL(origin);return parsed.protocol==="https:"&&!parsed.hostname.includes("your-domain.org")&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1";}
@@ -35,7 +36,7 @@ async function readiness(env:Env){
   (async()=>{try{const owner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' AND status='active' LIMIT 1").first();return Boolean(owner)||bootstrapEmails.length>0;}catch{return false;}})(),
   (async()=>{try{await env.MEDIA.list({limit:1});return true;}catch{return false;}})()
  ]);
- const checks={database,ownerConfigured,mediaBucket,accessConfigured,r2SigningConfigured,apiCorsConfigured};
+ const checks={database,ownerConfigured,mediaBucket,accessConfigured,r2SigningConfigured,rateLimitSecretConfigured,apiCorsConfigured};
  return {ok:Object.values(checks).every(Boolean),checks};
 }
 export default {async fetch(request:Request,env:Env):Promise<Response>{
