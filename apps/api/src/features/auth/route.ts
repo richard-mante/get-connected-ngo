@@ -25,6 +25,8 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const email=String(fields.email??"").trim().toLowerCase(),password=String(fields.password??"");
   if(!validEmail(email)||password.length<1||password.length>128)return fail("Invalid email or password",401);
   const now=Math.floor(Date.now()/1000),ip=request.headers.get("cf-connecting-ip")??"unknown";
+  await env.DB.prepare("DELETE FROM admin_sessions WHERE expires_at<=?").bind(now).run();
+  await env.DB.prepare("DELETE FROM auth_login_attempts WHERE window_started<?").bind(now-86400).run();
   const bucket=await hmacDigest(`${email}|${ip}`,env.RATE_LIMIT_SECRET);
   await env.DB.prepare("INSERT INTO auth_login_attempts (bucket_key,window_started,attempts) VALUES (?,?,1) ON CONFLICT(bucket_key) DO UPDATE SET window_started=CASE WHEN window_started<? THEN excluded.window_started ELSE window_started END,attempts=CASE WHEN window_started<? THEN 1 ELSE attempts+1 END").bind(bucket,now,now-900,now-900).run();
   const attempt=await env.DB.prepare("SELECT attempts FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).first<{attempts:number}>();
@@ -32,7 +34,6 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const staff=await env.DB.prepare("SELECT email,password_hash FROM staff_users WHERE email=? AND status='active' LIMIT 1").bind(email).first<{email:string;password_hash:string|null}>();
   if(!staff?.password_hash||!await verifyPassword(password,staff.password_hash))return fail("Invalid email or password",401);
   await env.DB.prepare("DELETE FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).run();
-  await env.DB.prepare("DELETE FROM admin_sessions WHERE email=? AND expires_at<=?").bind(email,now).run();
   return createSession(email,env,cors);
  }
  if(path==="/api/v1/auth/logout"&&request.method==="POST"){
