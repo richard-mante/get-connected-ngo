@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentProps } from "react";
 import { usePathname } from "next/navigation";
+import { PWAControls } from "./PWAControls";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Home01Icon,
@@ -78,6 +79,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="admin-workspace">
         <header className="admin-topbar">
           <span>Get Connected <span>/</span> Workspace <span>/</span> <strong>{currentSection}</strong></span>
+          <PWAControls />
         </header>
         {children}
       </div>
