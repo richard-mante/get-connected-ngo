@@ -2,6 +2,8 @@
 
 ## Implemented in the repository
 
+- Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; explicit bootstrap owner configuration; owner-only API endpoints to list, add and deactivate administrator accounts.
+
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
 - Runtime CMS story and programme delivery through the public Worker API. Indexes and detail pages load current published records without requiring a website rebuild; unpublishing and archiving immediately remove public access.
