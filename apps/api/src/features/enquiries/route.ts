@@ -75,5 +75,9 @@ export async function handleEnquiryRoute(request:Request,env:Env,cors:Record<str
     const result=await repo.update(match[1],status,note,Math.floor(Date.now()/1000));
     return result.meta.changes?json({ok:true},200,cors):fail("Enquiry not found",404);
   }
+  if(match&&request.method==="DELETE"){
+    const result=await repo.delete(match[1]);
+    return result.meta.changes?json({ok:true},200,cors):fail("Enquiry not found",404);
+  }
   return fail("Method not allowed",405);
 }
