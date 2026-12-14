@@ -1,4 +1,6 @@
 ---
+import SiteIcon from "./SiteIcon.astro";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 ---
 <section class="gc-community-registration" aria-labelledby="community-registration-title">
@@ -27,7 +29,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
     <label class="gc-community-consent"><input type="checkbox" name="consent" value="yes" required/><span>I agree that GET CONNECTED GLOBAL may use the information I provide to manage my community registration and contact me about relevant programmes and opportunities. I have read the <a href="/privacy">privacy notice</a>.</span></label>
     <label class="gc-community-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"/></label>
     {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
-    <button type="submit" class="gc-home-button">Join the community </button>
+    <button type="submit" class="gc-home-button">Join the community <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
     <p id="gc-community-feedback" class="gc-community-feedback" role="status" aria-live="polite"></p>
     <p class="gc-community-privacy-note">You can request an update or deletion of your registration through our contact page.</p>
   </form>
