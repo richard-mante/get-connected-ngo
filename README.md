@@ -30,7 +30,7 @@ See [API architecture](apps/api/ARCHITECTURE.md) for request flow and responsibi
 Requires Node.js 20+ and pnpm 9.
 
 Create a local `.env` file in each app that needs environment values:
-- `apps/api/.env` — Worker local variables and credentials, including a 32-byte minimum `RATE_LIMIT_SECRET`
+- `apps/api/.env` — Worker local variables and credentials, including `ALLOWED_ORIGINS`, `ADMIN_ORIGINS` and a 32-byte minimum `RATE_LIMIT_SECRET`
 - `apps/admin/.env` — admin API base URL
 - `apps/website/.env` — `PUBLIC_API_BASE_URL` for build-time published content discovery and runtime API-backed public experiences
 
