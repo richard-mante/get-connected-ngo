@@ -26,11 +26,13 @@ async function readiness(env:Env){
  const r2SigningConfigured=Boolean(env.R2_ACCOUNT_ID&&env.R2_BUCKET_NAME&&env.R2_ACCESS_KEY_ID&&env.R2_SECRET_ACCESS_KEY);
  const origins=allowedOrigins(env);
  const corsConfigured=origins.length>0&&!origins.some(origin=>origin.includes("your-domain.org"));
- const [database,mediaBucket]=await Promise.all([
+ const bootstrapEmails=(env.ADMIN_BOOTSTRAP_EMAILS??"").split(",").map(value=>value.trim()).filter(value=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value));
+ const [database,ownerConfigured,mediaBucket]=await Promise.all([
   (async()=>{try{await env.DB.prepare("SELECT COUNT(*) AS count FROM staff_users").first();return true;}catch{return false;}})(),
+  (async()=>{try{const owner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' AND status='active' LIMIT 1").first();return Boolean(owner)||bootstrapEmails.length>0;}catch{return false;}})(),
   (async()=>{try{await env.MEDIA.list({limit:1});return true;}catch{return false;}})()
  ]);
- const checks={database,mediaBucket,accessConfigured,r2SigningConfigured,corsConfigured};
+ const checks={database,ownerConfigured,mediaBucket,accessConfigured,r2SigningConfigured,corsConfigured};
  return {ok:Object.values(checks).every(Boolean),checks};
 }
 export default {async fetch(request:Request,env:Env):Promise<Response>{
