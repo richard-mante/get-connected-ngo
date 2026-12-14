@@ -63,10 +63,10 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const tokenHash=await digestToken(token),now=Math.floor(Date.now()/1000);
   const invite=await env.DB.prepare("SELECT email,role FROM staff_invites WHERE token_hash=? AND used_at IS NULL AND expires_at>? LIMIT 1").bind(tokenHash,now).first<{email:string;role:"admin"|"editor"}>();
   if(!invite)return fail("This invitation is invalid or expired",400);
-  const passwordHash=await hashPassword(password);
+  const passwordHash=await hashPassword(password),redemptionNonce=randomToken();
   const results=await env.DB.batch([
-   env.DB.prepare("UPDATE staff_invites SET used_at=? WHERE token_hash=? AND used_at IS NULL AND expires_at>?").bind(now,tokenHash,now),
-   env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at,password_hash) SELECT email,role,'active',?,?,? FROM staff_invites WHERE token_hash=? AND used_at=? AND 1=1 ON CONFLICT(email) DO UPDATE SET role=excluded.role,status='active',password_hash=excluded.password_hash,updated_at=excluded.updated_at").bind(now,now,passwordHash,tokenHash,now)
+   env.DB.prepare("UPDATE staff_invites SET used_at=?,acceptance_nonce=? WHERE token_hash=? AND used_at IS NULL AND expires_at>?").bind(now,redemptionNonce,tokenHash,now),
+   env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at,password_hash) SELECT email,role,'active',?,?,? FROM staff_invites WHERE token_hash=? AND acceptance_nonce=? AND 1=1 ON CONFLICT(email) DO UPDATE SET role=excluded.role,status='active',password_hash=excluded.password_hash,updated_at=excluded.updated_at").bind(now,now,passwordHash,tokenHash,redemptionNonce)
   ]);
   if(!results[1]?.meta?.changes)return fail("This invitation has already been used or expired",409);
   await env.DB.prepare("DELETE FROM admin_sessions WHERE email=?").bind(invite.email).run();
