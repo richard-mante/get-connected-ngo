@@ -323,15 +323,3 @@
   .gc-redesign .gc-home-impact-value{font-size:2.6rem}
   .gc-redesign .gc-home-impact-stat>p{font-size:.74rem}
 }
-
-/* Four impact metrics across wide screens, adapting cleanly to smaller viewports */
-@media(min-width:901px){
-  .gc-redesign .gc-home-impact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .gc-redesign .gc-home-impact-stat{min-width:0;padding:clamp(1.1rem,2vw,2rem)}
-  .gc-redesign .gc-home-impact-value{font-size:clamp(2.9rem,5vw,5.2rem)}
-  .gc-redesign .gc-home-impact-stat>p{font-size:.82rem}
-}
-@media(min-width:561px) and (max-width:900px){
-  .gc-redesign .gc-home-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gc-redesign .gc-home-impact-stat{min-height:160px}
-}
