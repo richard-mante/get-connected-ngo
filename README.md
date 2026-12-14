@@ -74,8 +74,11 @@ pnpm build
 ```bash
 pnpm --filter @get-connected/api deploy
 pnpm --filter @get-connected/website build
-pnpm --filter @get-connected/website deploy
+# If deploying the static site to Cloudflare Pages:
+pnpm --filter @get-connected/api exec wrangler pages deploy ../website/dist --project-name YOUR_PAGES_PROJECT
 ```
+
+The website package intentionally has no `deploy` script; the Pages command above is the Cloudflare Pages deployment option and requires the actual Pages project name. The Next.js admin hosting target is not configured in this repository; deploy it to the selected Next.js host, set `NEXT_PUBLIC_API_BASE_URL`, and protect the full admin hostname with Cloudflare Access.
 
 See [CMS and media setup](docs/CMS_AND_MEDIA.md) for content workflow, authentication, media security and migration commands. See [Enquiries](docs/ENQUIRIES.md) for public-form safeguards and [the staff guide](docs/ADMIN_GUIDE.md) for creating and managing content. Review [the launch scope](docs/LAUNCH_SCOPE.md) before release.
 
