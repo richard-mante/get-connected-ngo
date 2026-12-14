@@ -66,7 +66,7 @@ pnpm build
 6. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 7. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
 8. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The public website uses it at runtime for published CMS content, public events and API-backed public forms. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
-9. Apply D1 migrations, deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.
+9. Apply D1 migrations, deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.\n10. Check the Worker readiness endpoint at `/api/ready`; it returns HTTP 200 only when the staff migration, D1, R2 binding, Access configuration, R2 signing credentials and CORS configuration are ready. `/api/health` remains a liveness check.
 
 ```bash
 pnpm --filter @get-connected/api deploy
