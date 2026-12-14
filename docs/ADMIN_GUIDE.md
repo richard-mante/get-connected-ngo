@@ -18,6 +18,10 @@ The homepage's fixed copy, About page, organizational history, mission, vision, 
 
 There is no generic page builder or CMS page content type. Do not create website pages as content records.
 
+## Staff access
+
+The admin hostname is protected by Cloudflare Access. Application access is also checked against active staff records in D1. An owner can add or disable administrator records from **Staff access**. Adding a record does not send an invitation: the person must separately be allowed by the Cloudflare Access application policy. Initial owners are provisioned from the Worker `ADMIN_BOOTSTRAP_EMAILS` variable. Owner records cannot be disabled from the staff screen.
+
 ## Creating and publishing content
 
 1. Open **Programs**, **Events**, or **Content library** in the admin.

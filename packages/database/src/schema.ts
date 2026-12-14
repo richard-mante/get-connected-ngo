@@ -110,3 +110,14 @@ export const mentorshipSessionRegistrations=sqliteTable("mentorship_session_regi
  sessionStatusCreated:index("mentorship_session_registrations_session_status_created_idx").on(table.sessionId,table.status,table.createdAt),
  created:index("mentorship_session_registrations_created_idx").on(table.createdAt)
 }));
+
+export const staffUsers=sqliteTable("staff_users",{
+ email:text("email").primaryKey(),
+ role:text("role").notNull().default("admin"),
+ status:text("status").notNull().default("active"),
+ createdAt:integer("created_at",{mode:"timestamp"}).notNull(),
+ updatedAt:integer("updated_at",{mode:"timestamp"}).notNull()
+},table=>({
+ roleStatus:index("staff_users_role_status_idx").on(table.role,table.status),
+ updated:index("staff_users_updated_idx").on(table.updatedAt)
+}));

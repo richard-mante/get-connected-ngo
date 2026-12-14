@@ -60,12 +60,13 @@ pnpm build
 
 1. Create the D1 database and R2 bucket referenced by `apps/api/wrangler.jsonc`.
 2. Replace the D1 database ID and Cloudflare account ID placeholders; keep the R2 bucket name consistent with the configured bucket.
-3. Configure Cloudflare Access for the admin app and API. Set the Access team issuer, application audience and allowed CORS origins in Wrangler variables. Restrict staff access through Access application policies.
-4. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets—not `vars` in `wrangler.jsonc`. From `apps/api`, run `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY`. For local development, set these values in `apps/api/.env`. If any R2 credentials were previously committed, revoke and rotate them immediately.
-5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
-6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
-7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The public website uses it at runtime for published CMS content, public events and API-backed public forms. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
-8. Apply D1 migrations, deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.
+3. Configure Cloudflare Access applications for both the entire admin hostname and the API hostname. Do not protect only API endpoints; the admin UI itself must sit behind Access. Set the Access team issuer, application audience and allowed CORS origins in Wrangler variables. Restrict staff identities through Access application policies.
+4. Set `ADMIN_BOOTSTRAP_EMAILS` to the comma-separated email address(es) of the initial trusted owner(s). The first authenticated request from each configured identity provisions its owner record in D1. After setup, remove bootstrap entries if you no longer need automatic owner provisioning; existing owner records remain active.
+5. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets—not `vars` in `wrangler.jsonc`. From `apps/api`, run `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY`. For local development, set these values in `apps/api/.env`. If any R2 credentials were previously committed, revoke and rotate them immediately.
+6. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
+7. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
+8. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The public website uses it at runtime for published CMS content, public events and API-backed public forms. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
+9. Apply D1 migrations, deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.
 
 ```bash
 pnpm --filter @get-connected/api deploy
