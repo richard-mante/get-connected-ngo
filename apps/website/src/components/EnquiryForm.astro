@@ -1,8 +1,9 @@
 ---
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import SiteIcon from "./SiteIcon.astro";
+const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 ---
-<form class="enquiry-form" data-enquiry-form data-contact-email="">
+<form class="enquiry-form" data-enquiry-form>
   <div class="enquiry-fields">
     <label>Name <input name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your name" /></label>
     <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" /></label>
@@ -11,31 +12,49 @@ import SiteIcon from "./SiteIcon.astro";
     <label class="enquiry-message">Message <textarea name="message" required minlength="10" maxlength="5000" rows="5" placeholder="Tell us a little more…"></textarea></label>
   </div>
   <label class="enquiry-consent"><input name="consent" type="checkbox" required /> <span>I agree that Get Connected may use these details to respond to my enquiry. Read our <a href="/privacy">privacy notice</a>.</span></label>
-  <button class="button" type="submit">Prepare email <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
-  <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite">The form is not connected yet. Your message will not be sent until an official email address is added.</p>
+  <label class="enquiry-trap" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+  <button class="button" type="submit">Send enquiry <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
+  <p class="enquiry-feedback" data-enquiry-feedback role="status" aria-live="polite">Your message will be stored securely for the Get Connected team to review. Automated email replies are not enabled yet.</p>
 </form>
+{turnstileSiteKey&&<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
+const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
 document.querySelectorAll<HTMLFormElement>("[data-enquiry-form]").forEach((form)=>{
   const feedback=form.querySelector<HTMLElement>("[data-enquiry-feedback]");
-  form.addEventListener("submit",(event)=>{
+  form.addEventListener("submit",async(event)=>{
     event.preventDefault();
     if(!form.reportValidity())return;
-    const email=form.dataset.contactEmail?.trim();
-    if(!email){
-      if(feedback)feedback.textContent="The contact email has not been connected yet. Your message has not been sent.";
+    const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if(!button)return;
+    const values=new FormData(form);
+    if(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY&&!String(values.get("cf-turnstile-response")??"")){
+      if(feedback){feedback.textContent="Please complete the security check before submitting.";feedback.className="enquiry-feedback error";}
       return;
     }
-    const values=new FormData(form);
-    const subject=String(values.get("subject")??"Get Connected enquiry");
-    const body=[
-      "Name: "+String(values.get("name")??""),
-      "Email: "+String(values.get("email")??""),
-      "Phone: "+String(values.get("phone")??""),
-      "",
-      String(values.get("message")??"")
-    ].join("\n");
-    window.location.href="mailto:"+email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-    if(feedback)feedback.textContent="Your email application should open with your message prepared.";
+    const payload={
+      name:String(values.get("name")??""),
+      email:String(values.get("email")??""),
+      phone:String(values.get("phone")??""),
+      subject:String(values.get("subject")??""),
+      message:String(values.get("message")??""),
+      consent:form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked===true,
+      website:String(values.get("website")??""),
+      "cf-turnstile-response":String(values.get("cf-turnstile-response")??"")
+    };
+    button.disabled=true;button.textContent="Sending…";
+    if(feedback){feedback.textContent="";feedback.className="enquiry-feedback";}
+    try{
+      const response=await fetch(apiBase+"/api/v1/enquiries",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json() as {error?:string};
+      if(!response.ok)throw new Error(result.error??"We could not send your enquiry. Please try again.");
+      form.reset();
+      if(feedback){feedback.textContent="Your enquiry has been received. The Get Connected team can now review it in the admin inbox. Automated email replies are not enabled yet.";feedback.className="enquiry-feedback success";}
+    }catch(error){
+      if(feedback){feedback.textContent=error instanceof Error?error.message:"We could not send your enquiry. Please try again.";feedback.className="enquiry-feedback error";}
+    }finally{
+      button.disabled=false;button.innerHTML="Send enquiry";
+    }
   });
 });
 </script>
