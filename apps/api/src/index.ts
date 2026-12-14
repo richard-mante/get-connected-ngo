@@ -33,7 +33,7 @@ async function readiness(env:Env){
   (async()=>{try{const owner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' AND status='active' AND password_hash IS NOT NULL LIMIT 1").first();return Boolean(owner);}catch{return false;}})(),
   (async()=>{try{await env.MEDIA.list({limit:1});return true;}catch{return false;}})()
  ]);
- const checks={database,ownerConfigured,mediaBucket,r2SigningConfigured,rateLimitSecretConfigured,bootstrapConfigured,apiCorsConfigured};
+ const checks={database,ownerConfigured,mediaBucket,r2SigningConfigured,rateLimitSecretConfigured,bootstrapConfigured:bootstrapConfigured||ownerConfigured,apiCorsConfigured};
  return {ok:Object.values(checks).every(Boolean),checks};
 }
 export default {async fetch(request:Request,env:Env):Promise<Response>{
