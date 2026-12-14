@@ -59,7 +59,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 
 ## 5. Launch acceptance tests
 
-1. Staff can authenticate through Cloudflare Access; unauthenticated users cannot read or mutate protected records.
+1. Staff can authenticate through Cloudflare Access; unauthenticated and inactive users cannot read or mutate protected records. Owners can manage staff, administrators can manage operational modules, and content editors are restricted to content/media routes by the API.
 2. Staff can create, edit, preview, publish and unpublish supported CMS content.
 3. Published CMS programmes and stories appear through the runtime API without a website rebuild; verify their public detail pages and confirm the sitemap is refreshed on the next website build.
 4. Upcoming published events appear on the public Events page; past-event archive items remain visible.
