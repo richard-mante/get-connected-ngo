@@ -59,7 +59,7 @@ Never expose R2 credentials in browser code. Restrict CORS, validate uploads, us
 ## Launch requirements
 - Successful install, checks, lint, and builds in CI.
 - Cloudflare D1/R2 provisioned and migrations applied.
-- Cloudflare Access, allowed origins, environment variables, and authorized staff configured.
+- Email/password staff authentication, first-owner bootstrap, exact `ADMIN_ORIGINS`/`ALLOWED_ORIGINS`, Worker secrets and authorized staff configured.
 - Live tests for admin login, publishing, media privacy, enquiry submission-to-inbox, and enabled volunteer intake.
 - Approved mission, programs, event details, logo/photos, contact information, privacy notice, domain, and admin emails supplied by Get Connected.
 
