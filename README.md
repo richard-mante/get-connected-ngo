@@ -13,7 +13,7 @@ A digital platform for Get Connected, organized as a pnpm/Turborepo monorepo.
 
 ## Architecture
 
-This is a **hybrid static + API-backed platform**. The Astro website is generated as static files, while selected public experiences use the Cloudflare Worker API. Published CMS programmes and stories are discovered at website build time and become public static routes after deployment. Upcoming events and public registration/opportunity experiences use the API at runtime.
+This is a **hybrid static + API-backed platform**. The Astro website is generated as static files, while selected public experiences use the Cloudflare Worker API. Published CMS stories and programmes are loaded from the Worker API at runtime, including their detail pages, so publishing, editing, unpublishing or archiving content takes effect without rebuilding the website. Upcoming events and public registration/opportunity experiences also use the API at runtime.
 
 The Worker is the composition root; each feature is organized into route → service → repository, with shared contracts in `packages/shared`. We avoid layering frameworks or abstractions that only forward calls.
 
@@ -64,7 +64,7 @@ pnpm build
 4. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets—not `vars` in `wrangler.jsonc`. From `apps/api`, run `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY`. For local development, set these values in `apps/api/.env`. If any R2 credentials were previously committed, revoke and rotate them immediately.
 5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
 6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
-7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The Astro build uses it to discover published CMS programme/story routes and generate sitemap entries. Public events and API-backed public forms also call this API at runtime. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
+7. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The public website uses it at runtime for published CMS content, public events and API-backed public forms. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
 8. Apply D1 migrations, deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.
 
 ```bash

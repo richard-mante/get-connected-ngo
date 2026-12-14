@@ -12,7 +12,7 @@ The shared content schema and API accept only the supported repeatable content t
 
 The admin uses Tiptap and stores editorial bodies as structured JSON. Draft and published states are supported. Staff should review content before publishing. Public endpoints expose published records only. Image nodes must reference managed public media and include meaningful alt text.
 
-Published programme/story routes are discovered during the Astro website build. New or changed content of those types therefore appears as a static route after a successful website rebuild and deployment. Public event listings use the documented Worker API delivery path.
+Published stories and programmes are read from the Worker API at runtime. The stories and programmes indexes request the latest published records, and a shared `/content?type=story|program&slug=...` route loads each item by slug. Publishing, editing, unpublishing or archiving an item therefore takes effect without a website rebuild. The Worker only returns published records on public routes, so unpublished and archived items stop resolving immediately. Public event listings continue to use the documented Worker API delivery path.
 
 ## Authentication and authorization
 

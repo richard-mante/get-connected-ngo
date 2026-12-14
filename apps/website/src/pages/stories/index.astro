@@ -2,17 +2,26 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
-type Story={id:string;type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
-let stories:Story[]=[];
-try{const response=await fetch(`${apiBase}/api/v1/content?type=story`);if(response.ok){const data=await response.json() as {items?:Story[]};stories=(data.items??[]).filter(item=>item.type==="story");}}catch{}
+
 ---
 <BaseLayout title="Stories — GET CONNECTED GLOBAL" description="Stories, reflections and updates from GET CONNECTED GLOBAL.">
 <div class="gc-editorial gc-inner-page"><SiteHeader current="stories"/>
 <main class="story-page">
 <header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / STORIES</p><h1>Every connection<br/><em>has a story.</em></h1><p>Discover updates and reflections from our work to connect young people with learning, mentorship and opportunity.</p></div></header>
-<section class="latest-stories" aria-label="Published stories">
-{stories.length?stories.map((story,index)=><article class="latest-story"><span>{String(index+1).padStart(2,"0")}</span><div><h3><a href={"/stories/"+story.slug}>{story.title}</a></h3><p>{story.summary??"An update from GET CONNECTED GLOBAL."}</p></div><a class="round" href={"/stories/"+story.slug} aria-label={"Read "+story.title}>↗</a></article>):<div class="stories-empty"><p>There are no published stories yet. Please check back for updates from GET CONNECTED GLOBAL.</p></div>}
+<section class="latest-stories" aria-label="Published stories" data-story-list data-api-base={import.meta.env.PUBLIC_API_BASE_URL??""}>
+<div class="stories-empty"><p>Loading published stories…</p></div>
 </section>
 </main><SiteFooter footerText="Your network is your net worth."/></div>
+<script>
+const list=document.querySelector<HTMLElement>("[data-story-list]");
+if(list){
+ const apiBase=(list.dataset.apiBase??"").replace(/\/$/,"");
+ const unavailable=()=>{const wrapper=document.createElement("div");wrapper.className="stories-empty";const p=document.createElement("p");p.textContent="Stories are temporarily unavailable. Please try again later.";wrapper.append(p);return wrapper;};
+ const empty=()=>{const wrapper=document.createElement("div");wrapper.className="stories-empty";const p=document.createElement("p");p.textContent="There are no published stories yet. Please check back for updates from GET CONNECTED GLOBAL.";wrapper.append(p);return wrapper;};
+ fetch(apiBase+"/api/v1/content?type=story").then(async response=>{if(!response.ok)throw new Error("Unable to load stories");return await response.json() as {items?:{title:string;slug:string;summary:string|null}[]};}).then(data=>{
+  const items=data.items??[];list.replaceChildren();if(!items.length){list.append(empty());return;}
+  items.forEach((story,index)=>{const article=document.createElement("article");article.className="latest-story";const number=document.createElement("span");number.textContent=String(index+1).padStart(2,"0");const content=document.createElement("div");const heading=document.createElement("h3");const title=document.createElement("a");title.href="/content?type=story&slug="+encodeURIComponent(story.slug);title.textContent=story.title;heading.append(title);const summary=document.createElement("p");summary.textContent=story.summary??"An update from GET CONNECTED GLOBAL.";content.append(heading,summary);const read=document.createElement("a");read.className="round";read.href=title.href;read.setAttribute("aria-label","Read "+story.title);read.textContent="↗";article.append(number,content,read);list.append(article);});
+ }).catch(()=>{list.replaceChildren(unavailable());});
+}
+</script>
 </BaseLayout>
