@@ -9,6 +9,15 @@ const header = document.querySelector<HTMLElement>("[data-header]");
 const menu = document.querySelector<HTMLButtonElement>("[data-menu]");
 const nav = document.querySelector<HTMLElement>("[data-nav]");
 const dropdownGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-group]"));
+dropdownGroups.forEach((group) => {
+  group.querySelectorAll<HTMLAnchorElement>("[data-dropdown-menu] a").forEach((link) => {
+    const target = new URL(link.href);
+    if (target.pathname === window.location.pathname && target.hash && target.hash === window.location.hash) {
+      link.setAttribute("aria-current", "location");
+    }
+  });
+});
+
 function closeDropdowns(except?: HTMLElement) {
   dropdownGroups.forEach((group) => {
     if (group === except) return;
