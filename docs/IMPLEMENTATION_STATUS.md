@@ -25,15 +25,15 @@
 - Cloudflare D1 and R2 resources are not fully provisioned/verified; Wrangler configuration still requires real account, database and bucket values.
 - Cloudflare Access applications, allowed origins, staff policies and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database. Configure R2 bucket CORS and test upload, metadata completion, preview and deletion against live Cloudflare resources.
-- The public website requires `PUBLIC_API_BASE_URL` at build time for runtime CMS content, events and public form requests. Configure the Worker API URL in the website deployment environment.
-- The admin application needs `NEXT_PUBLIC_API_BASE_URL` configured for the deployed Worker API.
+- Production website builds now require a valid HTTPS `PUBLIC_API_BASE_URL`; configure the Worker API URL and allowlist the exact website origin in Worker CORS.
+- Production admin builds now require a valid HTTPS `NEXT_PUBLIC_API_BASE_URL` for the deployed Worker API.
 - Automated confirmation and programme-update email delivery is not implemented; provider, sender domain and official recipient details need confirmation.
-- Public contact email delivery remains disconnected pending the official email destination and provider.
+- Automated enquiry/community/mentorship email delivery remains unconfigured pending provider, sender-domain and official recipient confirmation. Public enquiry submissions themselves are stored in D1 and appear in the admin inbox.
 - The privacy notice and retention wording require organizational approval. The retention/deletion policy must be agreed and implemented consistently.
 - Full SEO/structured-data review, accessibility audit, security review, backups/restore test and deployment smoke tests remain outstanding.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
 
-## Environment and deployment setup
+- The API exposes `/api/health` for liveness and `/api/ready` for readiness checks covering D1 migration availability, R2 binding access, Access configuration, R2 signing credentials and CORS configuration. The readiness endpoint must return HTTP 200 before launch.\n\n## Environment and deployment setup
 
 - Configure Worker variables: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ALLOWED_ORIGINS`, `R2_ACCOUNT_ID` and `R2_BUCKET_NAME`.
 - Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never committed source values.
