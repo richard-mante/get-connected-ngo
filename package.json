@@ -6,7 +6,9 @@
     "dev": "turbo dev",
     "build": "turbo build",
     "check": "turbo check",
-    "lint": "turbo lint"
+    "lint": "turbo lint",
+    "smoke:production": "node scripts/smoke-test-production.mjs",
+    "backup:cloudflare": "bash scripts/backup-cloudflare.sh"
   },
   "devDependencies": {
     "turbo": "^2.3.3",
