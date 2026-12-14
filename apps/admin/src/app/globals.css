@@ -1601,6 +1601,9 @@ button:disabled {
     gap: .35rem;
     overflow-x: auto;
     padding-bottom: .15rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
   }
 
   .admin-nav-group,
@@ -1609,7 +1612,10 @@ button:disabled {
   }
 
   .admin-nav-link {
-    min-height: 36px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 44px;
     padding: .5rem .65rem;
     gap: .45rem;
     border-radius: .65rem;
@@ -1887,15 +1893,11 @@ button:disabled {
   }
 
   .admin-nav-link {
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .admin-brand-caption {
     letter-spacing: .14em;
-  }
-
-  h1 span {
-    font-size: 8rem !important;
   }
 
 }
@@ -1986,7 +1988,7 @@ button:disabled {
   min-width: 0;
 }
 .pwa-install-button {
-  min-height: 34px;
+  min-height: 42px;
   padding: .45rem .9rem;
   border: 0;
   border-radius: 999px;
@@ -2011,4 +2013,13 @@ button:disabled {
   .admin-topbar > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pwa-controls { flex: 0 0 auto; }
   .pwa-ios-hint { max-width: 132px; white-space: normal; text-align: right; }
+}
+
+
+@media (max-width: 380px) {
+  .admin-topbar { padding-inline: .7rem; }
+  .admin-brand-logo { width: 96px; }
+  .admin-nav-link { padding-inline: .55rem; font-size: .61rem; }
+  .pwa-ios-hint { display: none; }
+  .pwa-install-button { padding-inline: .7rem; }
 }
