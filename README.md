@@ -61,15 +61,16 @@ pnpm build
 ## Cloudflare setup
 
 1. Create the D1 database and R2 bucket referenced by `apps/api/wrangler.jsonc`.
-2. Replace the D1 database ID and Cloudflare account ID placeholders; keep the R2 bucket name consistent with the configured bucket.
-3. Configure Cloudflare Access applications for both the entire admin hostname and the API hostname. Do not protect only API endpoints; the admin UI itself must sit behind Access. Set the Access team issuer, application audience and allowed CORS origins in Wrangler variables. Restrict staff identities through Access application policies.
-4. Set `ADMIN_BOOTSTRAP_EMAILS` to the comma-separated email address(es) of the initial trusted owner(s). The first authenticated request from each configured identity provisions its owner record in D1. After setup, remove bootstrap entries if you no longer need automatic owner provisioning; existing owner records remain active.
-5. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets—not `vars` in `wrangler.jsonc`. From `apps/api`, run `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY` and `pnpm exec wrangler secret put RATE_LIMIT_SECRET`. For local development, set these values in `apps/api/.env`. Generate a random secret of at least 32 bytes and keep it private; it is used to HMAC rate-limit identifiers. If any R2 credentials were previously committed, revoke and rotate them immediately.
-6. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
-7. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL.
-8. Set `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL. The public website uses it at runtime for published CMS content, public events and API-backed public forms. The static website can still be served as files, but those API-backed experiences require the Worker to be available.
-9. Take an encrypted backup, inspect and apply D1 migrations in order using the commands in [CMS and media setup](docs/CMS_AND_MEDIA.md), deploy the API, build and deploy the website, and configure Cloudflare Access for the deployed admin/API. Verify actual staff and public workflows against the deployed resources.
-10. Check the Worker readiness endpoint at `/api/ready`; it returns HTTP 200 only when the staff migration, D1, active/bootstrap owner, R2 binding, Access configuration, R2 signing credentials, 32-byte `RATE_LIMIT_SECRET` and HTTPS API CORS allowlist are ready. R2 bucket CORS must still be verified with a real browser upload. `/api/health` remains a liveness check.
+2. Configure `ALLOWED_ORIGINS` with the exact admin origin, public site origin where required, and local development origin. Do not use wildcard origins.
+3. Set `ADMIN_BOOTSTRAP_EMAILS` to the exact initial owner email address.
+4. Configure Worker secrets (never commit them): `ADMIN_BOOTSTRAP_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET`. The bootstrap token and rate-limit secret must each contain at least 32 random bytes. Use `wrangler secret put SECRET_NAME` from `apps/api`.
+5. Configure the R2 bucket CORS policy to allow the admin origin and local development origin, `PUT`, and the `Content-Type` request header. The browser uploads directly to R2 using short-lived S3-compatible presigned URLs.
+6. Set `NEXT_PUBLIC_API_BASE_URL` in `apps/admin/.env` to the Worker API URL and `PUBLIC_API_BASE_URL` in `apps/website/.env` to the Worker API URL.
+7. Take an encrypted backup, inspect and apply D1 migrations in order using the commands in [CMS and media setup](docs/CMS_AND_MEDIA.md), then deploy the API.
+8. Build and deploy the website and deploy the Next.js admin to a compatible host. The Next.js admin hosting target is not configured in this repository.
+9. Open the admin `/setup` route and create the first owner account using the allowlisted email, bootstrap token and a password of at least 12 characters. After successful setup, remove the `ADMIN_BOOTSTRAP_TOKEN` secret; the API remains ready once the active owner account exists.
+10. Sign in at `/login`. The owner can invite staff from **Staff access**; copy each one-time invitation URL and send it privately. The recipient sets their own password. Email delivery is not configured.
+11. Verify actual staff and public workflows against the deployed resources. Check the Worker readiness endpoint at `/api/ready`; it verifies D1, an active owner with a password, R2, signing credentials, rate limiting and HTTPS CORS configuration. R2 bucket CORS must still be verified with a real browser upload.
 
 ```bash
 pnpm --filter @get-connected/api deploy
@@ -78,7 +79,7 @@ pnpm --filter @get-connected/website build
 pnpm --filter @get-connected/api exec wrangler pages deploy ../website/dist --project-name YOUR_PAGES_PROJECT
 ```
 
-The website package intentionally has no `deploy` script; the Pages command above is the Cloudflare Pages deployment option and requires the actual Pages project name. The Next.js admin hosting target is not configured in this repository; deploy it to the selected Next.js host, set `NEXT_PUBLIC_API_BASE_URL`, and protect the full admin hostname with Cloudflare Access.
+The website package intentionally has no `deploy` script; the Pages command above is the Cloudflare Pages deployment option and requires the actual Pages project name. The Next.js admin hosting target is not configured in this repository; deploy it to the selected Next.js host and set `NEXT_PUBLIC_API_BASE_URL`.
 
 See [production smoke tests](docs/PRODUCTION_SMOKE_TESTS.md) for post-deployment API and website checks, and [the backup and restore runbook](docs/BACKUPS_AND_RESTORE.md) for encrypted D1/R2 snapshots and recovery procedures.
 
