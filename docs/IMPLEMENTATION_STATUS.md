@@ -37,7 +37,7 @@
 - Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never committed source values.
 - Create the D1 database and R2 bucket; replace placeholders and verify identifiers.
 - Configure `NEXT_PUBLIC_API_BASE_URL` for the admin build.
-- Configure `PUBLIC_API_BASE_URL` for the Astro website build so published CMS routes and sitemap entries can be discovered.
+- Configure `PUBLIC_API_BASE_URL` for runtime CMS content, events and public form requests. The static sitemap is refreshed on the next website build; the public stories/programmes indexes expose newly published content immediately in the meantime.
 - Apply migrations, deploy the API, build/deploy the website, configure Cloudflare Access and test public and staff workflows against production resources.
 
 ## Honest readiness
