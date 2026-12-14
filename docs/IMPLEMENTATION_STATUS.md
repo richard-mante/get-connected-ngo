@@ -5,6 +5,7 @@
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; owner, administrator and content-editor roles; server-enforced editor restrictions; owner-only staff management.
 - Baseline security headers on the admin app, Worker JSON/preflight/media responses and Cloudflare Pages public-site responses.
 - Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials, the 32-byte `RATE_LIMIT_SECRET` and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
+- A dependency-free production smoke-test script checks API liveness/readiness, public CMS/opportunity endpoints and key public website routes; authenticated browser workflows and real R2 upload remain manual checks.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
@@ -34,7 +35,7 @@
 - Automated confirmation and programme-update email delivery is not implemented; provider, sender domain and official recipient details need confirmation.
 - Automated enquiry/community/mentorship email delivery remains unconfigured pending provider, sender-domain and official recipient confirmation. Public enquiry submissions themselves are stored in D1 and appear in the admin inbox.
 - The privacy notice and retention wording require organizational approval. The retention/deletion policy must be agreed and implemented consistently.
-- Full SEO/structured-data review, accessibility audit, formal security review, backup restore drill and deployment smoke tests remain outstanding. Baseline security headers and server-enforced staff roles are implemented.
+- Full SEO/structured-data review, accessibility audit, formal security review, backup restore drill, execution of the production smoke test against live URLs and authenticated browser/device tests remain outstanding. Baseline security headers and server-enforced staff roles are implemented.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
 
 
