@@ -7,7 +7,7 @@ The public contact form is connected to the Worker API. A successful submission 
 - Fields: name, email, subject and message are required; phone is optional.
 - The form includes a required consent checkbox and a privacy notice link.
 - Submissions are sent to `POST /api/v1/enquiries` using `PUBLIC_API_BASE_URL`.
-- The API validates the payload, applies honeypot handling and D1-backed rate limiting, optionally verifies Cloudflare Turnstile when a secret is configured, and stores the enquiry in D1.
+- The API validates the payload, applies honeypot handling and D1-backed rate limiting, optionally verifies Cloudflare Turnstile when a secret is configured, and stores the enquiry in D1. Rate-limit identifiers use HMAC-SHA256 keyed with the Worker `RATE_LIMIT_SECRET`; raw IP addresses are not stored.
 - A successful response means the record was stored; it does not mean an email was sent or that a staff member has replied.
 - The public form must display a clear error if the API is unavailable or rejects the submission. It must never claim success before receiving a successful API response.
 
