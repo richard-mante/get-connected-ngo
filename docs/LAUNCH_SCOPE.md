@@ -16,7 +16,7 @@ Sponsorships and donations must not be introduced unless the organization explic
 
 - Astro generates the public website as static files. The public pages remain fast and can be served independently of a running web server.
 - Authored pages and the six curated programme focus areas are included in the website source.
-- Published CMS programme and story routes are discovered during the website build. New or changed CMS programme/story content therefore appears publicly after a successful website rebuild and deployment.
+- Published CMS programmes and stories are served at runtime by the Worker API. Their indexes and detail pages reflect current published records without requiring a website rebuild or redeployment. Publishing, editing, unpublishing or archiving takes effect through the API; the static sitemap is refreshed only on the next website build.
 - The sitemap is generated as part of the static build and includes authored routes plus published CMS programme/story routes available to the build.
 - The Events page fetches published upcoming events from the Worker API in the visitor's browser. Past-event archive items remain authored in the website.
 - Opportunities, mentorship, community registration, and other API-backed public experiences require the Worker API to be deployed and reachable. Their failure states must be honest and must not claim a submission succeeded when it did not.
@@ -61,7 +61,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 
 1. Staff can authenticate through Cloudflare Access; unauthenticated users cannot read or mutate protected records.
 2. Staff can create, edit, preview, publish and unpublish supported CMS content.
-3. Published CMS programmes and stories appear after the website is rebuilt and deployed; the sitemap contains the published routes.
+3. Published CMS programmes and stories appear through the runtime API without a website rebuild; verify their public detail pages and confirm the sitemap is refreshed on the next website build.
 4. Upcoming published events appear on the public Events page; past-event archive items remain visible.
 5. Opportunity listings and public mentorship/community flows work against the deployed API and show useful empty/error states.
 6. Public registration endpoints reject invalid, duplicate and spam submissions and enforce rate limits.
@@ -74,7 +74,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 
 ## 6. Delivery order
 
-1. Complete and verify public website and CMS/API integration, including build-time CMS route discovery.
+1. Complete and verify public website and CMS/API integration, including runtime content delivery and build-time sitemap generation.
 2. Complete API-backed opportunity, community and mentorship flows end to end.
 3. Verify admin authentication, CMS workflows, registrations, media and D1 migrations.
 4. Confirm official contact email and choose an email delivery provider before implementing automated delivery.
