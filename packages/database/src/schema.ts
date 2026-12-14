@@ -113,6 +113,7 @@ export const mentorshipSessionRegistrations=sqliteTable("mentorship_session_regi
 
 export const staffUsers=sqliteTable("staff_users",{
  email:text("email").primaryKey(),
+ passwordHash:text("password_hash"),
  role:text("role").notNull().default("admin"),
  status:text("status").notNull().default("active"),
  createdAt:integer("created_at",{mode:"timestamp"}).notNull(),
