@@ -19,12 +19,12 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 api_dir="$repo_root/apps/api"
 backup_root="${BACKUP_DIR:-$HOME/backups/get-connected}"
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$backup_root"
+chmod 700 "$backup_root"
 work_dir="$(mktemp -d "$backup_root/.work.XXXXXX")"
 archive="$backup_root/get-connected-$timestamp.tar.gz"
 encrypted="$archive.age"
 
-mkdir -p "$backup_root"
-chmod 700 "$backup_root"
 cleanup() {
   rm -rf "$work_dir"
   if [[ -f "$archive" ]]; then rm -f "$archive"; fi
