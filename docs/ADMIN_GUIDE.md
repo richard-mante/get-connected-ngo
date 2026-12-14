@@ -1,6 +1,6 @@
 # Get Connected — staff guide
 
-The staff workspace is protected by Cloudflare Access. Use it to manage repeatable published content and operational submissions, not to rewrite the organization's website.
+The staff workspace uses email/password accounts with application-managed sessions. Use it to manage repeatable published content and operational submissions, not to rewrite the organization's website.
 
 ## What belongs in the CMS
 
@@ -20,13 +20,13 @@ There is no generic page builder or CMS page content type. Do not create website
 
 ## Staff access
 
-The admin hostname is protected by Cloudflare Access. Application access is also checked against active staff records in D1. An owner can add, assign roles to, and disable staff records from **Staff access**. Adding a record does not send an invitation: the person must separately be allowed by the Cloudflare Access application policy.
+Staff sign in at `/login` using their invited email address and password. An owner can create one-time invitations from **Staff access**; copy the generated link and send it privately. The recipient sets their own password. Invitations expire after seven days. Automated email delivery is not configured. Disabling a staff account revokes its active sessions.
 
 - **Owner:** full access, including staff management.
 - **Administrator:** access to all operational modules, but cannot manage staff accounts.
 - **Content editor:** can create and manage CMS content and media; cannot access enquiries, registrations, opportunities or organization settings, and cannot delete media.
 
-Initial owners are provisioned from the Worker `ADMIN_BOOTSTRAP_EMAILS` variable. Owner records cannot be changed from the staff screen.
+The initial owner is created once at `/setup` using the email in `ADMIN_BOOTSTRAP_EMAILS` and the high-entropy `ADMIN_BOOTSTRAP_TOKEN` Worker secret. Use a password of at least 12 characters, then remove the bootstrap secret. Owner records cannot be changed from the staff screen.
 
 ## Creating and publishing content
 
