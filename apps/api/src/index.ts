@@ -48,6 +48,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
    const result=await readiness(env);
    return json({service:"get-connected-api",...result},result.ok?200:503,cors);
   }
+  if(path==="/api/v1/admin/session"&&request.method==="GET"){const staff=await requireAdmin(request,env);return staff?json({user:staff},200,cors):fail("Unauthorized",401);}
   const staffResponse=await handleStaffRoute(request,env,cors);if(staffResponse)return staffResponse;
   const mentorshipSessionResponse=await handleMentorshipSessionRoute(request,env,cors,requireAdmin);if(mentorshipSessionResponse)return mentorshipSessionResponse;
   const mentorshipResponse=await handleMentorshipRoute(request,env,cors,requireAdmin);if(mentorshipResponse)return mentorshipResponse;
