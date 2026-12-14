@@ -42,12 +42,12 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
  if(path==="/api/v1/auth/bootstrap"&&request.method==="POST"){
   const fields=await body(request);if(!fields)return fail("Invalid setup request",400);
   const email=String(fields.email??"").trim().toLowerCase(),password=String(fields.password??""),token=request.headers.get("x-admin-bootstrap-token")??"";
-  if(!env.ADMIN_BOOTSTRAP_TOKEN||!token||await digestToken(token)!==await digestToken(env.ADMIN_BOOTSTRAP_TOKEN))return fail("Setup is not authorized",403);
+  if(!env.ADMIN_BOOTSTRAP_TOKEN||env.ADMIN_BOOTSTRAP_TOKEN.length<32||!token||await digestToken(token)!==await digestToken(env.ADMIN_BOOTSTRAP_TOKEN))return fail("Setup is not authorized",403);
   if(!bootstrapEmails(env).has(email))return fail("This email is not an approved initial owner",403);
   if(!validPassword(password))return fail("Use a password with at least 12 characters",400);
   const existing=await env.DB.prepare("SELECT email,role,password_hash FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;role:string;password_hash:string|null}>();
   const anyOwner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' AND status='active' LIMIT 1").first<{email:string}>();
-  if(anyOwner&&(!existing||existing.role!=="owner"||existing.password_hash))return fail("Initial owner setup has already been completed",409);
+  if(anyOwner&&(!existing||existing.role!=="owner"))return fail("An owner account has already been configured",409);
   const now=Math.floor(Date.now()/1000),passwordHash=await hashPassword(password);
   await env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at,password_hash) VALUES (?,'owner','active',?,?,?) ON CONFLICT(email) DO UPDATE SET role='owner',status='active',password_hash=excluded.password_hash,updated_at=excluded.updated_at").bind(email,now,now,passwordHash).run();
   return createSession(email,env,cors);
