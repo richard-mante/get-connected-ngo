@@ -276,3 +276,14 @@
 .gc-redesign .cms-program-feature .origin-feature-copy{max-width:850px}
 @media(max-width:900px){.gc-cms-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gc-cms-program-grid{grid-template-columns:1fr}}
+
+
+@media (max-width: 380px) {
+  .gc-redesign .gc-home-actions {
+    flex-wrap: wrap;
+  }
+  .gc-redesign .gc-home-actions .gc-home-button {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
