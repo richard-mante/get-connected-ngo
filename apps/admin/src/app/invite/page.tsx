@@ -3,7 +3,7 @@ import {useEffect,useState,type FormEvent} from "react";
 const API=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 export default function InvitePage(){
  const [token,setToken]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[confirm,setConfirm]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
- useEffect(()=>{setToken(new URLSearchParams(window.location.search).get("token")??"");},[]);
+ useEffect(()=>{const fragment=new URLSearchParams(window.location.hash.slice(1));const query=new URLSearchParams(window.location.search);setToken(fragment.get("token")??query.get("token")??"");},[]);
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();setError("");
   if(password!==confirm){setError("Passwords do not match.");return;}
