@@ -3,6 +3,7 @@
 ## Implemented in the repository
 
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; owner, administrator and content-editor roles; server-enforced editor restrictions; owner-only staff management.
+- Baseline security headers on the admin app, Worker JSON/preflight/media responses and Cloudflare Pages public-site responses.
 - Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials, the 32-byte `RATE_LIMIT_SECRET` and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
