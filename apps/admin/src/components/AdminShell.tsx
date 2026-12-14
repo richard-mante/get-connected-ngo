@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Home01Icon,
-  WebDesign01Icon,
   FolderLibraryIcon,
   BookOpen01Icon,
   Calendar03Icon,
@@ -13,14 +12,12 @@ import {
   Mail01Icon,
   TeamWorkIcon,
   Settings01Icon,
-  ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 
 type NavigationItem = { label: string; href: string; icon: ComponentProps<typeof HugeiconsIcon>["icon"]; group?: string; type?: "program" | "event" };
 
 const navigation: NavigationItem[] = [
   { label: "Overview", href: "/", icon: Home01Icon, group: "WORKSPACE" },
-  { label: "Website content", href: "/website-content", icon: WebDesign01Icon },
   { label: "Content library", href: "/content", icon: FolderLibraryIcon },
   { label: "Programs", href: "/content?type=program", icon: BookOpen01Icon, type: "program" },
   { label: "Opportunities", href: "/opportunities", icon: BookOpen01Icon },
@@ -43,7 +40,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("popstate", syncContentType);
   }, [pathname]);
   const currentSection = pathname === "/" ? "Overview"
-    : pathname.startsWith("/website-content") ? "Website content"
     : pathname.startsWith("/content") ? (contentType === "program" ? "Programs" : contentType === "event" ? "Events" : pathname.includes("/new") || pathname.split("/").length > 2 ? "Content editor" : "Content library")
     : pathname.startsWith("/opportunities") ? "Opportunities"
     : pathname.startsWith("/community-registrations") ? "Community registrations"
@@ -82,7 +78,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="admin-workspace">
         <header className="admin-topbar">
           <span>Get Connected <span>/</span> Workspace <span>/</span> <strong>{currentSection}</strong></span>
-          <a href="/website-content">Edit website <HugeiconsIcon icon={ArrowRight02Icon} size={15} strokeWidth={1.7} /></a>
         </header>
         {children}
       </div>
