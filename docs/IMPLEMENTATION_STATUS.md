@@ -3,6 +3,7 @@
 ## Implemented in the repository
 
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; explicit bootstrap owner configuration; owner-only API endpoints to list, add and deactivate administrator accounts.
+- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
@@ -25,13 +26,14 @@
 - Cloudflare D1 and R2 resources are not fully provisioned/verified; Wrangler configuration still requires real account, database and bucket values.
 - Cloudflare Access applications, allowed origins, staff policies and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database. Configure R2 bucket CORS and test upload, metadata completion, preview and deletion against live Cloudflare resources.
-- The public website requires `PUBLIC_API_BASE_URL` at build time for runtime CMS content, events and public form requests. Configure the Worker API URL in the website deployment environment.
-- The admin application needs `NEXT_PUBLIC_API_BASE_URL` configured for the deployed Worker API.
+- Production website builds now require a valid HTTPS `PUBLIC_API_BASE_URL`; configure the Worker API URL and allowlist the exact website origin in Worker CORS.
+- Production admin builds now require a valid HTTPS `NEXT_PUBLIC_API_BASE_URL` for the deployed Worker API.
 - Automated confirmation and programme-update email delivery is not implemented; provider, sender domain and official recipient details need confirmation.
-- Public contact email delivery remains disconnected pending the official email destination and provider.
+- Automated enquiry/community/mentorship email delivery remains unconfigured pending provider, sender-domain and official recipient confirmation. Public enquiry submissions themselves are stored in D1 and appear in the admin inbox.
 - The privacy notice and retention wording require organizational approval. The retention/deletion policy must be agreed and implemented consistently.
 - Full SEO/structured-data review, accessibility audit, security review, backups/restore test and deployment smoke tests remain outstanding.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
+
 
 ## Environment and deployment setup
 
