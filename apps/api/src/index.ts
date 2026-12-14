@@ -13,6 +13,7 @@ import { handleMentorshipRoute } from "./features/mentorship/route";
 import { handleMentorshipSessionRoute } from "./features/mentorship/session-route";
 
 function allowedOrigins(env:Env){return env.ALLOWED_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
+function adminOrigins(env:Env){return env.ADMIN_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
 function corsHeaders(request:Request,env:Env){
  const origin=request.headers.get("Origin")??"";
  const headers:Record<string,string>={"vary":"Origin","access-control-allow-methods":"GET,POST,PUT,PATCH,DELETE,OPTIONS","access-control-allow-headers":"content-type,authorization,x-admin-bootstrap-token","access-control-max-age":"86400"};
@@ -33,7 +34,9 @@ async function readiness(env:Env){
   (async()=>{try{const owner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' AND status='active' AND password_hash IS NOT NULL LIMIT 1").first();return Boolean(owner);}catch{return false;}})(),
   (async()=>{try{await env.MEDIA.list({limit:1});return true;}catch{return false;}})()
  ]);
- const checks={database,ownerConfigured,mediaBucket,r2SigningConfigured,rateLimitSecretConfigured,bootstrapConfigured:bootstrapConfigured||ownerConfigured,apiCorsConfigured};
+ const adminOriginList=adminOrigins(env);
+ const adminOriginsConfigured=adminOriginList.length>0&&adminOriginList.every(origin=>origins.includes(origin)&&origin.startsWith("https://")&&!origin.includes("your-domain.org"));
+ const checks={database,ownerConfigured,mediaBucket,r2SigningConfigured,rateLimitSecretConfigured,bootstrapConfigured:bootstrapConfigured||ownerConfigured,apiCorsConfigured,adminOriginsConfigured};
  return {ok:Object.values(checks).every(Boolean),checks};
 }
 export default {async fetch(request:Request,env:Env):Promise<Response>{
@@ -42,7 +45,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  try{
   if(request.method!=="GET"&&request.method!=="HEAD"&&(path.startsWith("/api/v1/admin/")||path.startsWith("/api/v1/auth/"))){
    const origin=request.headers.get("Origin")??"";
-   if(!origin||!allowedOrigins(env).includes(origin))return fail("Request origin is not allowed",403);
+   if(!origin||!adminOrigins(env).includes(origin))return fail("Request origin is not allowed",403);
   }
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"get-connected-api"},200,cors);
   if(path==="/api/ready"&&request.method==="GET"){
