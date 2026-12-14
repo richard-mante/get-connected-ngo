@@ -1,97 +1,91 @@
 # Get Connected — launch scope and completion checklist
 
-This document records the current public-site scope and the retained staff CMS/API. The public website is currently maintained directly in Astro and is not connected to the CMS/API. The admin CMS remains available in source for possible future integration.
+This document describes the current hybrid platform: a statically generated Astro public website, a Cloudflare Worker API, and a protected Next.js staff workspace. The public site is intentionally static for performance, while selected public experiences use the API for published content and form submissions.
 
 ## Product boundary
 
-**Current public website:** home, founder-led About, static Programs focus areas, static past Events archive, Get Involved, Contact, Privacy, and 404. **Retained admin/backend:** CMS, media library, organization settings, API, and enquiry inbox source; these are not currently connected to the public website.
+**Public website:** authored organizational pages and programme focus areas, published CMS programmes and stories, upcoming events, opportunity listings, mentorship information and applications, community registration, contact, privacy, and participation pages.
 
-**Explicitly excluded from this release:** sponsorships of every kind (sponsor packages, sponsor tiers, sponsor applications, sponsor logos/sections, sponsor CRM or dashboards); online donations/fundraising and payment processing; e-commerce; ticketing; public member accounts/portals; mobile app; advanced volunteer CRM; newsletter automation; multi-tenant features; advanced analytics; AI content generation.
+**Staff platform:** protected CMS, programme/story/event publishing, media library, organization settings, enquiries, community registrations, mentorship applications/requests, and mentorship-session registrations.
 
-Sponsorships must not appear in navigation, public page content, admin modules, data models, or launch acceptance criteria. Do not add sponsorship functionality unless the organization requests it later. Donations are also out of scope unless separately confirmed.
+**Explicitly excluded from this release:** sponsorship packages, sponsor tiers/applications/logos/CRM; online donations, fundraising and payment processing; e-commerce; ticketing/payments; public member accounts or portals; mobile app; advanced volunteer CRM; newsletter automation; multi-tenant features; advanced analytics; AI content generation.
 
-## 1. Public website
+Sponsorships and donations must not be introduced unless the organization explicitly requests them.
 
-### Required pages
-- Home: approved introduction, mission/vision summary, approved featured programs, latest stories, upcoming events, participation/contact calls to action.
-- About: approved background, mission, vision, values, and organizational approach.
-- Programs index with authored focus areas; no CMS detail routes.
-- Stories/news are currently removed from public navigation and routes.
-- Events index with a static past-event archive and an upcoming-events empty state; no CMS detail routes.
-- Team page only when approved names, roles, and photographs are supplied.
-- Get involved page explaining verified participation opportunities, including volunteering where available.
-- Contact page with approved phone/social details and a form prepared for email integration; the form does not submit until the official email is configured.
-- Privacy notice and any required accessibility/legal information.
-- Custom 404 and useful empty, loading, and error states.
+## 1. Public website and content delivery
 
-Do not fabricate organizational history, staff, programs, locations, outcomes, statistics, testimonials, partners, or contact information. Use clearly marked placeholders until approved content is provided.
-
-### Public experience
-- Responsive mobile/tablet/desktop layouts.
-- Accessible semantic structure, keyboard operation, visible focus, labels, contrast, and reduced-motion support.
-- Performance-conscious images, fonts, and animation.
-- Page titles/descriptions, canonical URLs, Open Graph metadata, sitemap, robots.txt, and appropriate structured data.
-- Search only if the published content volume justifies it for launch; otherwise defer rather than shipping a nonfunctional search box.
+- Astro generates the public website as static files. The public pages remain fast and can be served independently of a running web server.
+- Authored pages and the six curated programme focus areas are included in the website source.
+- Published CMS programme and story routes are discovered during the website build. New or changed CMS programme/story content therefore appears publicly after a successful website rebuild and deployment.
+- The sitemap is generated as part of the static build and includes the authored routes plus published CMS programme/story routes available to the build.
+- The Events page fetches published upcoming events from the Worker API in the visitor's browser. Past-event archive items remain authored in the website.
+- Opportunities, mentorship, community registration, and other API-backed public experiences require the Worker API to be deployed and reachable. Their failure states must be honest and must not claim a submission succeeded when it did not.
+- The website build should receive `PUBLIC_API_BASE_URL` so it can discover published CMS programme/story routes and produce an up-to-date sitemap. If the API is unavailable during build, fallback behavior may omit CMS routes; this must be treated as a deployment warning and verified before release.
+- Keep the public website usable when no optional CMS content exists. Never fabricate organizational history, staff, programs, locations, outcomes, statistics, testimonials, partners, or contact information.
 
 ## 2. CMS content types
 
-The staff CMS should manage:
+Staff CMS workflows cover:
+- Pages and structured content.
+- Programs (title, slug, summary, body, metadata, publication state).
+- Stories/news (title, slug, summary, body, publication state and publication date).
+- Events (title, slug, summary, body, start/end date and timezone, location/online details, optional external registration URL, publication state).
+- Media (upload, metadata, alt text, caption, visibility, preview, reuse and reference-aware deletion).
+- Organization settings and enquiry management.
+- Community registrations and mentorship applications, requests, programmes, sessions and session registrations.
 
-- Pages (structured page content; no arbitrary unsafe HTML).
-- Programs (title, slug, summary, full content, objectives/activities where approved, cover media, status, dates if relevant).
-- Stories/news (title, slug, summary, rich content, cover media, author/byline if approved, publication date, status).
-- Events (title, slug, summary, content, start/end date and timezone, location or online details, media, optional external registration/enquiry URL, status).
-- Team members (optional module; name, approved role/biography/photo, display order, publication state).
-- Media (upload, metadata, alt text, caption, visibility, preview, reuse, reference-aware deletion).
-- Enquiries and volunteer-interest submissions.
-- Organization settings (approved logo/name, contact channels, address if public, social links, footer text, default SEO metadata, optional announcement).
+Published content must be validated and safely rendered. Public pages must not render arbitrary unsafe HTML from CMS content.
 
-Every content type needs appropriate create/edit/preview/publish/unpublish/archive behavior, validation, empty/loading/error states, and a clear slug strategy. Avoid creating an elaborate workflow or permission matrix for the first release.
+## 3. Public participation and submissions
 
-## 3. Public participation and inboxes
-
-### General enquiries
-- Contact form fields include name, email, subject, message, optional phone, privacy notice, and consent. The current form does not call the API or transmit/store submissions.
-- Client-side validation and an honest disconnected-state message. Server validation, honeypot, D1 rate limiting, and API submission are only applicable if the public form is reconnected to the retained API.
-- No public contact submissions are currently stored in D1. The protected API/admin inbox remains in source for future use.
-- Admin inbox: search/filter, newest first, pagination, detail view, status, internal note, optional assignee, received timestamp, and reply handoff.
-- Statuses: new, in progress, responded, archived.
-- Automatic email notifications are not included. Staff use the mailto reply handoff from the inbox; the platform does not send emails.
-- Never log full message bodies or personal contact details.
-
-### Volunteer interest
-The public Get Involved page currently links visitors to Contact. A volunteer-interest intake is not exposed until Get Connected confirms recruitment and chooses an email/API submission method.
+- Community registration collects the details and interests needed to share relevant programme/community updates, with explicit consent and privacy notice.
+- Mentorship mentor applications and mentee requests collect relevant background, focus areas and consent.
+- Published mentorship sessions can accept registrations while registration is open. Duplicate registrations and excessive attempts are rejected.
+- Opportunities and upcoming events are published through the API. External registration links must be validated before rendering.
+- General contact email delivery remains unconfigured until the organization confirms its official destination and provider. Do not claim that an email was sent when delivery is not configured.
+- Automated confirmation and programme-update emails remain pending provider selection and end-to-end configuration. The API currently reports when confirmation email delivery is not configured.
+- Public form endpoints require server-side validation, honeypot handling, rate limiting, and optional Cloudflare Turnstile verification when configured.
+- Staff-only registration and enquiry records must remain behind server-side Cloudflare Access JWT validation. Never expose personal registration details through public content endpoints.
 
 ## 4. Authentication, privacy, and operations
-- Admin protected by Cloudflare Access; configure authorized staff identities in Access policies and enforce server-side JWT validation on every protected API route.
-- Keep personal enquiry/volunteer data private; least-privilege access.
-- Validate uploads by size/type, generate opaque object keys, and keep private media private.
-- Configure CORS to exact approved origins.
-- Configure secrets/variables outside source control.
-- D1 migrations applied in order; backups and restore procedure documented and tested.
-- Retention/deletion policy for enquiry and volunteer submissions approved by the organization.
-- Error logging/monitoring without sensitive payloads.
-- Basic security and dependency review before launch.
+
+- Protect the admin application and all admin API routes with Cloudflare Access; validate JWTs server-side on every protected route.
+- Restrict CORS to exact approved origins.
+- Keep API secrets outside source control. R2 signing credentials must be Worker secrets, not Wrangler vars.
+- Validate uploads by size/type, use opaque object keys, and enforce intended public/private visibility.
+- Apply D1 migrations in order. Document and test backups and restoration before launch.
+- Obtain organizational approval for the privacy notice, consent language, and data-retention/deletion policy.
+- Log operational errors without full message bodies, credentials, or unnecessary personal information.
+- Review dependencies, security controls, accessibility, and production configuration before launch.
 
 ## 5. Launch acceptance tests
-1. Staff can authenticate and access the admin CMS; unauthenticated users cannot access protected data.
-2. Admin CMS records can be created and managed, but they do not currently appear on the public website.
-3. The public Events archive displays the three supplied past-event posters and accurate dates.
-4. Staff can upload media, add alt text/caption, choose visibility, reuse it, and delete only when safe.
-5. The contact form clearly states that it is not connected until an official email is confirmed; it must not claim a message was sent.
-6. Get Involved routes to the Contact page; no volunteer form is active.
-7. Public forms reject invalid/spam submissions and are rate limited.
-8. SEO metadata, sitemap, robots, responsive layouts, keyboard accessibility, reduced motion, 404, and error states are checked.
-9. CI install/check/lint/build succeeds; deployed Cloudflare smoke tests pass.
-10. Approved official content, images, contact details, privacy notice, domain, and staff access list are in place.
+
+1. Staff can authenticate through Cloudflare Access; unauthenticated users cannot read or mutate protected records.
+2. Staff can create, edit, preview, publish and unpublish supported CMS content.
+3. Published CMS programmes and stories appear after the website is rebuilt and deployed; the sitemap contains the published routes.
+4. Upcoming published events appear on the public Events page; past-event archive items remain visible.
+5. Opportunity listings and public mentorship/community flows work against the deployed API and show useful empty/error states.
+6. Public registration endpoints reject invalid, duplicate and spam submissions and enforce rate limits.
+7. Admin users can review and manage community, mentorship and session registrations without exposing them publicly.
+8. Media upload, metadata completion, public/private preview and reference-aware deletion work against the configured R2 bucket.
+9. Contact and automated email flows accurately communicate their configured/not-configured status.
+10. SEO metadata, sitemap, robots, responsive layouts, keyboard accessibility, reduced motion, 404 and error states are checked.
+11. CI install, checks, lint and builds complete successfully; deployed Cloudflare smoke tests pass.
+12. Approved organizational content, images, contact details, privacy notice, domain and staff access list are in place.
 
 ## 6. Delivery order
-1. Polish and verify the public Astro pages, local image paths, responsive layouts, and SEO.
-2. Keep the admin CMS/API available but separate from the public website until integration is explicitly requested.
-3. Maintain static Programs focus areas and the static Events archive using approved content.
-4. Confirm official contact email, domain, and approved organizational content.
-5. Connect the contact form to the confirmed email destination; consider volunteer intake only after recruitment is confirmed.
-6. Finish SEO, accessibility, security, backup, deployment, and end-to-end validation.
 
-## Organization inputs required before launch
-Get Connected must confirm the official contact email and domain, approve privacy/retention wording, and review the authored focus areas and event archive. Founder name, biography, portrait, citation, and event posters have been supplied.
+1. Complete and verify public website and CMS/API integration, including build-time CMS route discovery.
+2. Complete API-backed opportunity, community and mentorship flows end to end.
+3. Verify admin authentication, CMS workflows, registrations, media and D1 migrations.
+4. Confirm official contact email and choose an email delivery provider before implementing automated delivery.
+5. Obtain approval for organizational content, privacy/consent wording and retention policy.
+6. Complete SEO, accessibility, security, backup/restore, CI and deployment verification.
+
+## Organization inputs still required
+
+- Official contact email and domain confirmation.
+- Approved privacy notice, consent wording and data-retention/deletion policy.
+- Email provider and sender-domain configuration for automated confirmations and updates.
+- Final approval of programme descriptions, event details, contact information and any optional team profiles.
+- Cloudflare account resources, Access policies and production secrets/configuration.
