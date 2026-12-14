@@ -1197,3 +1197,15 @@ h1, h2, h3 { text-wrap: balance; }
   object-fit: initial;
   object-position: center;
 }
+
+
+@media (max-width: 380px) {
+  .gc-editorial .origin-hero-actions {
+    flex-wrap: wrap;
+  }
+  .gc-editorial .origin-hero-actions .origin-pill-button,
+  .gc-editorial .origin-hero-actions .origin-plain-link {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+}
