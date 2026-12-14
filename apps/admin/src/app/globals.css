@@ -2023,3 +2023,21 @@ button:disabled {
   .pwa-ios-hint { display: none; }
   .pwa-install-button { padding-inline: .7rem; }
 }
+
+
+.auth-page{min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--surface,#f4f7f9)}
+.auth-card{width:min(100%,440px);display:grid;gap:16px;padding:clamp(24px,5vw,40px);background:#fff;border:1px solid #e5ebef;border-radius:20px;box-shadow:0 18px 60px rgba(6,47,80,.08)}
+.auth-card>img{width:168px;height:auto;margin-bottom:8px}
+.auth-card>small{font-size:11px;letter-spacing:.12em;font-weight:700;color:#527084}
+.auth-card h1{margin:0;font-size:clamp(26px,5vw,34px);line-height:1.15;color:#062f50}
+.auth-card>p{margin:0;color:#5c6f7b;line-height:1.6}
+.auth-card form{display:grid;gap:16px;margin-top:8px}
+.auth-card .field-label{display:grid;gap:8px}
+.auth-card input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cbd6de;border-radius:10px;background:#fff;color:#142d3d}
+.auth-card button{min-height:48px;border:0;border-radius:10px;padding:12px 18px;background:#062f50;color:#fff;font-weight:700;cursor:pointer}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+.auth-card>small:last-child{color:#6c7d87;line-height:1.5}
+.admin-topbar-actions{display:flex;align-items:center;gap:14px}
+.admin-topbar-actions>span{font-size:12px;color:#607482}
+.admin-topbar-actions>button{border:1px solid #d5dfe5;border-radius:8px;background:#fff;color:#244458;padding:8px 12px;font-weight:600;cursor:pointer}
+@media(max-width:600px){.auth-page{padding:16px}.auth-card{border-radius:16px}.admin-topbar-actions>span{display:none}}

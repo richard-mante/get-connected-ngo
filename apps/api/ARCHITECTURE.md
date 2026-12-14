@@ -6,7 +6,8 @@ The Worker is the HTTP composition root. Keep the architecture intentionally sma
 src/
   index.ts                 Worker entry, middleware and feature dispatch
   core/
-    access.ts              Cloudflare Access JWT verification and allowlist
+    access.ts              D1-backed application session and role authorization
+    password.ts            PBKDF2 password hashing, token digests and HMAC helpers
     env.ts                 Cloudflare binding contract
     http.ts                HTTP response helpers
   features/
@@ -45,8 +46,8 @@ Keep it pragmatic: add a layer only when it has a clear responsibility. Avoid co
 - `packages/database`: Drizzle schema and D1 migrations
 
 ## Runtime and security
-The API uses Cloudflare Access JWT verification for CMS routes. D1 is the source of content metadata and R2 stores file bytes. Public routes expose only published content and explicitly public media. Admin endpoints must remain behind Access and the allowlist.
-- Community registration is separate from general enquiries. It normalizes email addresses, records consent, rate-limits public submissions, supports optional Turnstile, and exposes personal records only through Access-protected admin routes.
+The API uses email/password authentication with PBKDF2-SHA-256 password hashes and opaque D1-backed sessions. Session cookies are Secure, HttpOnly and SameSite=None; protected mutations enforce a dedicated admin Origin allowlist, and protected-route CORS is restricted to those admin origins. D1 is the source of staff identities, roles, sessions and content metadata; R2 stores file bytes. Public routes expose only published content and explicitly public media. Every admin endpoint must validate the current D1 session and staff role.
+- Community registration is separate from general enquiries. It normalizes email addresses, records consent, rate-limits public submissions, supports optional Turnstile, and exposes personal records only through session-protected admin routes.
 - Mentorship intake stores mentor applications and mentee requests separately from general enquiries. Public submissions are rate-limited and personal records are only available through Access-protected admin routes.
 - Mentorship session registration is accepted only for published event content explicitly categorized as a mentorship session. Session attendees are managed through protected admin routes. Event start and end times are stored as timezone-explicit UTC timestamps; the CMS labels entry as Ghana time (GMT), and the public site displays times in Africa/Accra.
 

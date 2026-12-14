@@ -4,17 +4,15 @@
   "main": "src/index.ts",
   "compatibility_date": "2025-02-14",
 
-  // Wrangler vars are plaintext. Keep actual credentials out of Git.
-  // R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and RATE_LIMIT_SECRET must be configured as Worker secrets.
-  // Set ADMIN_BOOTSTRAP_EMAILS to a comma-separated list of trusted initial owner emails.
+  // Keep all credentials in Worker secrets, never in this file.
+  // ADMIN_BOOTSTRAP_EMAILS is the comma-separated allowlist for the initial owner.
   "vars": {
     "APP_ENV": "production",
-    "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
-    "ACCESS_AUD": "REPLACE_WITH_CLOUDFLARE_ACCESS_APPLICATION_AUD",
-    "ALLOWED_ORIGINS": "https://admin.your-domain.org,https://your-domain.org,http://localhost:3000",
+    "ALLOWED_ORIGINS": "https://admin.your-domain.org,https://your-domain.org",
+    "ADMIN_ORIGINS": "https://admin.your-domain.org",
     "ADMIN_BOOTSTRAP_EMAILS": "",
     "R2_ACCOUNT_ID": "0f3ad96805d288741f757442f944db05",
-    "R2_BUCKET_NAME": "get-connected-media",
+    "R2_BUCKET_NAME": "get-connected-media"
   },
 
   "d1_databases": [

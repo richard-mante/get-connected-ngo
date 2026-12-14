@@ -16,7 +16,7 @@ export function MediaGallery({items,onSelect,publicOnly=false}:Props){
  const [loading,setLoading]=useState(!items);const [error,setError]=useState("");const [uploadError,setUploadError]=useState("");const [selected,setSelected]=useState<MediaItem|null>(null);const [editAlt,setEditAlt]=useState("");const [editCaption,setEditCaption]=useState("");const [editVisibility,setEditVisibility]=useState<"private"|"public">("private");const [savingMetadata,setSavingMetadata]=useState(false);const [file,setFile]=useState<File|null>(null);const [alt,setAlt]=useState("");const [caption,setCaption]=useState("");const [visibility,setVisibility]=useState<"private"|"public">("private");const [uploading,setUploading]=useState(false);
  const refresh=async()=>{
   setLoading(true);setError("");
-  try{const response=await fetch(`${API_BASE}/api/v1/admin/media`,{credentials:"include"});if(!response.ok)throw new Error(response.status===401?"Sign in through the configured Cloudflare Access admin app to view media.":"Unable to load the media library.");
+  try{const response=await fetch(`${API_BASE}/api/v1/admin/media`,{credentials:"include"});if(!response.ok)throw new Error(response.status===401?"Sign in with your staff email and password to view media.":"Unable to load the media library.");
    const data=await response.json() as {items:MediaItem[]};setLoaded(data.items??[]);
   }catch(e){setError(e instanceof Error?e.message:"Unable to load media.");}finally{setLoading(false);}
  };

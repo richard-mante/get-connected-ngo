@@ -22,7 +22,7 @@ export default function EnquiriesPage(){
    if(filter!=="all")params.set("status",filter);
    if(search.trim())params.set("q",search.trim());
    const response=await fetch(api+"/api/v1/admin/enquiries?"+params.toString(),{credentials:"include"});
-   if(!response.ok)throw new Error("Unable to load enquiries. Check that you are signed in through Cloudflare Access.");
+   if(!response.ok)throw new Error("Unable to load enquiries. Sign in with your staff email and password.");
    const data=await response.json() as {items:Enquiry[]};
    const next=data.items??[];setItems(next.slice(0,50));setHasMore(next.length>50);
   }catch(e){setError(e instanceof Error?e.message:"Unable to load enquiries");}
