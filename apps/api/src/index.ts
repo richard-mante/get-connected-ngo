@@ -1,7 +1,7 @@
 import { requireAdmin } from "./core/access";
 import { handleStaffRoute } from "./features/staff/route";
 import type { Env } from "./core/env";
-import { json, error } from "./core/http";
+import { json, error, securityHeaders } from "./core/http";
 import { handleContentRoute } from "./features/content/route";
 import { handleMediaRoute } from "./features/media/route";
 import { handleEnquiryRoute } from "./features/enquiries/route";
@@ -41,7 +41,7 @@ async function readiness(env:Env){
 }
 export default {async fetch(request:Request,env:Env):Promise<Response>{
  const url=new URL(request.url);const path=url.pathname;const cors=corsHeaders(request,env);const fail=(message:string,status:number)=>error(message,status,cors);
- if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
+ if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{...securityHeaders,...cors}});
  try{
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"get-connected-api"},200,cors);
   if(path==="/api/ready"&&request.method==="GET"){
