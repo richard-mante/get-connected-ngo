@@ -2,7 +2,6 @@ import type {Env} from "../../core/env";
 export type ContentRecord={id:string;type:string;title:string;slug:string;summary:string|null;body:string|null;metadata:Record<string,string>|null;status:string;publishedAt:number|null;createdAt?:number;updatedAt?:number};
 function decode<T>(row:T|null):T|null{if(!row||typeof row!=="object")return row;const value=row as Record<string,unknown>;if(typeof value.metadata==="string"){try{value.metadata=JSON.parse(value.metadata);}catch{value.metadata=null;}}return row;}
 type ContentInput={type:string;title:string;slug:string;summary?:string;body:string;metadata?:Record<string,string>;status:string};
-const managedTypes="'story','program','event'";
 export class ContentRepository{
  constructor(private env:Env){}
  async listPublished(type?:string){
