@@ -23,3 +23,9 @@ export async function verifyPassword(password:string,stored:string):Promise<bool
 }
 export function randomToken(){return toBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
 export async function digestToken(token:string){const digest=await crypto.subtle.digest("SHA-256",encoder.encode(token));return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");}
+
+export async function hmacDigest(value:string,secret:string){
+ const key=await crypto.subtle.importKey("raw",encoder.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const signature=await crypto.subtle.sign("HMAC",key,encoder.encode(value));
+ return Array.from(new Uint8Array(signature),byte=>byte.toString(16).padStart(2,"0")).join("");
+}
