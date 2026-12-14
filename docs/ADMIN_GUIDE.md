@@ -20,7 +20,13 @@ There is no generic page builder or CMS page content type. Do not create website
 
 ## Staff access
 
-The admin hostname is protected by Cloudflare Access. Application access is also checked against active staff records in D1. An owner can add or disable administrator records from **Staff access**. Adding a record does not send an invitation: the person must separately be allowed by the Cloudflare Access application policy. Initial owners are provisioned from the Worker `ADMIN_BOOTSTRAP_EMAILS` variable. Owner records cannot be disabled from the staff screen.
+The admin hostname is protected by Cloudflare Access. Application access is also checked against active staff records in D1. An owner can add, assign roles to, and disable staff records from **Staff access**. Adding a record does not send an invitation: the person must separately be allowed by the Cloudflare Access application policy.
+
+- **Owner:** full access, including staff management.
+- **Administrator:** access to all operational modules, but cannot manage staff accounts.
+- **Content editor:** can create and manage CMS content and media; cannot access enquiries, registrations, opportunities or organization settings, and cannot delete media.
+
+Initial owners are provisioned from the Worker `ADMIN_BOOTSTRAP_EMAILS` variable. Owner records cannot be changed from the staff screen.
 
 ## Creating and publishing content
 
