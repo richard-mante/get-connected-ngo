@@ -131,20 +131,17 @@ const programmes = [
 
 <script>
   const impactSection = document.querySelector("[data-impact-counters]");
-  if (impactSection) {
-    const counters = Array.from(impactSection.querySelectorAll("[data-impact-count]"));
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finishCounters = () => {
-      counters.forEach((counter) => {
-        const target = Number(counter.getAttribute("data-impact-count"));
-        counter.textContent = new Intl.NumberFormat().format(target);
-      });
-    };
+  if (impactSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const counters = Array.from(impactSection.querySelectorAll<HTMLElement>("[data-impact-count]"));
+    let hasAnimated = false;
+
     const animateCounters = () => {
-      if (reducedMotion) { finishCounters(); return; }
+      if (hasAnimated) return;
+      hasAnimated = true;
       const duration = 1250;
+
       counters.forEach((counter) => {
-        const target = Number(counter.getAttribute("data-impact-count"));
+        const target = Number(counter.dataset.impactCount);
         const startedAt = performance.now();
         const tick = (now: number) => {
           const progress = Math.min((now - startedAt) / duration, 1);
@@ -157,15 +154,29 @@ const programmes = [
         requestAnimationFrame(tick);
       });
     };
-    if ("IntersectionObserver" in window && !reducedMotion) {
+
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           animateCounters();
           observer.disconnect();
         }
-      }, { threshold: 0.35 });
+      }, { threshold: 0.01 });
       observer.observe(impactSection);
-    } else { animateCounters(); }
+    } else {
+      // Older-browser fallback: never animate until the impact section is actually visible.
+      const checkVisibility = () => {
+        const bounds = impactSection.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          animateCounters();
+          window.removeEventListener("scroll", checkVisibility);
+          window.removeEventListener("resize", checkVisibility);
+        }
+      };
+      window.addEventListener("scroll", checkVisibility, { passive: true });
+      window.addEventListener("resize", checkVisibility);
+      checkVisibility();
+    }
   }
 </script>
 
