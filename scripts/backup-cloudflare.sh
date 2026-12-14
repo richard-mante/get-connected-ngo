@@ -28,6 +28,7 @@ encrypted="$archive.age"
 cleanup() {
   rm -rf "$work_dir"
   if [[ -f "$archive" ]]; then rm -f "$archive"; fi
+  if [[ -f "$encrypted" ]]; then rm -f "$encrypted"; fi
 }
 trap cleanup EXIT
 
