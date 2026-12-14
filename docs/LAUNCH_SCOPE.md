@@ -44,7 +44,7 @@ The CMS must never edit fixed website copy or page structure. Homepage text, Abo
 - General contact enquiries are stored in D1 and appear in the protected admin inbox. Automated contact email delivery remains unconfigured until the organization confirms its official destination and provider. Do not claim that an email was sent when delivery is not configured.
 - Automated confirmation and programme-update emails remain pending provider selection and end-to-end configuration. The API currently reports when confirmation email delivery is not configured.
 - Public form endpoints require server-side validation, honeypot handling, rate limiting, and optional Cloudflare Turnstile verification when configured.
-- Staff-only registration and enquiry records must remain behind server-side Cloudflare Access JWT validation. Never expose personal registration details through public content endpoints.
+- Staff-only registration and enquiry records must remain behind server-side application session validation and staff-role authorization. Never expose personal registration details through public content endpoints.
 
 ## 4. Authentication, privacy, and operations
 
