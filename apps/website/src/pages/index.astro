@@ -70,11 +70,26 @@ const programmes = [
       </div>
     </section>
 
+    <section class="gc-home-section gc-home-impact" id="our-impact" aria-labelledby="gc-impact-title">
+      <div class="gc-home-rail">
+        <div class="gc-home-impact-heading reveal">
+          <div><p class="gc-home-kicker">Our impact in focus</p><h2 class="gc-home-heading" id="gc-impact-title">Progress worth<br/><em>moving forward.</em></h2></div>
+          <p>Every number represents people, learning experiences and years of commitment to helping young people grow.</p>
+        </div>
+        <div class="gc-home-impact-grid" data-impact-counters>
+          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="200" aria-hidden="true">200</span><span aria-hidden="true">+</span></strong><p>Young people reached</p></article>
+          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="20" aria-hidden="true">20</span><span aria-hidden="true">+</span></strong><p>Virtual learning engagements</p></article>
+          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="6" aria-hidden="true">6</span><span aria-hidden="true">+</span></strong><p>Years of youth empowerment</p></article>
+        </div>
+        <p class="gc-home-impact-note">Figures supplied for publication by the organisation. Please confirm the supporting records before launch.</p>
+      </div>
+    </section>
+
     <section class="gc-home-section gc-home-programs" id="programmes">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Our programme areas</p><h2 class="gc-home-heading">Knowledge for life.<br/><em>Skills for tomorrow.</em></h2></div><a class="gc-home-text-link" href="/programs">Explore programmes <span aria-hidden="true">↗</span></a></div>
         <div class="gc-home-program-grid">
-          {programmes.map((programme) => <a class="gc-home-program-card reveal" href={"/programs/" + programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / {programme.number}</small><strong>{programme.title}</strong><p>{programme.description}</p></div><b aria-hidden="true">↗</b></div></a>)}
+          {programmes.map((programme) => <a class="gc-home-program-card reveal" href={"/programs/" + programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / {programme.number}</small><strong>{programme.title}</strong><p>{programme.description}</p><span class="gc-home-program-learn">Learn more <span aria-hidden="true">↗</span></span></div><b aria-hidden="true">↗</b></div></a>)}
         </div>
       </div>
     </section>
@@ -114,6 +129,47 @@ const programmes = [
       <div class="gc-home-cta-inner reveal"><p class="gc-home-kicker">Be part of the next generation</p><h2>Your future.<br/><em>Your connections.</em></h2><p>Join a growing community of young people, mentors and partners committed to learning, growth and meaningful impact.</p><a class="gc-home-button" href="/get-involved">Get involved <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
+
+<script>
+  const impactSection = document.querySelector("[data-impact-counters]");
+  if (impactSection) {
+    const counters = Array.from(impactSection.querySelectorAll("[data-impact-count]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finishCounters = () => {
+      counters.forEach((counter) => {
+        const target = Number(counter.getAttribute("data-impact-count"));
+        counter.textContent = new Intl.NumberFormat().format(target);
+      });
+    };
+    const animateCounters = () => {
+      if (reducedMotion) { finishCounters(); return; }
+      const duration = 1250;
+      counters.forEach((counter) => {
+        const target = Number(counter.getAttribute("data-impact-count"));
+        const startedAt = performance.now();
+        const tick = (now) => {
+          const progress = Math.min((now - startedAt) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          counter.textContent = new Intl.NumberFormat().format(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+          else counter.textContent = new Intl.NumberFormat().format(target);
+        };
+        counter.textContent = "0";
+        requestAnimationFrame(tick);
+      });
+    };
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          animateCounters();
+          observer.disconnect();
+        }
+      }, { threshold: 0.35 });
+      observer.observe(impactSection);
+    } else { animateCounters(); }
+  }
+</script>
+
   <SiteFooter footerText="Your network is your net worth." />
 </div>
 </BaseLayout>
