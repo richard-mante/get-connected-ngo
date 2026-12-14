@@ -17,7 +17,7 @@ The public contact form is connected to the Worker API. A successful submission 
 - Update: `PATCH /api/v1/admin/enquiries/:id` with status and optional internal note.
 - Delete: `DELETE /api/v1/admin/enquiries/:id` permanently removes the selected enquiry from D1.
 - The admin inbox supports status management, private internal notes, search and reply handoff through the visitor's email application.
-- Admin endpoints require both a valid Cloudflare Access identity and an active D1 staff record.
+- Admin endpoints require a valid application session and an active D1 staff record. Owner, administrator and content-editor permissions are enforced by the Worker.
 
 ## Deployment and privacy
 
