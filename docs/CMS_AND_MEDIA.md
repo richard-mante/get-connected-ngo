@@ -1,51 +1,35 @@
-# CMS editor, public content, and media library
+# CMS editor, content boundaries, and media library
 
-## Rich text and content workflow
-The admin uses Tiptap and stores its document as structured JSON. The Worker validates content fields and JSON before writing to D1. Draft and published states are supported by the API; publishing should happen only after editorial review. The admin content library supports searching, filtering by status, and opening saved stories for editing. The public API returns published content only.
+## CMS content boundary
 
-The Astro public website is a static site and does not use a Cloudflare adapter or call the Worker API. The homepage, founder-led About page, program focus areas, and past-event archive are authored directly in the website. Dynamic CMS story, program, event, and page routes have been removed from the public site. The admin CMS, settings editor, API, and media library remain in the repository for future use, but their published content does not automatically appear on the public website. Do not set `PUBLIC_API_BASE_URL` for the website.
+The CMS is deliberately limited to repeatable, publishable records: **programmes, events, and stories/news**. Opportunities and operational submissions (community registrations, mentorship applications/requests, session registrations and enquiries) use their own dedicated workflows.
 
-Tiptap image nodes are validated server-side: image sources must resolve to the same API origin, match the managed public media route, and reference a media record whose visibility is public. The website uses a controlled renderer that escapes text, allows only a limited set of formatting nodes, and filters links and image sources. This prevents pasted third-party image URLs or private assets from being embedded in public content.
+The CMS does not manage website pages or fixed website copy. The homepage, About page, organizational history, mission, vision, navigation, page layouts, footer and other permanent text are authored in `apps/website/src`. Changes to those areas must be made in the website source and reviewed like normal code. There is no generic page builder or editable homepage-copy settings screen.
+
+The shared content schema and API accept only the supported repeatable content types. Public content is validated and rendered through controlled components; arbitrary unsafe HTML is not rendered.
+
+## Rich text and publishing
+
+The admin uses Tiptap and stores editorial bodies as structured JSON. Draft and published states are supported. Staff should review content before publishing. Public endpoints expose published records only. Image nodes must reference managed public media and include meaningful alt text.
+
+Published programme/story routes are discovered during the Astro website build. New or changed content of those types therefore appears as a static route after a successful website rebuild and deployment. Public event listings use the documented Worker API delivery path.
 
 ## Authentication and authorization
-Admin API routes require a Cloudflare Access JWT in the `Cf-Access-Jwt-Assertion` header. The Worker verifies the JWT signature, issuer, and audience against Access's JWKS. Cloudflare Access application policies determine which staff identities are allowed. Configure Cloudflare Access applications for both the admin app and API; restrict them to the intended staff identities. The API's `ALLOWED_ORIGINS` is an explicit comma-separated CORS allowlist. Never use a wildcard origin with credentialed admin requests.
 
-Configure `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, and `ALLOWED_ORIGINS` in `apps/api/wrangler.jsonc`. Use `apps/api/.env` for local development overrides only. Do not create `.dev.env`, `.dev.vars`, or example environment files. Wrangler loads local variables from `.env`; keep the file ignored by Git. Ensure Cloudflare Access permits CORS preflight requests to reach the Worker.
+Admin API routes require a Cloudflare Access JWT in the `Cf-Access-Jwt-Assertion` header. The Worker verifies the JWT signature, issuer and audience against Access JWKS. Cloudflare Access application policies determine which staff identities are allowed. Configure the API's `ALLOWED_ORIGINS` as an explicit comma-separated CORS allowlist; never use a wildcard origin with credentialed admin requests.
+
+Configure `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ALLOWED_ORIGINS` in `apps/api/wrangler.jsonc`. Use the ignored `apps/api/.env` for local development overrides. Do not commit credentials.
 
 ## Media storage
-Media uploads use a two-step direct-to-R2 flow with S3-compatible Signature Version 4 presigned PUT URLs. The authenticated Worker validates the filename, MIME type, visibility, alt text, and 20 MB size limit, then signs a URL for one server-generated opaque object key and the exact `Content-Type`. The browser uploads the bytes directly to R2; it never receives the S3 access key or secret. A separate authenticated completion request verifies the uploaded object exists in R2, checks its size and content type, and writes metadata to D1. The Worker supports JPEG, PNG, WebP, GIF, MP4, WebM, and PDF. Public assets must be explicitly marked public; private assets are delivered through an authenticated Worker route. Public image uploads require alt text. Public media responses use a short cache lifetime so visibility changes and removals propagate quickly.
 
-The media library supports listing, presigned upload, editing alt text/captions/visibility, and deleting assets. Deletion is blocked when a content body references the asset. Tiptap's media picker inserts public media URLs into public content. Private media remains available only to authorized admins. R2 object keys are generated by the Worker and checked against the signed media ID during completion; arbitrary keys are never accepted from the browser. Presigned URLs are bearer tokens and expire after 5 minutes; they can be reused until expiry, so do not share them.
+Media uploads use a two-step direct-to-R2 flow with S3-compatible Signature Version 4 presigned PUT URLs. The authenticated Worker validates filename, MIME type, visibility, alt text and the 20 MB size limit, then signs a URL for a server-generated opaque object key and exact `Content-Type`. The browser uploads directly to R2; it never receives the S3 access key or secret. A separate authenticated completion request verifies the object and writes metadata to D1.
 
-### R2 bucket CORS for browser uploads
+Public assets must be explicitly marked public; private assets are delivered through an authenticated Worker route. Public image uploads require alt text. The media library supports listing, upload, editing alt text/captions/visibility, preview and deletion. Deletion is blocked when a content body references the asset. Presigned URLs are bearer tokens and expire after five minutes; do not share them.
 
-Presigned URL authentication does not bypass browser CORS. In the Cloudflare dashboard, configure the `get-connected-media` bucket with a CORS rule similar to the following, replacing origins with the exact admin domain(s) and local origin used by the project:
+### R2 bucket CORS
 
-```json
-[
-  {
-    "AllowedOrigins": ["https://admin.your-domain.org", "http://localhost:3000"],
-    "AllowedMethods": ["PUT"],
-    "AllowedHeaders": ["Content-Type"],
-    "ExposeHeaders": ["ETag"],
-    "MaxAgeSeconds": 3600
-  }
-]
-```
+Configure the R2 bucket CORS policy to allow the exact admin and local development origins, `PUT`, and the `Content-Type` request header. The signed `Content-Type` must exactly match the browser request.
 
-The signed `Content-Type` must exactly match the header sent by the browser. Keep the presigned URL private and use it only for the file being uploaded.
+## Database migrations and validation
 
-## Database migrations
-The Wrangler D1 binding points at `../../packages/database/drizzle`. Apply migrations from the repository root:
-
-```bash
-pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --local --config wrangler.jsonc
-pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote --config wrangler.jsonc
-```
-
-Apply all numbered migrations in order, from `0000_initial.sql` through `0006_enquiry_rate_limits.sql` (including the media visibility, enquiries, settings, content metadata, and rate-limit migrations). Use `--local` for local development and `--remote` for the configured Cloudflare database. The Drizzle schema reflects the final table structure.
-
-Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Wrangler Worker secrets using `pnpm exec wrangler secret put R2_ACCESS_KEY_ID` and `pnpm exec wrangler secret put R2_SECRET_ACCESS_KEY` from `apps/api`. Keep non-secret configuration in `wrangler.jsonc` and local development credentials in the ignored `apps/api/.env`. Never commit credential values; rotate any key that was previously committed.
-
-## Public contact form and CMS content\nThe contact page and homepage enquiry form POST to the public enquiry endpoint. The protected Contact inbox lists messages, supports status and internal-note updates, search/filter, and paginated browsing; replies are handed off to the staff member's email client. The homepage CMS editor stores editable section text and public media IDs in the organization settings table. It does not create new pages or change the site structure.\n\n## Validation status
-A CI workflow is configured for pushes and pull requests to `main`. Its first runs failed before executing steps because GitHub did not assign a runner; no install, type-check, or build result is available. Cloudflare Access, D1, R2, and domain configuration also require environment-specific setup before end-to-end testing.
+Apply numbered D1 migrations in order using Wrangler from the repository root. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never as committed vars. CI/build execution and live Cloudflare resources must be verified before launch; do not treat an unassigned GitHub Actions runner as a successful test.
