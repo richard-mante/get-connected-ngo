@@ -1,7 +1,7 @@
 import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 import {requireAdmin,readSessionCookie,sessionCookie,SESSION_SECONDS} from "../../core/access";
-import {digestToken,hashPassword,hmacDigest,randomToken,verifyPassword} from "../../core/password";
+import {digestToken,hashPassword,hmacDigest,randomToken,verifyPassword,DUMMY_PASSWORD_HASH} from "../../core/password";
 const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validPassword=(value:string)=>value.length>=12&&value.length<=128;
 const bootstrapEmails=(env:Env)=>new Set((env.ADMIN_BOOTSTRAP_EMAILS??"").split(",").map(value=>value.trim().toLowerCase()).filter(validEmail));
@@ -32,7 +32,8 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const attempt=await env.DB.prepare("SELECT attempts FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).first<{attempts:number}>();
   if(!attempt||attempt.attempts>8)return fail("Too many sign-in attempts. Try again in 15 minutes.",429);
   const staff=await env.DB.prepare("SELECT email,password_hash FROM staff_users WHERE email=? AND status='active' LIMIT 1").bind(email).first<{email:string;password_hash:string|null}>();
-  if(!staff?.password_hash||!await verifyPassword(password,staff.password_hash))return fail("Invalid email or password",401);
+  const passwordValid=await verifyPassword(password,staff?.password_hash??DUMMY_PASSWORD_HASH);
+  if(!staff||!staff.password_hash||!passwordValid)return fail("Invalid email or password",401);
   await env.DB.prepare("DELETE FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).run();
   return createSession(email,env,cors);
  }
