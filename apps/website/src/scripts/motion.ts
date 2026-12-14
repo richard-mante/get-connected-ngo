@@ -35,6 +35,7 @@ document.addEventListener("click", (event) => {
 
 
 function closeMenu() {
+  closeDropdowns();
   const wasOpen = menu?.getAttribute("aria-expanded") === "true";
   menu?.setAttribute("aria-expanded", "false");
   menu?.setAttribute("aria-label", "Open menu");
