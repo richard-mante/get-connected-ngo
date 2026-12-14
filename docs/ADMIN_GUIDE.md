@@ -33,7 +33,7 @@ Use **Media gallery** to upload approved assets, update alt text and captions, s
 
 ## Organization settings and privacy
 
-Organization settings are for operational details such as approved contact information and social links. They are not a way to edit the website's fixed page copy. Confirm official values with the organization before changing them.
+Organization settings contain operational controls only, currently the volunteer-interest submissions toggle. They do not expose organization name, contact copy, footer text, SEO wording, or other public website text. Fixed public information is maintained in the website source.
 
 Review the approved privacy notice, consent language and retention/deletion policy before handling personal submissions. Staff-only records must remain in the protected admin workspace. Do not expose personal registration details in public content.
 
