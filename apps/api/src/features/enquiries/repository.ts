@@ -24,4 +24,7 @@ export class EnquiryRepository {
     return this.env.DB.prepare("UPDATE enquiries SET status=?,internal_note=?,updated_at=? WHERE id=?")
       .bind(status,note,now,id).run();
   }
+  async delete(id:string) {
+    return this.env.DB.prepare("DELETE FROM enquiries WHERE id=?").bind(id).run();
+  }
 }
