@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteIcon from "../components/SiteIcon.astro";
-import { ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
 const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");
 type PublicItem = { id: string; type: string; title: string; slug: string; summary: string | null; metadata: Record<string, string> | null; publishedAt: number | null };
@@ -32,9 +32,8 @@ const programmes = [
   <SiteHeader overlay />
   <main>
     <section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
-      <div class="gc-home-hero-media"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90" alt="A diverse group of young people coming together in community" fetchpriority="high" /></div>
       <div class="gc-home-hero-inner">
-        <p class="gc-home-eyebrow">A youth-driven development initiative</p>
+        <p class="gc-home-eyebrow"><span aria-hidden="true"></span> A youth-driven development initiative</p>
         <h1 id="gc-home-title">From Ghana<br/><em>to the world.</em></h1>
         <p class="gc-home-hero-copy">We connect classroom learning with real-world skills, mentorship and opportunities for young people.</p>
         <div class="gc-home-actions">
@@ -42,7 +41,8 @@ const programmes = [
           <a class="gc-home-button gc-home-button-light" href="/about">Our story <SiteIcon icon={ArrowRight02Icon} size={16} /></a>
         </div>
       </div>
-      <div class="gc-home-hero-bottom"><span>Raising the next generation of leaders, innovators and change-makers.</span><a href="#our-purpose">Discover our purpose </a></div>
+      <div class="gc-home-hero-media"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90" alt="A diverse group of young people coming together in community" fetchpriority="high" /><span class="gc-home-hero-image-note">Learning <i></i> Mentorship <i></i> Opportunity</span></div>
+      <div class="gc-home-hero-bottom"><span>Raising the next generation of leaders, innovators and change-makers.</span><a href="#our-purpose">Discover our purpose <SiteIcon icon={ArrowDown01Icon} size={16} /></a></div>
     </section>
 
     <div class="gc-home-ribbon" aria-label="Get Connected Global motto"><strong>Your network is your net worth.</strong></div>
