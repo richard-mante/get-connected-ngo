@@ -81,6 +81,8 @@ body { color: var(--gc-ink); background: #fff; }
   color: #fff;
 }
 
+.gc-redesign { --home-blue: var(--gc-blue); --home-deep: var(--gc-blue-dark); --home-ink: var(--gc-ink); --home-paper: #f4f7f6; --home-gutter: var(--gc-gutter); }
+
 /* Homepage hero: editorial split layout with a clear message and a real image. */
 .gc-editorial.gc-redesign .gc-home-hero {
   display: grid;
