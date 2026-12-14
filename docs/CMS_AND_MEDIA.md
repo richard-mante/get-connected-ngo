@@ -4,7 +4,7 @@
 
 The CMS is deliberately limited to repeatable, publishable records: **programmes, events, and stories/news**. Opportunities and operational submissions (community registrations, mentorship applications/requests, session registrations and enquiries) use their own dedicated workflows.
 
-The CMS does not manage website pages or fixed website copy. The homepage, About page, organizational history, mission, vision, navigation, page layouts, footer and other permanent text are authored in `apps/website/src`. Changes to those areas must be made in the website source and reviewed like normal code. There is no generic page builder or editable homepage-copy settings screen.
+The CMS does not manage website pages or fixed website copy. The homepage, About page, organizational history, mission, vision, navigation, page layouts, footer and other permanent text are authored in `apps/website/src`. Changes to those areas must be made in the website source and reviewed like normal code. There is no generic page builder or editable homepage-copy settings screen. The organization settings API and admin screen are restricted to operational controls (currently the volunteer-interest submissions toggle); organization name, contact copy, footer wording, SEO text and other public-facing text are not editable there.
 
 The shared content schema and API accept only the supported repeatable content types. Public content is validated and rendered through controlled components; arbitrary unsafe HTML is not rendered.
 
