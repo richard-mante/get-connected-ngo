@@ -49,7 +49,7 @@ pnpm --filter @get-connected/admin dev
 pnpm --filter @get-connected/api dev
 ```
 
-Validate and build the workspace:
+Production builds require `NEXT_PUBLIC_API_BASE_URL` for the admin app and `PUBLIC_API_BASE_URL` for the website. Both must be absolute HTTPS URLs; production builds fail early if either is missing or points to localhost.\n\nValidate and build the workspace:
 
 ```bash
 pnpm check
