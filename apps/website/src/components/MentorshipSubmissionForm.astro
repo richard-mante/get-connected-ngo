@@ -22,7 +22,7 @@ const focusAreas=[["career-guidance","Career guidance"],["entrepreneurship","Ent
     <label class="gc-mentorship-consent"><input type="checkbox" name="consent" required/><span>I agree that GET CONNECTED GLOBAL may use these details to review my {isMentor?"mentor application":"mentorship request"} and contact me about relevant mentorship activities. I have read the <a href="/privacy">privacy notice</a>.</span></label>
     <label class="gc-mentorship-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"/></label>
     {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
-    <button type="submit" class="gc-home-button">{isMentor?"Submit mentor application":"Request mentorship"}</button>
+    <button type="submit" class="gc-home-button">{isMentor?"Submit mentor application":"Request mentorship"} <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
     <p class="gc-mentorship-feedback" role="status" aria-live="polite"></p>
     <p class="gc-mentorship-note">Submitting this form is an expression of interest. It does not guarantee mentor acceptance, assignment or matching.</p>
   </form>
