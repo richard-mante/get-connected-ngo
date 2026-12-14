@@ -8,6 +8,31 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const header = document.querySelector<HTMLElement>("[data-header]");
 const menu = document.querySelector<HTMLButtonElement>("[data-menu]");
 const nav = document.querySelector<HTMLElement>("[data-nav]");
+const dropdownGroups = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-group]"));
+function closeDropdowns(except?: HTMLElement) {
+  dropdownGroups.forEach((group) => {
+    if (group === except) return;
+    group.classList.remove("is-open");
+    group.querySelector<HTMLButtonElement>("[data-dropdown-toggle]")?.setAttribute("aria-expanded", "false");
+  });
+}
+dropdownGroups.forEach((group) => {
+  const toggle = group.querySelector<HTMLButtonElement>("[data-dropdown-toggle]");
+  toggle?.addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    closeDropdowns(group);
+    group.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  group.querySelectorAll<HTMLAnchorElement>("[data-dropdown-menu] a").forEach((link) => {
+    link.addEventListener("click", () => closeDropdowns());
+  });
+});
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element) || !event.target.closest("[data-nav-group]")) closeDropdowns();
+});
+
 
 function closeMenu() {
   const wasOpen = menu?.getAttribute("aria-expanded") === "true";
@@ -52,6 +77,12 @@ nav?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => link.addEventLis
 }));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    const openGroup = dropdownGroups.find((group) => group.classList.contains("is-open"));
+    if (openGroup) {
+      closeDropdowns();
+      openGroup.querySelector<HTMLButtonElement>("[data-dropdown-toggle]")?.focus();
+      return;
+    }
     closeMenu();
     return;
   }
