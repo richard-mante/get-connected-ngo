@@ -1,6 +1,6 @@
 "use client";
 
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useState,type FormEvent} from "react";
 
 const API=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type StaffUser={email:string;role:"owner"|"admin";status:"active"|"disabled";createdAt:number;updatedAt:number};
@@ -26,7 +26,7 @@ export default function StaffAccessPage(){
 
  useEffect(()=>{void load();},[load]);
 
- async function addStaff(event:React.FormEvent<HTMLFormElement>){
+ async function addStaff(event:FormEvent<HTMLFormElement>){
   event.preventDefault();setSaving(true);setMessage("");setFailed(false);
   try{
    const response=await fetch(`${API}/api/v1/admin/staff`,{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({email})});
@@ -54,7 +54,7 @@ export default function StaffAccessPage(){
   {message&&<p className={failed?"editor-alert error":"editor-alert"} role="status">{message}</p>}
   <div className="editor-grid"><section className="editor-main">
    <div className="editor-card settings-form-card"><h2>Add an administrator</h2><p className="settings-note">The person must also be permitted by the Cloudflare Access policy. Adding an email here does not send an invitation or create a login.</p>
-    <form onSubmit={addStaff} className="settings-save-row"><label className="field-label" htmlFor="staff-email">Staff email address</label><input id="staff-email" type="email" autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)} placeholder="person@example.org"/><button type="submit" disabled={saving}>{saving?"Adding…":"Add administrator"}</button></form>
+    <form onSubmit={addStaff} className="settings-save-row"><label className="field-label">Staff email address<input id="staff-email" type="email" autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)} placeholder="person@example.org"/></label><button type="submit" disabled={saving}>{saving?"Adding…":"Add administrator"}</button></form>
    </div>
    <div className="editor-card"><h2>Authorized staff</h2>
     {loading?<p className="media-empty">Loading staff…</p>:items.length===0?<p className="media-empty">No staff records found. Configure an initial owner email in ADMIN_BOOTSTRAP_EMAILS and sign in through Cloudflare Access.</p>:<div className="content-table"><div className="content-table-head"><span>Email</span><span>Role</span><span>Status</span><span>Access</span></div>{items.map(user=><div className="content-table-row" key={user.email}><div><strong>{user.email}</strong></div><span>{user.role}</span><span>{user.status}</span><div>{user.role==="owner"?<small>Bootstrap owner</small>:<button type="button" onClick={()=>void setStatus(user,user.status==="active"?"disabled":"active")}>{user.status==="active"?"Disable":"Enable"}</button>}</div></div>)}</div>}
