@@ -34,7 +34,7 @@
 - Automated confirmation and programme-update email delivery is not implemented; provider, sender domain and official recipient details need confirmation.
 - Automated enquiry/community/mentorship email delivery remains unconfigured pending provider, sender-domain and official recipient confirmation. Public enquiry submissions themselves are stored in D1 and appear in the admin inbox.
 - The privacy notice and retention wording require organizational approval. The retention/deletion policy must be agreed and implemented consistently.
-- Full SEO/structured-data review, accessibility audit, security review, backups/restore test and deployment smoke tests remain outstanding.
+- Full SEO/structured-data review, accessibility audit, formal security review, backup restore drill and deployment smoke tests remain outstanding. Baseline security headers and server-enforced staff roles are implemented.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
 
 

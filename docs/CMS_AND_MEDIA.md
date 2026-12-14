@@ -34,4 +34,12 @@ Configure the R2 bucket CORS policy to allow the exact admin and local developme
 
 ## Database migrations and validation
 
-Apply numbered D1 migrations in order using Wrangler from the repository root. Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never as committed vars. CI/build execution and live Cloudflare resources must be verified before launch; do not treat an unassigned GitHub Actions runner as a successful test.
+Apply numbered D1 migrations in order. From the repository root, first inspect pending migrations, take a fresh encrypted backup, then apply the migrations remotely:
+
+```bash
+pnpm --filter @get-connected/api exec wrangler d1 migrations list get-connected --remote
+bash scripts/backup-cloudflare.sh
+pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote
+```
+
+The apply command is interactive; review the pending migration list before confirming. The current staff authorization requires migrations `0011_staff_users.sql` and `0012_staff_editor_role.sql`. After deployment, verify `/api/ready`. Configure `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET` as Worker secrets, never as committed vars. Live Cloudflare resources and browser workflows must be verified before launch.
