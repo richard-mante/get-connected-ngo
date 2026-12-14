@@ -18,11 +18,30 @@ function corsHeaders(request:Request,env:Env){
  if(allowedOrigins(env).includes(origin)){headers["access-control-allow-origin"]=origin;headers["access-control-allow-credentials"]="true";}
  return headers;
 }
+async function readiness(env:Env){
+ const accessConfigured=(()=>{
+  try{const url=new URL(env.ACCESS_TEAM_DOMAIN);return url.protocol==="https:"&&!url.hostname.includes("YOUR-TEAM")&&Boolean(env.ACCESS_AUD)&&!env.ACCESS_AUD.includes("REPLACE");}
+  catch{return false;}
+ })();
+ const r2SigningConfigured=Boolean(env.R2_ACCOUNT_ID&&env.R2_BUCKET_NAME&&env.R2_ACCESS_KEY_ID&&env.R2_SECRET_ACCESS_KEY);
+ const origins=allowedOrigins(env);
+ const corsConfigured=origins.length>0&&!origins.some(origin=>origin.includes("your-domain.org"));
+ const [database,mediaBucket]=await Promise.all([
+  env.DB.prepare("SELECT COUNT(*) AS count FROM staff_users").first().then(()=>true).catch(()=>false),
+  env.MEDIA.list({limit:1}).then(()=>true).catch(()=>false)
+ ]);
+ const checks={database,mediaBucket,accessConfigured,r2SigningConfigured,corsConfigured};
+ return {ok:Object.values(checks).every(Boolean),checks};
+}
 export default {async fetch(request:Request,env:Env):Promise<Response>{
  const url=new URL(request.url);const path=url.pathname;const cors=corsHeaders(request,env);const fail=(message:string,status:number)=>error(message,status,cors);
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  try{
   if(path==="/api/health"&&request.method==="GET")return json({ok:true,service:"get-connected-api"},200,cors);
+  if(path==="/api/ready"&&request.method==="GET"){
+   const result=await readiness(env);
+   return json({service:"get-connected-api",...result},result.ok?200:503,cors);
+  }
   const staffResponse=await handleStaffRoute(request,env,cors);if(staffResponse)return staffResponse;
   const mentorshipSessionResponse=await handleMentorshipSessionRoute(request,env,cors,requireAdmin);if(mentorshipSessionResponse)return mentorshipSessionResponse;
   const mentorshipResponse=await handleMentorshipRoute(request,env,cors,requireAdmin);if(mentorshipResponse)return mentorshipResponse;
