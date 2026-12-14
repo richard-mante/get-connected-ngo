@@ -32,6 +32,7 @@ export function AdminShell({children}:{children:React.ReactNode}){
  useEffect(()=>{
   let active=true;
   if(isPublicAuthPage){setStaffRoleLoaded(true);return()=>{active=false;};}
+  setStaffRoleLoaded(false);setStaffRole(null);setStaffEmail("");
   fetch(`${API}/api/v1/auth/session`,{credentials:"include",cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Unauthenticated");return response.json() as Promise<{user?:{role:StaffRole;email:string}}>})
    .then(data=>{if(active){setStaffRole(data.user?.role??null);setStaffEmail(data.user?.email??"");}})
@@ -44,7 +45,7 @@ export function AdminShell({children}:{children:React.ReactNode}){
   sync();window.addEventListener("popstate",sync);return()=>window.removeEventListener("popstate",sync);
  },[pathname]);
  async function signOut(){
-  try{await fetch(`${API}/api/v1/auth/logout`,{method:"POST",credentials:"include"});}finally{window.location.replace("/login");}
+  try{await fetch(`${API}/api/v1/auth/logout`,{method:"POST",credentials:"include"});}catch{}finally{window.location.replace("/login");}
  }
  if(isPublicAuthPage)return <>{children}</>;
  if(!staffRoleLoaded||!staffRole)return <main className="main admin-dashboard"><p>Checking your secure session…</p></main>;
