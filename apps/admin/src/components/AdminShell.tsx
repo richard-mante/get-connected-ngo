@@ -16,6 +16,9 @@ import {
 } from "@hugeicons/core-free-icons";
 
 type NavigationItem = { label: string; href: string; icon: ComponentProps<typeof HugeiconsIcon>["icon"]; group?: string; type?: "program" | "event" };
+type StaffRole = "owner" | "admin" | "editor";
+const API = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");
+const editorNavigation = new Set(["Overview", "Content library", "Programs", "Events", "Media gallery"]);
 
 const navigation: NavigationItem[] = [
   { label: "Overview", href: "/", icon: Home01Icon, group: "WORKSPACE" },
@@ -35,12 +38,31 @@ const navigation: NavigationItem[] = [
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [contentType, setContentType] = useState("");
+  const [staffRole, setStaffRole] = useState<StaffRole | null>(null);
+  const [staffRoleLoaded, setStaffRoleLoaded] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch(`${API}/api/v1/admin/session`, { credentials: "include", cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load staff session.");
+        return response.json() as Promise<{ user?: { role: StaffRole } }>;
+      })
+      .then((data) => { if (active) setStaffRole(data.user?.role ?? null); })
+      .catch(() => { if (active) setStaffRole(null); })
+      .finally(() => { if (active) setStaffRoleLoaded(true); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const syncContentType = () => setContentType(new URLSearchParams(window.location.search).get("type") ?? "");
     syncContentType();
     window.addEventListener("popstate", syncContentType);
     return () => window.removeEventListener("popstate", syncContentType);
   }, [pathname]);
+  const visibleNavigation = navigation.filter((item) => {
+    if (!staffRoleLoaded || staffRole === null || staffRole === "editor") return editorNavigation.has(item.label);
+    if (staffRole === "admin") return item.label !== "Staff access";
+    return true;
+  });
   const currentSection = pathname === "/" ? "Overview"
     : pathname.startsWith("/content") ? (contentType === "program" ? "Programs" : contentType === "event" ? "Events" : pathname.includes("/new") || pathname.split("/").length > 2 ? "Content editor" : "Content library")
     : pathname.startsWith("/opportunities") ? "Opportunities"
@@ -60,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <span className="admin-brand-caption">CONTENT STUDIO</span>
         </a>
         <nav aria-label="Admin navigation">
-          {navigation.map((item) => {
+          {visibleNavigation.map((item) => {
             const active = item.href === "/" ? pathname === "/" : item.type ? pathname.startsWith("/content") && contentType === item.type : item.href === "/content" ? pathname.startsWith("/content") && !["program", "event"].includes(contentType) : pathname.startsWith(item.href);
             return (
             <div key={item.href}>

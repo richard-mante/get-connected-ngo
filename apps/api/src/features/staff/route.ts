@@ -1,8 +1,8 @@
 import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 import {requireOwner} from "../../core/access";
-
 const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const roles=["admin","editor"] as const;
 export async function handleStaffRoute(request:Request,env:Env,cors:Record<string,string>):Promise<Response|null>{
  const path=new URL(request.url).pathname;
  if(!path.startsWith("/api/v1/admin/staff"))return null;
@@ -16,13 +16,13 @@ export async function handleStaffRoute(request:Request,env:Env,cors:Record<strin
  if(path==="/api/v1/admin/staff"&&request.method==="POST"){
   let raw:unknown;try{raw=await request.json();}catch{return fail("Invalid JSON body",400);}
   if(!raw||typeof raw!=="object")return fail("Invalid staff details",400);
-  const email=String((raw as Record<string,unknown>).email??"").trim().toLowerCase();
+  const fields=raw as Record<string,unknown>,email=String(fields.email??"").trim().toLowerCase(),role=fields.role===undefined?"admin":fields.role;
   if(!validEmail(email))return fail("Enter a valid staff email address",400);
+  if(!roles.includes(role as typeof roles[number]))return fail("Role must be admin or editor",400);
   const now=Math.floor(Date.now()/1000);
-  try{
-   await env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at) VALUES (?,'admin','active',?,?)").bind(email,now,now).run();
-  }catch{return fail("This staff member may already exist",409);}
-  return json({item:{email,role:"admin",status:"active",createdAt:now,updatedAt:now}},201,cors);
+  try{await env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at) VALUES (?,?,'active',?,?)").bind(email,role,now,now).run();}
+  catch{return fail("This staff member may already exist",409);}
+  return json({item:{email,role,status:"active",createdAt:now,updatedAt:now}},201,cors);
  }
  const match=path.match(/^\/api\/v1\/admin\/staff\/([^/]+)$/);
  if(match&&request.method==="PATCH"){
@@ -33,11 +33,12 @@ export async function handleStaffRoute(request:Request,env:Env,cors:Record<strin
   const current=await env.DB.prepare("SELECT email,role,status FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;role:string;status:string}>();
   if(!current)return fail("Staff member not found",404);
   if(current.role==="owner")return fail("Owner access is managed through the explicit bootstrap configuration",409);
-  const status=fields.status===undefined?current.status:fields.status;
+  const status=fields.status===undefined?current.status:fields.status,role=fields.role===undefined?current.role:fields.role;
   if(status!=="active"&&status!=="disabled")return fail("Status must be active or disabled",400);
+  if(!roles.includes(role as typeof roles[number]))return fail("Role must be admin or editor",400);
   const now=Math.floor(Date.now()/1000);
-  await env.DB.prepare("UPDATE staff_users SET status=?,updated_at=? WHERE email=?").bind(status,now,email).run();
-  return json({item:{email,role:"admin",status,updatedAt:now}},200,cors);
+  await env.DB.prepare("UPDATE staff_users SET role=?,status=?,updated_at=? WHERE email=?").bind(role,status,now,email).run();
+  return json({item:{email,role,status,updatedAt:now}},200,cors);
  }
  return fail("Method not allowed",405);
 }
