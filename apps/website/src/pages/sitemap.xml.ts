@@ -15,6 +15,7 @@ const publicPaths = [
   "/community",
   "/events",
   "/stories",
+  "/content",
   "/get-involved",
   "/contact",
   "/privacy",
@@ -34,11 +35,11 @@ export const GET: APIRoute = async ({ url }) => {
     ]);
     if(storiesResponse.ok){
       const data=await storiesResponse.json() as {items?:PublishedContent[]};
-      for(const item of data.items??[])if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug))paths.add("/stories/"+item.slug);
+      for(const item of data.items??[])if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug))paths.add("/content?type=story&slug="+encodeURIComponent(item.slug));
     }
     if(programmesResponse.ok){
       const data=await programmesResponse.json() as {items?:PublishedContent[]};
-      for(const item of data.items??[])if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug))paths.add("/programs/"+item.slug);
+      for(const item of data.items??[])if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug))paths.add("/content?type=program&slug="+encodeURIComponent(item.slug));
     }
   }catch{}
   const locations = [...paths]
