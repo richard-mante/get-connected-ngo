@@ -29,6 +29,7 @@ const navigation: NavigationItem[] = [
   { label: "Mentorship", href: "/mentorship-submissions", icon: BookOpen01Icon },
   { label: "Session registrations", href: "/mentorship-session-registrations", icon: BookOpen01Icon },
   { label: "Organization settings", href: "/settings", icon: Settings01Icon, group: "SETTINGS" },
+  { label: "Staff access", href: "/staff", icon: TeamWorkIcon },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
