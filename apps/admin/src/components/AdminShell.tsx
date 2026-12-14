@@ -39,19 +39,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [contentType, setContentType] = useState("");
   const [staffRole, setStaffRole] = useState<StaffRole | null>(null);
-  const [staffRoleLoaded, setStaffRoleLoaded] = useState(false);
+  const [staffRoleLoaded, setStaffRoleLoaded] = useState(false);\n  const [staffEmail, setStaffEmail] = useState("");\n  const isPublicAuthPage = ["/login", "/invite", "/setup"].includes(pathname);
   useEffect(() => {
     let active = true;
-    fetch(`${API}/api/v1/admin/session`, { credentials: "include", cache: "no-store" })
+    fetch(`${API}/api/v1/auth/session`, { credentials: "include", cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("Could not load staff session.");
-        return response.json() as Promise<{ user?: { role: StaffRole } }>;
+        return response.json() as Promise<{ user?: { role: StaffRole; email: string } }>;
       })
       .then((data) => { if (active) setStaffRole(data.user?.role ?? null); })
       .catch(() => { if (active) setStaffRole(null); })
       .finally(() => { if (active) setStaffRoleLoaded(true); });
     return () => { active = false; };
-  }, []);
+  }, [isPublicAuthPage]);
   useEffect(() => {
     const syncContentType = () => setContentType(new URLSearchParams(window.location.search).get("type") ?? "");
     syncContentType();
@@ -103,7 +103,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="admin-workspace">
         <header className="admin-topbar">
           <span>Get Connected <span>/</span> Workspace <span>/</span> <strong>{currentSection}</strong></span>
-          <PWAControls />
+          <div className="admin-topbar-actions"><span>{staffEmail}</span><button type="button" onClick={() => void signOut()}>Sign out</button><PWAControls /></div>
         </header>
         {children}
       </div>
