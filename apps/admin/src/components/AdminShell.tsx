@@ -50,6 +50,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     : pathname.startsWith("/media") ? "Media gallery"
     : pathname.startsWith("/enquiries") ? "Contact inbox"
     : pathname.startsWith("/settings") ? "Organization settings"
+    : pathname.startsWith("/staff") ? "Staff access"
     : "Workspace";
   return (
     <div className="admin-shell">
