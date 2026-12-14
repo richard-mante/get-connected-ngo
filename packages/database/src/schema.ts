@@ -142,7 +142,8 @@ export const staffInvites=sqliteTable("staff_invites",{
  createdBy:text("created_by").notNull(),
  createdAt:integer("created_at").notNull(),
  expiresAt:integer("expires_at").notNull(),
- usedAt:integer("used_at")
+ usedAt:integer("used_at"),
+ acceptanceNonce:text("acceptance_nonce")
 },table=>({email:index("staff_invites_email_idx").on(table.email)}));
 
 export const authLoginAttempts=sqliteTable("auth_login_attempts",{
