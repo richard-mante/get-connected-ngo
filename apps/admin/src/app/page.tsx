@@ -1,20 +1,26 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  WebDesign01Icon,
+  BookOpen01Icon,
   FolderLibraryIcon,
   Image01Icon,
   Mail01Icon,
   Settings01Icon,
   TeamWorkIcon,
   ArrowRight02Icon,
+  Calendar03Icon,
 } from "@hugeicons/core-free-icons";
 
 const quick = [
-  { title: "Edit website content", description: "Update homepage copy and featured images", href: "/website-content", icon: WebDesign01Icon },
-  { title: "Manage content", description: "Review stories, programs, events and pages", href: "/content", icon: FolderLibraryIcon },
-  { title: "Open media gallery", description: "Upload and reuse approved assets", href: "/media", icon: Image01Icon },
-  { title: "Review contact messages", description: "Read enquiries and manage follow-ups", href: "/enquiries", icon: Mail01Icon },
-  { title: "Organization settings", description: "Update approved contact and SEO details", href: "/settings", icon: Settings01Icon },
+  { title: "Content library", description: "Create and publish stories, programmes and events", href: "/content", icon: FolderLibraryIcon },
+  { title: "Programmes", description: "Manage programme information and publication", href: "/content?type=program", icon: BookOpen01Icon },
+  { title: "Events", description: "Publish upcoming events and mentorship sessions", href: "/content?type=event", icon: Calendar03Icon },
+  { title: "Opportunities", description: "Manage the opportunity directory", href: "/opportunities", icon: BookOpen01Icon },
+  { title: "Media gallery", description: "Upload and reuse approved public assets", href: "/media", icon: Image01Icon },
+  { title: "Contact inbox", description: "Review enquiries and manage follow-ups", href: "/enquiries", icon: Mail01Icon },
+  { title: "Community registrations", description: "Review community sign-ups", href: "/community-registrations", icon: TeamWorkIcon },
+  { title: "Mentorship", description: "Review mentor applications and mentorship requests", href: "/mentorship-submissions", icon: TeamWorkIcon },
+  { title: "Session registrations", description: "Manage registrations for mentorship sessions", href: "/mentorship-session-registrations", icon: Calendar03Icon },
+  { title: "Organization settings", description: "Manage operational switches", href: "/settings", icon: Settings01Icon },
 ];
 
 export default function AdminHome() {
@@ -24,23 +30,23 @@ export default function AdminHome() {
         <div>
           <small>GET CONNECTED / CONTENT STUDIO</small>
           <h1>Welcome to your workspace.</h1>
-          <p>Manage what the community sees, shares, and sends to Get Connected.</p>
+          <p>Manage published content and the community workflows that keep Get Connected moving.</p>
         </div>
-        <a href="/website-content">Edit homepage <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a>
+        <a href="/content">Open content library <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a>
       </header>
       <section className="dashboard-highlight">
         <div>
           <span className="dashboard-highlight-icon"><HugeiconsIcon icon={TeamWorkIcon} size={24} strokeWidth={1.6} /></span>
           <div>
-            <strong>Your website, in your hands.</strong>
-            <p>Edit homepage content, publish stories and programs, manage your media, and respond to enquiries—all from this workspace.</p>
+            <strong>Keep the community informed.</strong>
+            <p>Publish programmes, events and stories, manage approved media, and follow up on enquiries and registrations. Fixed website pages and permanent wording remain code-managed.</p>
           </div>
         </div>
-        <a href="/website-content">Start editing <b><HugeiconsIcon icon={ArrowRight02Icon} size={18} /></b></a>
+        <a href="/content">Create or review content <b><HugeiconsIcon icon={ArrowRight02Icon} size={18} /></b></a>
       </section>
       <div className="dashboard-section-title">
-        <div><small>YOUR TOOLS</small><h2>Manage the website</h2></div>
-        <span>Content · Media · Communications</span>
+        <div><small>YOUR TOOLS</small><h2>Workspace tools</h2></div>
+        <span>Publishing · Media · Community operations</span>
       </div>
       <div className="dashboard-tools">
         {quick.map((item) => (
@@ -52,8 +58,8 @@ export default function AdminHome() {
         ))}
       </div>
       <section className="dashboard-bottom">
-        <div><small>CONTENT WORKFLOW</small><h2>Keep the website fresh.</h2><p>Publish approved content in the CMS. The public website automatically displays published stories, programs, and events.</p><a href="/content">Open content library <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
-        <div><small>CONTACT FORM</small><h2>Stay connected.</h2><p>Messages sent through the website's contact form are stored securely and appear in your contact inbox.</p><a href="/enquiries">View contact inbox <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
+        <div><small>CONTENT WORKFLOW</small><h2>Publish with confidence.</h2><p>The CMS is limited to repeatable programmes, events and stories. New or updated programme and story pages appear on the public website after its next successful build and deployment; upcoming events are loaded from the API.</p><a href="/content">Open content library <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
+        <div><small>COMMUNITY WORKFLOWS</small><h2>Stay connected.</h2><p>Review enquiries, community registrations, mentorship applications and session registrations from their dedicated workspaces.</p><a href="/enquiries">Open contact inbox <HugeiconsIcon icon={ArrowRight02Icon} size={16} /></a></div>
       </section>
     </main>
   );
