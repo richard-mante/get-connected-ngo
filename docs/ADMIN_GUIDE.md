@@ -20,17 +20,17 @@ There is no generic page builder or CMS page content type. Do not create website
 
 ## Staff access
 
-Staff sign in at `/login` using their invited email address and password. An owner can create one-time invitations from **Staff access**; copy the generated link and send it privately. The recipient sets their own password. Invitations expire after seven days. Automated email delivery is not configured. Disabling a staff account revokes its active sessions.
+Staff sign in at \`/login\` using their email address and password. An owner creates accounts from **Staff access** by entering the staff member's email, a temporary password and a role. Share the temporary password privately; the staff member can sign in and should change it through an owner-issued reset. To reset a password, the owner saves the same email with a new temporary password. This also revokes the person's existing sessions. Disabling a staff account revokes its active sessions. Automated email delivery is not required for this workflow.
 
 - **Owner:** full access, including staff management.
 - **Administrator:** access to all operational modules, but cannot manage staff accounts.
 - **Content editor:** can create and manage CMS content and media; cannot access enquiries, registrations, opportunities or organization settings, and cannot delete media.
 
-The initial owner is created once at `/setup` using the email in `ADMIN_BOOTSTRAP_EMAILS` and the high-entropy `ADMIN_BOOTSTRAP_TOKEN` Worker secret. Use a password of at least 12 characters, then remove the bootstrap secret. Owner records cannot be changed from the staff screen.
+The initial owner is created once at \`/setup\` using the email in \`ADMIN_BOOTSTRAP_EMAILS\` and the high-entropy \`ADMIN_BOOTSTRAP_TOKEN\` Worker secret. Use a password of at least 12 characters, then remove the bootstrap secret. Owner records cannot be changed from the staff screen.
 
 ## Creating and publishing content
 
-1. Open **Programs**, **Events**, or **Content library** in the admin.
+1. Open **Programmes**, **Events**, or **Content library** in the admin.
 2. Create the appropriate record and provide its title, slug, summary and relevant structured details.
 3. Add an editorial body where the content type requires one.
 4. Select approved public media from the media gallery and provide meaningful alt text.
