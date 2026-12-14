@@ -1,4 +1,6 @@
 ---
+import SiteIcon from "./SiteIcon.astro";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 interface Props { kind:"mentor"|"mentee"; }
 const {kind}=Astro.props;
 const isMentor=kind==="mentor";
@@ -20,7 +22,7 @@ const focusAreas=[["career-guidance","Career guidance"],["entrepreneurship","Ent
     <label class="gc-mentorship-consent"><input type="checkbox" name="consent" required/><span>I agree that GET CONNECTED GLOBAL may use these details to review my {isMentor?"mentor application":"mentorship request"} and contact me about relevant mentorship activities. I have read the <a href="/privacy">privacy notice</a>.</span></label>
     <label class="gc-mentorship-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"/></label>
     {turnstileSiteKey&&<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
-    <button type="submit" class="gc-home-button">{isMentor?"Submit mentor application":"Request mentorship"} <span aria-hidden="true">↗</span></button>
+    <button type="submit" class="gc-home-button">{isMentor?"Submit mentor application":"Request mentorship"} <SiteIcon icon={ArrowUpRight01Icon} size={16} /></button>
     <p class="gc-mentorship-feedback" role="status" aria-live="polite"></p>
     <p class="gc-mentorship-note">Submitting this form is an expression of interest. It does not guarantee mentor acceptance, assignment or matching.</p>
   </form>
@@ -40,7 +42,7 @@ document.querySelectorAll<HTMLFormElement>(".gc-mentorship-form").forEach(form=>
   button.disabled=true;button.textContent="Submitting…";feedback.textContent="";feedback.className="gc-mentorship-feedback";
   try{const response=await fetch(apiBase+(kind==="mentor"?"/api/v1/mentorship/mentor-applications":"/api/v1/mentorship/requests"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const result=await response.json() as {error?:string};if(!response.ok)throw new Error(result.error??"We could not submit your details. Please try again.");form.reset();feedback.textContent="Your submission has been received. Automated email confirmations are not enabled yet; the team will review your details.";feedback.className="gc-mentorship-feedback success";}
   catch(error){feedback.textContent=error instanceof Error?error.message:"We could not submit your details. Please try again.";feedback.className="gc-mentorship-feedback error";}
-  finally{button.disabled=false;button.textContent=kind==="mentor"?"Submit mentor application ↗":"Request mentorship ↗";}
+  finally{button.disabled=false;button.textContent=kind==="mentor"?"Submit mentor application":"Request mentorship";}
  });
 });
 </script>

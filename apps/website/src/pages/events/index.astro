@@ -12,9 +12,9 @@ const pastEvents=[
 <div class="gc-editorial gc-inner-page">
 <SiteHeader current="events" />
 <main class="story-page">
-<div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br/><em>with us.</em></h1><p>We create spaces for learning, reflection, and connection. Explore the online gatherings hosted by Get Connected Global—spaces for thoughtful conversation, shared learning, and new relationships.</p></div></div>
+<div class="stories-heading"><div><p class="kicker">Get Connected / Events</p><h1>Come together<br/><em>with us.</em></h1><p>Join our online and community events to learn, share ideas and meet new people.</p></div></div>
 <section aria-labelledby="upcoming-events-heading"><div class="origin-programs-heading"><div><p class="kicker">What's next</p><h2 id="upcoming-events-heading">Upcoming <em>events.</em></h2></div></div><div id="gc-upcoming-events" class="gc-upcoming-events" aria-live="polite"><p class="stories-empty">Loading published events…</p></div></section>
-<section aria-labelledby="past-events-heading"><div class="origin-programs-heading"><div><p class="kicker">Looking back</p><h2 id="past-events-heading">Past <em>events.</em></h2><p>Every gathering leaves behind ideas, conversations, and connections worth carrying forward.</p></div></div>
+<section aria-labelledby="past-events-heading"><div class="origin-programs-heading"><div><p class="kicker">Looking back</p><h2 id="past-events-heading">Past <em>events.</em></h2><p>Explore highlights from our past gatherings.</p></div></div>
 <div class="origin-program-cards past-event-cards">{pastEvents.map((event,index)=><article class="origin-program-card past-event-card"><div class="origin-program-image"><img src={event.image} alt={event.alt} loading="lazy" decoding="async"/></div><div class="origin-program-card-foot"><span>{event.date.toUpperCase()}</span><strong>{event.title}</strong></div></article>)}</div>
 </section>
 </main>
@@ -42,8 +42,8 @@ async function loadUpcomingEvents(){
    if(item.metadata?.location)card.append(eventNode("p","gc-upcoming-event-location",item.metadata.location));
    const href=item.metadata?.registrationUrl;
    let safeUrl:string|undefined;try{if(href){const parsed=new URL(href);if(parsed.protocol==="https:"||parsed.protocol==="http:")safeUrl=parsed.toString();}}catch{}
-   if(safeUrl){const link=eventNode("a","gc-home-text-link","Event information / registration ↗");link.href=safeUrl;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
-   else{const link=eventNode("a","gc-home-text-link","Enquire about this event ↗");link.href="/contact?subject="+encodeURIComponent("Enquiry: "+item.title);card.append(link);}
+   if(safeUrl){const link=eventNode("a","gc-home-text-link","Event information / registration");link.href=safeUrl;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
+   else{const link=eventNode("a","gc-home-text-link","Enquire about this event");link.href="/contact?subject="+encodeURIComponent("Enquiry: "+item.title);card.append(link);}
    root.append(card);
   }
  }catch(error){root.replaceChildren(eventNode("p","stories-empty",error instanceof Error?error.message:"Could not load published events."));}

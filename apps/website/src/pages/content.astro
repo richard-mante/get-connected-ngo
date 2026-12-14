@@ -7,7 +7,7 @@ const apiBase=import.meta.env.PUBLIC_API_BASE_URL??"";
 <BaseLayout title="Published content — GET CONNECTED GLOBAL" description="Stories and programmes from GET CONNECTED GLOBAL.">
 <div class="gc-editorial gc-inner-page"><SiteHeader current="stories"/>
 <main class="story-page" data-published-content data-api-base={apiBase}>
-<a class="story-back" href="/stories">← Back to stories</a>
+<a class="story-back" href="/stories"><SiteIcon icon={ArrowLeft02Icon} size={16} /> Back to stories</a>
 <header class="story-header"><p class="eyebrow"><b></b> GET CONNECTED GLOBAL / <span data-content-type>CONTENT</span></p><h1 data-content-title>Loading content…</h1><p data-content-summary></p></header>
 <article class="privacy-content" data-content-body><p>Loading published content…</p></article>
 <p data-content-error role="status" hidden></p>
@@ -17,7 +17,7 @@ type Node={type?:string;text?:string;attrs?:Record<string,unknown>;marks?:{type?
 type Item={type:string;title:string;slug:string;summary:string|null;body?:string|null;publishedAt:number|null};
 const root=document.querySelector<HTMLElement>("[data-published-content]");
 if(root){
- const params=new URLSearchParams(location.search);const type=params.get("type");const slug=params.get("slug");const back=root.querySelector<HTMLAnchorElement>(".story-back");if(back&&type==="program"){back.href="/programs";back.textContent="← Back to programmes";}const apiBase=(root.dataset.apiBase??"").replace(/\/$/,"");
+ const params=new URLSearchParams(location.search);const type=params.get("type");const slug=params.get("slug");const back=root.querySelector<HTMLAnchorElement>(".story-back");if(back&&type==="program"){back.href="/programs";back.replaceChildren();back.append("Back to programmes");}const apiBase=(root.dataset.apiBase??"").replace(/\/$/,"");
  const title=root.querySelector<HTMLElement>("[data-content-title]");const summary=root.querySelector<HTMLElement>("[data-content-summary]");const body=root.querySelector<HTMLElement>("[data-content-body]");const kind=root.querySelector<HTMLElement>("[data-content-type]");const error=root.querySelector<HTMLElement>("[data-content-error]");const canonical=document.querySelector<HTMLLinkElement>('link[rel="canonical"]');const description=document.querySelector<HTMLMetaElement>('meta[name="description"]');const ogTitle=document.querySelector<HTMLMetaElement>('meta[property="og:title"]');const ogDescription=document.querySelector<HTMLMetaElement>('meta[property="og:description"]');const ogUrl=document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
  const fail=(message:string)=>{if(error){error.textContent=message;error.hidden=false;}if(body)body.replaceChildren();if(title)title.textContent="Content unavailable";};
  const element=(tag:string,text?:string)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
