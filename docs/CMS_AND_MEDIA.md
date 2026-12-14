@@ -24,7 +24,7 @@ Configure `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ALLOWED_ORIGINS` in `apps/api/
 
 Media uploads use a two-step direct-to-R2 flow with S3-compatible Signature Version 4 presigned PUT URLs. The authenticated Worker validates filename, MIME type, visibility, alt text and the 20 MB size limit, then signs a URL for a server-generated opaque object key and exact `Content-Type`. The browser uploads directly to R2; it never receives the S3 access key or secret. A separate authenticated completion request verifies the object and writes metadata to D1.
 
-Public assets must be explicitly marked public; private assets are delivered through an authenticated Worker route. Public image uploads require alt text. The media library supports listing, upload, editing alt text/captions/visibility, preview and deletion. Deletion is blocked when a content body references the asset. Presigned URLs are bearer tokens and expire after five minutes; do not share them.
+Public assets must be explicitly marked public; private assets are delivered through an authenticated Worker route. Public image uploads require alt text. The media library supports listing, upload, editing alt text/captions/visibility, preview and deletion. Changing a referenced asset to private and deleting it are both blocked while any CMS body or metadata references it; homepage-selected images are protected as well. Presigned URLs are bearer tokens and expire after five minutes; do not share them.
 
 ### R2 bucket CORS
 
