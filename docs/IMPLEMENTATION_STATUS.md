@@ -24,6 +24,7 @@
 - No verified successful install, type-check, lint or build yet. Recent Actions runs have failed before useful job steps/logs were available; treat CI as unverified until a complete job runs.
 - The repository has not been built in this working environment. GitHub Actions runner provisioning has prevented a reliable code-level result.
 - Cloudflare D1 and R2 resources are not fully provisioned/verified; Wrangler configuration still requires real account, database and bucket values.
+- The public site's Cloudflare Pages project name and the Next.js admin hosting target still need to be confirmed/configured; the repository does not currently provide an admin deployment script.
 - Cloudflare Access applications, allowed origins, staff policies and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database. Configure R2 bucket CORS and test upload, metadata completion, preview and deletion against live Cloudflare resources.
 - Production website builds now require a valid HTTPS `PUBLIC_API_BASE_URL`; configure the Worker API URL and allowlist the exact website origin in Worker CORS.
