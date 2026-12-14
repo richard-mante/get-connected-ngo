@@ -46,4 +46,4 @@ bash scripts/backup-cloudflare.sh
 pnpm --filter @get-connected/api exec wrangler d1 migrations apply get-connected --remote
 ```
 
-The apply command is interactive; review the pending migration list before confirming. The current staff authorization requires migrations `0011_staff_users.sql` and `0012_staff_editor_role.sql`. After deployment, verify `/api/ready`. Configure `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET` as Worker secrets, never as committed vars. Live Cloudflare resources and browser workflows must be verified before launch.
+The apply command is interactive; review the pending migration list before confirming. The current staff authorization requires migrations `0011_staff_users.sql`, `0012_staff_editor_role.sql` and `0013_email_password_auth.sql`. After deployment, verify `/api/ready`. Configure `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET` as Worker secrets, never as committed vars. Live Cloudflare resources and browser workflows must be verified before launch.
