@@ -3,6 +3,7 @@
 ## Implemented in the repository
 
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; explicit bootstrap owner configuration; owner-only API endpoints to list, add and deactivate administrator accounts.
+- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and CORS configuration.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
@@ -33,7 +34,8 @@
 - Full SEO/structured-data review, accessibility audit, security review, backups/restore test and deployment smoke tests remain outstanding.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
 
-- The API exposes `/api/health` for liveness and `/api/ready` for readiness checks covering D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and CORS configuration. The readiness endpoint must return HTTP 200 before launch.\n\n## Environment and deployment setup
+
+## Environment and deployment setup
 
 - Configure Worker variables: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ALLOWED_ORIGINS`, `R2_ACCOUNT_ID` and `R2_BUCKET_NAME`.
 - Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never committed source values.
