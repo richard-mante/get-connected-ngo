@@ -4,6 +4,7 @@ export interface Env {
  ACCESS_TEAM_DOMAIN:string;
  ACCESS_AUD:string;
  ALLOWED_ORIGINS:string;
+ RATE_LIMIT_SECRET:string;
  ADMIN_BOOTSTRAP_EMAILS?:string;
  TURNSTILE_SECRET_KEY?:string;
  R2_ACCOUNT_ID:string;

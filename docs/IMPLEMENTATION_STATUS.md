@@ -3,7 +3,7 @@
 ## Implemented in the repository
 
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; explicit bootstrap owner configuration; owner-only API endpoints to list, add and deactivate administrator accounts.
-- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
+- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials, the 32-byte `RATE_LIMIT_SECRET` and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
@@ -14,7 +14,7 @@
 - Admin CMS for repeatable programme, event and story/news records only; media library, organization settings, enquiry inbox with status/note management and permanent deletion, and protected registration management endpoints. Generic CMS pages and homepage-copy editing are not supported. Organization settings are restricted to operational controls; public contact copy, footer wording and SEO text are not editable there. Fixed website copy and page structure remain code-managed.
 - R2 media workflow with S3 Signature Version 4 presigned PUT URLs, authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, visibility metadata, preview and reference-aware deletion. Browser upload CORS must be configured on the bucket.
 - Cloudflare Access JWT validation for protected admin API routes and configurable CORS.
-- Public forms include client-side validation and consent. Server-side endpoints include schema validation and honeypot handling; rate limiting is implemented for enquiry, community and mentorship-session registration flows.
+- Public forms include client-side validation and consent. Server-side endpoints include schema validation and honeypot handling; D1 rate limits use HMAC-SHA256 identifiers derived from network metadata and keyed with the private Worker `RATE_LIMIT_SECRET`.
 - Automated email confirmations are not configured. Community and mentorship submission feedback explicitly avoids claiming that an email was sent when delivery is unavailable.
 - CI workflow runs workspace checks, lint/static checks and builds on pushes and pull requests targeting main.
 - Product scope and release acceptance checklist documented in [LAUNCH_SCOPE.md](./LAUNCH_SCOPE.md). Sponsorships, online donations and fundraising/payment processing are excluded.

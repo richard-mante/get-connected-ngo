@@ -1,4 +1,5 @@
 import type { Env } from "../../core/env";
+import {hashClientIdentifier} from "../../core/rate-limit";
 import { error,json } from "../../core/http";
 import { EnquiryRepository,type EnquiryStatus } from "./repository";
 
@@ -6,12 +7,7 @@ type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
 const statuses:EnquiryStatus[]=["new","in_progress","responded","archived"];
 const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().slice(0,max):"";
 const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-async function clientHash(request:Request){
-  const ip=request.headers.get("CF-Connecting-IP")??"unknown";
-  const agent=request.headers.get("user-agent")??"";
-  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip+"|"+agent));
-  return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");
-}
+
 async function consumeRateLimit(env:Env,key:string,now:number){
   const windowSeconds=600,maximum=5,cutoff=now-windowSeconds;
   await env.DB.prepare("DELETE FROM enquiry_rate_limits WHERE window_started < ?").bind(now-86400).run();
@@ -50,7 +46,7 @@ export async function handleEnquiryRoute(request:Request,env:Env,cors:Record<str
     if(name.length<2||!validEmail(email)||subject.length<3||message.length<10)return fail("Please check the required fields",400);
     if(body.consent!==true)return fail("Please confirm permission to contact you about this enquiry",400);
     if(env.TURNSTILE_SECRET_KEY&&!await verifyTurnstile(clean(body["cf-turnstile-response"],2048),request,env.TURNSTILE_SECRET_KEY))return fail("Please complete the security check and try again.",400);
-    const id=crypto.randomUUID(),now=Math.floor(Date.now()/1000),hash=await clientHash(request);
+    const id=crypto.randomUUID(),now=Math.floor(Date.now()/1000),hash=await hashClientIdentifier(request,env);
     if(!await consumeRateLimit(env,hash,now))return fail("Too many enquiries from this connection. Please wait and try again.",429);
     await repo.create(id,{name,email,phone,subject,message},now,hash);
     return json({ok:true,id},201,cors);

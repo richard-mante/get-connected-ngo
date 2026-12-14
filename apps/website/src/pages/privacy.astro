@@ -18,7 +18,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 <h2>Confirmation and future communications</h2>
 <p>Automated confirmation email delivery is not currently configured for community or mentorship submissions. After submitting a form, the website will tell you when email delivery is not enabled. We will not claim an email was sent unless the delivery provider confirms acceptance.</p>
 <h2>Spam prevention and technical information</h2>
-<p>The registration form uses a hidden anti-spam field and rate limiting. A Cloudflare Turnstile check is used only when it has been configured for the service. The API may process a hashed network identifier for abuse prevention; it does not intentionally store the raw IP address in the registration record.</p>
+<p>The registration form uses a hidden anti-spam field and rate limiting. A Cloudflare Turnstile check is used only when it has been configured for the service. The API derives a pseudonymous HMAC-SHA256 identifier from network metadata for abuse-prevention rate limiting using a private Worker secret. Raw IP addresses are not stored in registration records.</p>
 <h2>Mentorship session registrations</h2>
 <p>If you register for a published mentorship session, the website collects your name, email address, country and consent. The details are used to manage your registration and communicate about that session. Session registration records are available only to authorized administrators and can be updated or deleted by the team.</p>
 <h2>Retention, access and deletion</h2>
