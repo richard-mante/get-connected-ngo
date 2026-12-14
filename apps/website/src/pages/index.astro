@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SiteIcon from "../components/SiteIcon.astro";
+import { ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
 const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");
 type PublicItem = { id: string; type: string; title: string; slug: string; summary: string | null; metadata: Record<string, string> | null; publishedAt: number | null };
@@ -27,20 +29,20 @@ const programmes = [
 ---
 <BaseLayout title="GET CONNECTED GLOBAL — From Ghana to the world" description="A youth-driven development initiative bridging classroom education and real-world readiness through mentorship, career development, leadership and meaningful connections.">
 <div class="gc-editorial gc-redesign">
-  <SiteHeader overlay />
+  <SiteHeader current="home" overlay />
   <main>
     <section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
-      <div class="gc-home-hero-media"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90" alt="A diverse group of young people coming together in community" fetchpriority="high" /></div>
+      <div class="gc-home-hero-media"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90" alt="A diverse group of young people coming together in community" fetchpriority="high" /><div class="gc-hero-glass-panel"><span class="gc-hero-glass-icon"><SiteIcon icon={ArrowUpRight01Icon} size={20} /></span><div><strong>People connected by purpose.</strong><span>Learning, mentorship and opportunity.</span></div></div></div>
       <div class="gc-home-hero-inner">
         <p class="gc-home-eyebrow">A youth-driven development initiative</p>
         <h1 id="gc-home-title">From Ghana<br/><em>to the world.</em></h1>
         <p class="gc-home-hero-copy">Bridging the gap between classroom education and real-world readiness—equipping young people to build purpose-driven lives, meaningful careers and stronger communities.</p>
         <div class="gc-home-actions">
-          <a class="gc-home-button" href="/programs">Explore our programmes <span aria-hidden="true">↗</span></a>
-          <a class="gc-home-button gc-home-button-light" href="/about">Our story <span aria-hidden="true">→</span></a>
+          <a class="gc-home-button" href="/programs">Explore our programmes <SiteIcon icon={ArrowUpRight01Icon} size={18} /></a>
+          <a class="gc-home-button gc-home-button-light" href="/about">Our story <SiteIcon icon={ArrowRight02Icon} size={18} /></a>
         </div>
       </div>
-      <div class="gc-home-hero-bottom"><span>Raising the next generation of leaders, innovators and change-makers.</span><a href="#our-purpose">Discover our purpose <span aria-hidden="true">↓</span></a></div>
+      <div class="gc-home-hero-bottom"><span>Raising the next generation of leaders, innovators and change-makers.</span><a href="#our-purpose">Discover our purpose <SiteIcon icon={ArrowRight02Icon} size={16} /></a></div>
     </section>
 
     <div class="gc-home-ribbon" aria-label="Get Connected Global motto"><span aria-hidden="true">✳</span><strong>Your network is your net worth.</strong><span aria-hidden="true">✳</span></div>
@@ -86,7 +88,7 @@ const programmes = [
 
     <section class="gc-home-section gc-home-programs" id="programmes">
       <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Our programme areas</p><h2 class="gc-home-heading">Knowledge for life.<br/><em>Skills for tomorrow.</em></h2></div><a class="gc-home-text-link" href="/programs">Explore programmes <span aria-hidden="true">↗</span></a></div>
+        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Our programme areas</p><h2 class="gc-home-heading">Knowledge for life.<br/><em>Skills for tomorrow.</em></h2></div><a class="gc-home-text-link" href="/programs">Explore programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
         <div class="gc-home-program-grid">
           {programmes.map((programme) => <a class="gc-home-program-card reveal" href={"/programs/" + programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / {programme.number}</small><strong>{programme.title}</strong><p>{programme.description}</p><span class="gc-home-program-learn">Learn more <span aria-hidden="true">↗</span></span></div><b aria-hidden="true">↗</b></div></a>)}
         </div>
@@ -109,7 +111,7 @@ const programmes = [
 
     <section class="gc-home-section gc-home-story-section" id="stories">
       <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Stories and updates</p><h2 class="gc-home-heading">Ideas, people<br/><em>and possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <span aria-hidden="true">↗</span></a></div>
+        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Stories and updates</p><h2 class="gc-home-heading">Ideas, people<br/><em>and possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
         {stories.length ? <div class="gc-home-story-grid">
           <a class="gc-home-story-main reveal" href={"/stories/" + stories[0].slug}><img class="gc-home-story-cover" src={stories[0].metadata?.coverImageId ? apiBase + "/media/" + stories[0].metadata.coverImageId : "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85"} alt="" loading="lazy"/><div><p class="gc-home-kicker">GET CONNECTED GLOBAL</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the GET CONNECTED GLOBAL community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div></a>
           <div class="gc-home-story-side">{stories.slice(1).map((story) => <article class="gc-home-story-item reveal"><small>COMMUNITY STORY</small><h3>{story.title}</h3><a href={"/stories/" + story.slug}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
@@ -119,7 +121,7 @@ const programmes = [
 
     <section class="gc-home-section gc-home-events">
       <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <span aria-hidden="true">↗</span></a></div>
+        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
         {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href={"/events/" + event.slug} aria-label={"View " + event.title}>↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
       </div>
     </section>
