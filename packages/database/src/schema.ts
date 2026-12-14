@@ -121,3 +121,31 @@ export const staffUsers=sqliteTable("staff_users",{
  roleStatus:index("staff_users_role_status_idx").on(table.role,table.status),
  updated:index("staff_users_updated_idx").on(table.updatedAt)
 }));
+
+
+export const adminSessions=sqliteTable("admin_sessions",{
+ tokenHash:text("token_hash").primaryKey(),
+ email:text("email").notNull().references(()=>staffUsers.email,{onDelete:"cascade"}),
+ createdAt:integer("created_at").notNull(),
+ expiresAt:integer("expires_at").notNull(),
+ lastSeenAt:integer("last_seen_at").notNull()
+},table=>({
+ email:index("admin_sessions_email_idx").on(table.email),
+ expiry:index("admin_sessions_expiry_idx").on(table.expiresAt)
+}));
+
+export const staffInvites=sqliteTable("staff_invites",{
+ tokenHash:text("token_hash").primaryKey(),
+ email:text("email").notNull(),
+ role:text("role").notNull(),
+ createdBy:text("created_by").notNull(),
+ createdAt:integer("created_at").notNull(),
+ expiresAt:integer("expires_at").notNull(),
+ usedAt:integer("used_at")
+},table=>({email:index("staff_invites_email_idx").on(table.email)}));
+
+export const authLoginAttempts=sqliteTable("auth_login_attempts",{
+ bucketKey:text("bucket_key").primaryKey(),
+ windowStarted:integer("window_started").notNull(),
+ attempts:integer("attempts").notNull()
+},table=>({window:index("auth_login_attempts_window_idx").on(table.windowStarted)}));
