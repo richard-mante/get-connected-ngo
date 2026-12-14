@@ -2,7 +2,6 @@
 import {useEffect,useState} from "react";
 const API=(process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
 type Settings={volunteerRecruitmentEnabled:string};
-const initial:Settings={volunteerRecruitmentEnabled:"false"};
 export default function SettingsPage(){
  const [enabled,setEnabled]=useState(false);const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [message,setMessage]=useState("");const [failed,setFailed]=useState(false);
  useEffect(()=>{let active=true;(async()=>{try{const response=await fetch(`${API}/api/v1/admin/settings`,{credentials:"include"});if(!response.ok)throw new Error(response.status===401?"Sign in through Cloudflare Access to manage settings.":"Could not load settings.");const data=await response.json() as {settings:Settings};if(active)setEnabled(data.settings.volunteerRecruitmentEnabled==="true");}catch(e){if(active){setFailed(true);setMessage(e instanceof Error?e.message:"Could not load settings.");}}finally{if(active)setLoading(false);}})();return()=>{active=false;};},[]);
