@@ -3,7 +3,7 @@
 ## Implemented in the repository
 
 - Layered staff authorization: Cloudflare Access JWT verification plus active D1 staff records; explicit bootstrap owner configuration; owner-only API endpoints to list, add and deactivate administrator accounts.
-- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and CORS configuration.
+- Worker liveness and readiness endpoints: `/api/health` checks process availability; `/api/ready` verifies D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and the HTTPS API CORS allowlist. R2 bucket CORS still requires a real browser upload test.
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
