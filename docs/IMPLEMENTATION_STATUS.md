@@ -4,7 +4,7 @@
 
 - pnpm/Turborepo monorepo with Astro public site, Next.js admin, Cloudflare Worker API, shared Zod contracts, and D1/Drizzle schema/migrations.
 - Static Astro public website with authored organizational pages, six curated programme focus areas, past-event archive, SEO metadata, canonical URLs, sitemap and robots endpoints.
-- Published CMS programme and story discovery during the Astro build. CMS programme/story routes and sitemap entries are generated from published API content available at build time; newly published content requires a website rebuild/deploy to become a static route.
+- Runtime CMS story and programme delivery through the public Worker API. Indexes and detail pages load current published records without requiring a website rebuild; unpublishing and archiving immediately remove public access.
 - Public Events page loads upcoming published events from the Worker API at runtime, formats dates in Africa/Accra, excludes mentorship sessions from the general event list, and validates external registration URLs.
 - API-backed opportunity, mentorship and community experiences, including public mentor applications, mentee requests, community registrations and mentorship-session registrations.
 - Mentorship session registration validates published session state and start time, rejects closed sessions and duplicate email registrations, and applies D1-backed rate limiting.
@@ -23,7 +23,7 @@
 - Cloudflare D1 and R2 resources are not fully provisioned/verified; Wrangler configuration still requires real account, database and bucket values.
 - Cloudflare Access applications, allowed origins, staff policies and production environment variables must be configured and tested.
 - D1 migrations must be applied in order against the real database. Configure R2 bucket CORS and test upload, metadata completion, preview and deletion against live Cloudflare resources.
-- The public website build needs `PUBLIC_API_BASE_URL` to discover published CMS programme/story routes and generate the corresponding sitemap entries. Runtime API-backed pages/forms also need the public API URL available at build time.
+- The public website requires `PUBLIC_API_BASE_URL` at build time for runtime CMS content, events and public form requests. Configure the Worker API URL in the website deployment environment.
 - The admin application needs `NEXT_PUBLIC_API_BASE_URL` configured for the deployed Worker API.
 - Automated confirmation and programme-update email delivery is not implemented; provider, sender domain and official recipient details need confirmation.
 - Public contact email delivery remains disconnected pending the official email destination and provider.
