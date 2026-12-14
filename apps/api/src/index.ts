@@ -12,8 +12,8 @@ import { handleCommunityRegistrationRoute } from "./features/community-registrat
 import { handleMentorshipRoute } from "./features/mentorship/route";
 import { handleMentorshipSessionRoute } from "./features/mentorship/session-route";
 
-function allowedOrigins(env:Env){return env.ALLOWED_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
-function adminOrigins(env:Env){return env.ADMIN_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
+function allowedOrigins(env:Env){return (env.ALLOWED_ORIGINS??"").split(",").map(s=>s.trim()).filter(Boolean);}
+function adminOrigins(env:Env){return (env.ADMIN_ORIGINS??"").split(",").map(s=>s.trim()).filter(Boolean);}
 function corsHeaders(request:Request,env:Env){
  const origin=request.headers.get("Origin")??"";
  const path=new URL(request.url).pathname;
@@ -26,7 +26,8 @@ function corsHeaders(request:Request,env:Env){
 async function readiness(env:Env){
  const r2SigningConfigured=Boolean(env.R2_ACCOUNT_ID&&env.R2_BUCKET_NAME&&env.R2_ACCESS_KEY_ID&&env.R2_SECRET_ACCESS_KEY);
  const rateLimitSecretConfigured=Boolean(env.RATE_LIMIT_SECRET&&new TextEncoder().encode(env.RATE_LIMIT_SECRET).byteLength>=32);
- const bootstrapConfigured=Boolean(env.ADMIN_BOOTSTRAP_TOKEN&&env.ADMIN_BOOTSTRAP_TOKEN.length>=32);
+ const bootstrapEmails=(env.ADMIN_BOOTSTRAP_EMAILS??"").split(",").map(value=>value.trim()).filter(value=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value));
+ const bootstrapConfigured=Boolean(env.ADMIN_BOOTSTRAP_TOKEN&&env.ADMIN_BOOTSTRAP_TOKEN.length>=32&&bootstrapEmails.length>0);
  const origins=allowedOrigins(env);
  const apiCorsConfigured=origins.length>0&&origins.every(origin=>{
   try{const parsed=new URL(origin);return parsed.protocol==="https:"&&!parsed.hostname.includes("your-domain.org")&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1";}
