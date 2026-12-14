@@ -306,3 +306,5 @@
 .gc-redesign .gc-home-program-meta{flex:1}
 @media(max-width:900px){.gc-redesign .gc-home-impact-heading{grid-template-columns:1fr;gap:1.2rem}.gc-redesign .gc-home-impact-grid{grid-template-columns:1fr}.gc-redesign .gc-home-impact-stat{min-height:0;padding:1.5rem 1.75rem}.gc-redesign .gc-home-impact-value{font-size:clamp(3.4rem,10vw,5rem)}}
 @media(prefers-reduced-motion:reduce){.gc-redesign .gc-home-program-learn span{transition:none}}
+
+.gc-redesign .gc-impact-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
