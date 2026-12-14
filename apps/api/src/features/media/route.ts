@@ -44,7 +44,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
    if(editMedia&&request.method==="DELETE"){
     const record=await env.DB.prepare("SELECT object_key FROM media WHERE id=? LIMIT 1").bind(editMedia[1]).first<{object_key:string}>();
     if(!record)return fail("Media not found",404);
-    const referenced=await env.DB.prepare("SELECT id FROM content WHERE body LIKE ? LIMIT 1").bind(`%/media/${editMedia[1]}%`).first();
+    const referenced=await env.DB.prepare("SELECT id FROM content WHERE body LIKE ? OR metadata LIKE ? LIMIT 1").bind(`%/media/${editMedia[1]}%`, `%${editMedia[1]}%`).first();
     if(referenced)return fail("This media is referenced by content. Remove it from the story before deleting.",409);
     if(await homepageReferences(env,editMedia[1]))return fail("This image is selected on the homepage. Choose a different image in Website content before deleting it.",409);
     await env.MEDIA.delete(record.object_key);
@@ -105,7 +105,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
     const now=Math.floor(Date.now()/1000);
     try{
      await env.DB.prepare("INSERT INTO media (id,object_key,filename,content_type,size,alt,caption,width,height,visibility,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(mediaId,objectKey,filename,contentType,size,alt||null,caption||null,null,null,visibility,now,now).run();
-    }catch{await env.MEDIA.delete(objectKey);return fail("Could not save media metadata",500);}
+    }catch{return fail("Could not save media metadata. The uploaded file was retained so an existing asset cannot be deleted by a failed completion request.",500);}
     const item={id:mediaId,filename,contentType,size,alt:alt||null,caption:caption||null,visibility,url:visibility==="public"?new URL(`/media/${mediaId}`,request.url).toString():new URL(`/api/v1/admin/media/${mediaId}/file`,request.url).toString(),createdAt:now};
     return json({item},201,cors);
    }
