@@ -56,7 +56,7 @@ if (browser) {
   let activeCategory = "all";
 
   const categoryFor = (item: ProgrammeItem) => {
-    const value = item.metadata?.category ?? item.metadata?.categorySlug ?? item.metadata?.programmeCategory ?? "";
+    const value = item.metadata?.category ?? item.metadata?.categorySlug ?? item.metadata?.programmeCategory ?? item.metadata?.programCategory ?? "";
     return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   };
   const render = () => {
