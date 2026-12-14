@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#062f50">
+    <title>You're offline — Get Connected Admin</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: #f4f8fb; color: #102b3e; font: 16px/1.6 system-ui, sans-serif; }
+      main { width: min(100%, 460px); padding: 36px; border: 1px solid #dce8ef; border-radius: 20px; background: white; text-align: center; }
+      img { width: 64px; height: 64px; }
+      h1 { margin: 20px 0 8px; font-size: 1.6rem; }
+      p { color: #6b8291; }
+      button { margin-top: 16px; padding: 12px 20px; border: 0; border-radius: 999px; background: #0879c9; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon-192.svg" alt="">
+      <h1>You're offline</h1>
+      <p>Reconnect to the internet to use the Get Connected admin workspace. For your security, private records and admin pages are not stored for offline access.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
