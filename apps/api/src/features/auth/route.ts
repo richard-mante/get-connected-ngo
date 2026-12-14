@@ -2,7 +2,7 @@ import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 import {requireAdmin,readSessionCookie,sessionCookie,SESSION_SECONDS} from "../../core/access";
 import {digestToken,hashPassword,hmacDigest,randomToken,verifyPassword,DUMMY_PASSWORD_HASH} from "../../core/password";
-const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const validEmail=(value:string)=>value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const validPassword=(value:string)=>value.length>=12&&value.length<=128;
 const bootstrapEmails=(env:Env)=>new Set((env.ADMIN_BOOTSTRAP_EMAILS??"").split(",").map(value=>value.trim().toLowerCase()).filter(validEmail));
 async function body(request:Request){try{return await request.json() as Record<string,unknown>;}catch{return null;}}
