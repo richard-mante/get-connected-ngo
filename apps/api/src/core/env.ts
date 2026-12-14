@@ -2,6 +2,7 @@ export interface Env {
  DB:D1Database;
  MEDIA:R2Bucket;
  ALLOWED_ORIGINS:string;
+ ADMIN_ORIGINS:string;
  RATE_LIMIT_SECRET:string;
  ADMIN_BOOTSTRAP_EMAILS?:string;
  ADMIN_BOOTSTRAP_TOKEN?:string;
