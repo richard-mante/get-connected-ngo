@@ -120,7 +120,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
    if(adminMediaFile&&request.method==="GET"){
     const record=await env.DB.prepare("SELECT object_key,content_type,filename FROM media WHERE id=? LIMIT 1").bind(adminMediaFile[1]).first<{object_key:string;content_type:string;filename:string}>();
     if(!record)return fail("Media not found",404);const object=await env.MEDIA.get(record.object_key);if(!object)return fail("Media not found",404);
-    const headers=new Headers(cors);headers.set("content-type",record.content_type);headers.set("cache-control","private, no-store");headers.set("x-content-type-options","nosniff");headers.set("content-disposition",`inline; filename="${safeFilename(record.filename)}"`);
+    const headers=new Headers({...securityHeaders,...cors});headers.set("content-type",record.content_type);headers.set("cache-control","private, no-store");headers.set("x-content-type-options","nosniff");headers.set("content-disposition",`inline; filename="${safeFilename(record.filename)}"`);
     return new Response(object.body,{headers});
    }
   }
