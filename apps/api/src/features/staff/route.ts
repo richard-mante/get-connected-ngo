@@ -23,8 +23,8 @@ export async function handleStaffRoute(request:Request,env:Env,cors:Record<strin
   const fields=raw as Record<string,unknown>,email=String(fields.email??"").trim().toLowerCase(),role=fields.role===undefined?"admin":fields.role;
   if(!validEmail(email))return fail("Enter a valid staff email address",400);
   if(!roles.includes(role as typeof roles[number]))return fail("Role must be admin or editor",400);
-  const existing=await env.DB.prepare("SELECT email,password_hash FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;password_hash:string|null}>();
-  if(existing?.password_hash)return fail("This staff member already has an account",409);
+  const existing=await env.DB.prepare("SELECT email,role FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;role:string}>();
+  if(existing?.role==="owner")return fail("Owner account invitations cannot be issued from this screen",409);
   const token=randomToken(),tokenHash=await digestToken(token),now=Math.floor(Date.now()/1000),expiresAt=now+60*60*24*7;
   await env.DB.batch([
    env.DB.prepare("DELETE FROM staff_invites WHERE email=? AND used_at IS NULL").bind(email),
