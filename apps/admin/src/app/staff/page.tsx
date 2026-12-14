@@ -27,7 +27,7 @@ export default function StaffAccessPage(){
    const response=await fetch(`${API}/api/v1/admin/staff`,{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({email,role:newRole})});
    const data=await response.json() as {invite?:{token:string};error?:string};
    if(!response.ok)throw new Error(data.error??"Could not create staff invitation.");
-   const link=new URL("/invite",window.location.origin);link.searchParams.set("token",data.invite?.token??"");setInvitationLink(link.toString());
+   const link=new URL("/invite",window.location.origin);link.hash=new URLSearchParams({token:data.invite?.token??""}).toString();setInvitationLink(link.toString());
    setEmail("");setNewRole("admin");setMessage("Invitation created. Copy the secure link and send it privately. It expires in 7 days.");
    await load();
   }catch(cause){setFailed(true);setMessage(cause instanceof Error?cause.message:"Could not create staff invitation.");}
