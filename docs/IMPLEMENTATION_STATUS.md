@@ -15,7 +15,7 @@
 - Mentorship session registration validates published session state and start time, rejects closed sessions and duplicate email registrations, and applies D1-backed rate limiting.
 - Admin CMS for repeatable programme, event and story/news records only; media library, organization settings, enquiry inbox with status/note management and permanent deletion, and protected registration management endpoints. Generic CMS pages and homepage-copy editing are not supported. Organization settings are restricted to operational controls; public contact copy, footer wording and SEO text are not editable there. Fixed website copy and page structure remain code-managed.
 - R2 media workflow with S3 Signature Version 4 presigned PUT URLs, authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, visibility metadata, preview and reference-aware deletion. Browser upload CORS must be configured on the bucket.
-- Email/password session validation for every protected admin API route, exact-origin CORS and Origin checks on authenticated mutations.
+- Email/password session validation for every protected admin API route, exact-origin CORS and a dedicated admin-origin allowlist for Origin checks on authenticated mutations.
 - Public forms include client-side validation and consent. Server-side endpoints include schema validation and honeypot handling; D1 rate limits use HMAC-SHA256 identifiers derived from network metadata and keyed with the private Worker `RATE_LIMIT_SECRET`.
 - Automated email confirmations are not configured. Community and mentorship submission feedback explicitly avoids claiming that an email was sent when delivery is unavailable.
 - CI workflow runs workspace checks, lint/static checks and builds on pushes and pull requests targeting main.
@@ -28,7 +28,7 @@
 - Cloudflare D1 and R2 resources are not fully provisioned/verified; Wrangler configuration still requires real account, database and bucket values.
 - The public site's Cloudflare Pages project name and the Next.js admin hosting target still need to be confirmed/configured; the repository does not currently provide an admin deployment script.
 - An encrypted D1 + R2 backup script and restore runbook are now in the repository; the independent destination, schedule, retention policy and full restore drill remain outstanding.
-- Production `ALLOWED_ORIGINS`, bootstrap allowlist and secrets must be configured; password sign-in, invitation acceptance, role boundaries and session revocation must be tested against production resources.
+- Production `ALLOWED_ORIGINS`, `ADMIN_ORIGINS`, bootstrap allowlist and secrets must be configured; password sign-in, invitation acceptance, role boundaries and session revocation must be tested against production resources.
 - D1 migrations must be applied in order against the real database. Configure R2 bucket CORS and test upload, metadata completion, preview and deletion against live Cloudflare resources.
 - Production website builds now require a valid HTTPS `PUBLIC_API_BASE_URL`; configure the Worker API URL and allowlist the exact website origin in Worker CORS.
 - Production admin builds now require a valid HTTPS `NEXT_PUBLIC_API_BASE_URL` for the deployed Worker API.
@@ -41,7 +41,7 @@
 
 ## Environment and deployment setup
 
-- Configure Worker variables: `ALLOWED_ORIGINS`, `ADMIN_BOOTSTRAP_EMAILS`, `R2_ACCOUNT_ID` and `R2_BUCKET_NAME`.
+- Configure Worker variables: `ALLOWED_ORIGINS`, `ADMIN_ORIGINS`, `ADMIN_BOOTSTRAP_EMAILS`, `R2_ACCOUNT_ID` and `R2_BUCKET_NAME`.
 - Configure `ADMIN_BOOTSTRAP_TOKEN` (until owner setup), `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `RATE_LIMIT_SECRET` as Worker secrets, never committed source values.
 - Create the D1 database and R2 bucket; replace placeholders and verify identifiers.
 - Configure `NEXT_PUBLIC_API_BASE_URL` for the admin build.
