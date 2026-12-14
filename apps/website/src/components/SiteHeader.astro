@@ -26,7 +26,7 @@ const involvementLinks = [
   </a>
   <nav id="site-navigation" class="origin-nav" data-nav aria-label="Main navigation">
     <a href="/" aria-current={current === "home" ? "page" : undefined}>Home</a>
-    <div class="origin-nav-group" data-nav-group>
+    <div class:list={["origin-nav-group", current === "about" && "is-current"]} data-nav-group>
       <div class="origin-nav-parent"><a href="/about" aria-current={current === "about" ? "page" : undefined}>About Us</a><button class="origin-nav-dropdown-toggle" type="button" data-dropdown-toggle aria-label="Show About Us submenu" aria-expanded="false" aria-controls="about-submenu"><SiteIcon icon={ArrowDown01Icon} size={16} /></button></div>
       <div class="origin-nav-dropdown" id="about-submenu" data-dropdown-menu>{aboutLinks.map((item) => <a href={item.href}>{item.label}</a>)}</div>
     </div>
@@ -34,7 +34,7 @@ const involvementLinks = [
     <a href="/opportunities" aria-current={current === "opportunities" ? "page" : undefined}>Opportunities</a>
     <a href="/#impact">Impact</a>
     <a href="/stories" aria-current={current === "stories" ? "page" : undefined}>Stories</a>
-    <div class="origin-nav-group" data-nav-group>
+    <div class:list={["origin-nav-group", current === "get-involved" && "is-current"]} data-nav-group>
       <div class="origin-nav-parent"><a href="/get-involved" aria-current={current === "get-involved" ? "page" : undefined}>Get Involved</a><button class="origin-nav-dropdown-toggle" type="button" data-dropdown-toggle aria-label="Show Get Involved submenu" aria-expanded="false" aria-controls="involved-submenu"><SiteIcon icon={ArrowDown01Icon} size={16} /></button></div>
       <div class="origin-nav-dropdown" id="involved-submenu" data-dropdown-menu>{involvementLinks.map((item) => <a href={item.href}>{item.label}</a>)}</div>
     </div>
