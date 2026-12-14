@@ -1,15 +1,12 @@
 import type {Env} from "../../core/env";
+import {hashClientIdentifier} from "../../core/rate-limit";
 import {error,json} from "../../core/http";
 import {CommunityRepository,type CommunityStatus} from "./repository";
 import {CommunityRegistrationService} from "./service";
 type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
 const statuses:CommunityStatus[]=["new","reviewed","archived"];
 const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().slice(0,max):"";
-async function clientHash(request:Request){
- const ip=request.headers.get("CF-Connecting-IP")??"unknown",agent=request.headers.get("user-agent")??"";
- const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip+"|"+agent));
- return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");
-}
+
 async function consumeRateLimit(env:Env,key:string,now:number){
  const windowSeconds=600,maximum=5,cutoff=now-windowSeconds;
  await env.DB.prepare("DELETE FROM enquiry_rate_limits WHERE window_started < ?").bind(now-86400).run();
@@ -29,7 +26,7 @@ export async function handleCommunityRegistrationRoute(request:Request,env:Env,c
   if(clean(body.website,200))return json({ok:true},202,cors);
   const parsed=service.parseInput(body);if("error"in parsed)return fail(parsed.error,400);
   if(env.TURNSTILE_SECRET_KEY&&!await verifyTurnstile(clean(body["cf-turnstile-response"],2048),request,env.TURNSTILE_SECRET_KEY))return fail("Please complete the security check and try again.",400);
-  const now=Math.floor(Date.now()/1000),hash=await clientHash(request);
+  const now=Math.floor(Date.now()/1000),hash=await hashClientIdentifier(request,env);
   if(!await consumeRateLimit(env,hash,now))return fail("Too many registration attempts. Please wait and try again.",429);
   if(await repo.findByEmail(parsed.input.email))return fail("This email address is already registered.",409);
   const id=crypto.randomUUID();
