@@ -463,3 +463,141 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Site-wide visual refinement
+   Informed by Frontend Design, Better Web UI, Refactoring UI and
+   Vercel's web interface guidelines: remove decoration that competes
+   with content, strengthen hierarchy and keep controls clear. */
+
+/* Remove ornamental rings, dots, star marks and short line motifs. */
+.gc-editorial .gc-hero:before,
+.gc-redesign .gc-home-cta:after {
+  content: none;
+  display: none;
+}
+
+.gc-editorial .origin-eyebrow > span,
+.gc-inner-page .stories-heading .kicker:before,
+.gc-redesign .gc-home-eyebrow:before,
+.gc-redesign .gc-home-kicker:before,
+.gc-redesign .gc-home-ribbon > span {
+  display: none;
+  content: none;
+}
+
+/* Replace circular number and arrow ornaments with quiet, useful shapes. */
+.gc-redesign .gc-home-principle-index {
+  width: auto;
+  height: auto;
+  min-width: 2.35rem;
+  min-height: 2.1rem;
+  padding: .45rem .55rem;
+  border-radius: .45rem;
+}
+
+.gc-redesign .gc-home-hero-bottom a span,
+.gc-redesign .gc-home-program-meta b,
+.gc-redesign .gc-home-event > a,
+.gc-editorial .origin-story-item > b,
+.gc-inner-page .round,
+.gc-editorial .origin-menu {
+  border-radius: .55rem;
+}
+
+.gc-editorial .origin-menu {
+  width: 44px;
+  height: 44px;
+}
+
+/* Keep buttons confident and contemporary without capsule silhouettes. */
+.gc-editorial .origin-header-cta,
+.gc-editorial .origin-pill-button,
+.gc-redesign .gc-home-button,
+.gc-inner-page .button,
+.gc-inner-page .stories-empty a,
+.enquiry-form button,
+.volunteer-form button,
+.gc-editorial .origin-nav-mobile-cta {
+  border-radius: .65rem;
+}
+
+/* Use a quiet solid outline for empty states instead of dashed decoration. */
+.gc-editorial .origin-stories-empty,
+.gc-inner-page .stories-empty,
+.gc-inner-page .story-not-found,
+.gc-redesign .gc-home-empty,
+.gc-opportunities-page .gc-opportunity-empty,
+.gc-mentorship-page .gc-mentorship-empty {
+  border-style: solid;
+}
+
+/* Consistent, restrained card treatment across public pages. */
+.gc-redesign .gc-home-program-card,
+.gc-redesign .gc-home-story-item,
+.gc-redesign .gc-home-event,
+.gc-editorial .origin-program-card,
+.gc-editorial .gc-event-cards .origin-program-card,
+.gc-inner-page .past-event-cards .past-event-card {
+  box-shadow: none;
+}
+
+.gc-redesign .gc-home-program-card {
+  overflow: hidden;
+}
+
+.gc-redesign .gc-home-program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(6, 47, 80, .09);
+}
+
+.gc-redesign .gc-home-program-image img,
+.gc-editorial .gc-event-cards .origin-program-image img,
+.gc-inner-page .past-event-cards .past-event-card .origin-program-image img {
+  transition: transform .45s ease;
+}
+
+.gc-redesign .gc-home-program-card:hover img,
+.gc-editorial .gc-event-cards .origin-program-card:hover .origin-program-image img,
+.gc-inner-page .past-event-cards .past-event-card:hover .origin-program-image img {
+  transform: scale(1.025);
+}
+
+/* Make keyboard focus and touch targets predictable. */
+.gc-editorial a,
+.gc-inner-page a,
+.gc-editorial button,
+.gc-inner-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gc-editorial .origin-header-cta,
+.gc-editorial .origin-pill-button,
+.gc-redesign .gc-home-button,
+.gc-inner-page .button,
+.gc-inner-page .stories-empty a {
+  min-height: 48px;
+}
+
+@media (max-width: 760px) {
+  .gc-redesign .gc-home-principles {
+    gap: 0;
+  }
+
+  .gc-redesign .gc-home-principle {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+
+  .gc-redesign .gc-home-principle h3 {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-redesign .gc-home-program-card,
+  .gc-redesign .gc-home-program-image img,
+  .gc-editorial .gc-event-cards .origin-program-image img,
+  .gc-inner-page .past-event-cards .past-event-card .origin-program-image img {
+    transition: none;
+  }
+}
