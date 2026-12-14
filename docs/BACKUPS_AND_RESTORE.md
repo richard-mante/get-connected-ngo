@@ -83,7 +83,7 @@ Example command (replace the timestamp with the verified restore point):
 pnpm --filter @get-connected/api exec wrangler d1 time-travel restore get-connected --timestamp "YYYY-MM-DDTHH:MM:SSZ"
 ```
 
-Cloudflare's Time Travel retention depends on the account plan. Do not assume a manual SQL export can be applied over an existing populated database safely; import it into a new empty database during a restore drill, or follow a reviewed production cutover plan.
+Cloudflare's Time Travel retention depends on the account plan. Do not assume a manual SQL export can be applied over an existing populated database safely; import it into a new empty database during a restore drill, or follow a reviewed production cutover plan. See the [official D1 Time Travel documentation](https://developers.cloudflare.com/d1/reference/time-travel/) and [D1 import/export guide](https://developers.cloudflare.com/d1/best-practices/import-export-data/).
 
 ## Operational gaps still requiring completion
 
