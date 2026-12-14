@@ -9,9 +9,8 @@ async function body(request:Request){try{return await request.json() as Record<s
 async function createSession(email:string,env:Env,cors:Record<string,string>){
  const token=randomToken(),tokenHash=await digestToken(token),now=Math.floor(Date.now()/1000);
  await env.DB.prepare("INSERT INTO admin_sessions (token_hash,email,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?)").bind(tokenHash,email,now,now+SESSION_SECONDS,now).run();
- const headers={...cors,"set-cookie":sessionCookie(token),"cache-control":"no-store"};
  const staff=await env.DB.prepare("SELECT email,role FROM staff_users WHERE email=? AND status='active' LIMIT 1").bind(email).first<{email:string;role:string}>();
- return json({user:staff},200,headers);
+ return json({user:staff},200,{...cors,"set-cookie":sessionCookie(token),"cache-control":"no-store"});
 }
 export async function handleAuthRoute(request:Request,env:Env,cors:Record<string,string>):Promise<Response|null>{
  const path=new URL(request.url).pathname;
@@ -27,7 +26,7 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   const now=Math.floor(Date.now()/1000),ip=request.headers.get("cf-connecting-ip")??"unknown";
   await env.DB.prepare("DELETE FROM admin_sessions WHERE expires_at<=?").bind(now).run();
   await env.DB.prepare("DELETE FROM auth_login_attempts WHERE window_started<?").bind(now-86400).run();
-  const bucket=await hmacDigest(`${email}|${ip}`,env.RATE_LIMIT_SECRET);
+  const bucket=await hmacDigest(email+"|"+ip,env.RATE_LIMIT_SECRET);
   await env.DB.prepare("INSERT INTO auth_login_attempts (bucket_key,window_started,attempts) VALUES (?,?,1) ON CONFLICT(bucket_key) DO UPDATE SET window_started=CASE WHEN window_started<? THEN excluded.window_started ELSE window_started END,attempts=CASE WHEN window_started<? THEN 1 ELSE attempts+1 END").bind(bucket,now,now-900,now-900).run();
   const attempt=await env.DB.prepare("SELECT attempts FROM auth_login_attempts WHERE bucket_key=?").bind(bucket).first<{attempts:number}>();
   if(!attempt||attempt.attempts>8)return fail("Too many sign-in attempts. Try again in 15 minutes.",429);
@@ -47,7 +46,7 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   if(!env.ADMIN_BOOTSTRAP_TOKEN||env.ADMIN_BOOTSTRAP_TOKEN.length<32||!token||await digestToken(token)!==await digestToken(env.ADMIN_BOOTSTRAP_TOKEN))return fail("Setup is not authorized",403);
   if(!bootstrapEmails(env).has(email))return fail("This email is not an approved initial owner",403);
   if(!validPassword(password))return fail("Use a password with at least 12 characters",400);
-  const existing=await env.DB.prepare("SELECT email,role,password_hash FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;role:string;password_hash:string|null}>();
+  const existing=await env.DB.prepare("SELECT email,role FROM staff_users WHERE email=? LIMIT 1").bind(email).first<{email:string;role:string}>();
   const anyOwner=await env.DB.prepare("SELECT email FROM staff_users WHERE role='owner' LIMIT 1").first<{email:string}>();
   if(anyOwner&&(!existing||existing.role!=="owner"))return fail("An owner account has already been configured",409);
   const now=Math.floor(Date.now()/1000),passwordHash=await hashPassword(password);
@@ -56,23 +55,6 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
    env.DB.prepare("DELETE FROM admin_sessions WHERE email=?").bind(email)
   ]);
   return createSession(email,env,cors);
- }
- if(path==="/api/v1/auth/invitations/accept"&&request.method==="POST"){
-  const fields=await body(request);if(!fields)return fail("Invalid invitation request",400);
-  const token=String(fields.token??""),password=String(fields.password??"");
-  if(!/^[A-Za-z0-9_-]{30,80}$/.test(token))return fail("This invitation is invalid or expired",400);
-  if(!validPassword(password))return fail("Use a password with at least 12 characters",400);
-  const tokenHash=await digestToken(token),now=Math.floor(Date.now()/1000);
-  const invite=await env.DB.prepare("SELECT email,role FROM staff_invites WHERE token_hash=? AND used_at IS NULL AND expires_at>? LIMIT 1").bind(tokenHash,now).first<{email:string;role:"admin"|"editor"}>();
-  if(!invite)return fail("This invitation is invalid or expired",400);
-  const passwordHash=await hashPassword(password),redemptionNonce=randomToken();
-  const results=await env.DB.batch([
-   env.DB.prepare("UPDATE staff_invites SET used_at=?,acceptance_nonce=? WHERE token_hash=? AND used_at IS NULL AND expires_at>?").bind(now,redemptionNonce,tokenHash,now),
-   env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at,password_hash) SELECT email,role,'active',?,?,? FROM staff_invites WHERE token_hash=? AND acceptance_nonce=? AND 1=1 ON CONFLICT(email) DO UPDATE SET role=excluded.role,status='active',password_hash=excluded.password_hash,updated_at=excluded.updated_at").bind(now,now,passwordHash,tokenHash,redemptionNonce),
-   env.DB.prepare("DELETE FROM admin_sessions WHERE email=(SELECT email FROM staff_invites WHERE token_hash=? AND acceptance_nonce=?)").bind(tokenHash,redemptionNonce)
-  ]);
-  if(!results[1]?.meta?.changes)return fail("This invitation has already been used or expired",409);
-  return createSession(invite.email,env,cors);
  }
  return fail("Method not allowed",405);
 }
