@@ -29,7 +29,14 @@ async function check(label, url, validate) {
       signal: AbortSignal.timeout(timeoutMs),
       redirect: "follow",
     });
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    if (!response.ok) {
+      let detail = "";
+      try {
+        const body = await response.json();
+        if (body?.checks) detail = " — readiness checks: " + JSON.stringify(body.checks);
+      } catch {}
+      throw new Error("HTTP " + response.status + detail);
+    }
     const detail = validate ? await validate(response) : "HTTP " + response.status;
     results.push({ label, ok: true, detail });
   } catch (error) {
