@@ -52,6 +52,7 @@ export async function handleAuthRoute(request:Request,env:Env,cors:Record<string
   if(anyOwner&&(!existing||existing.role!=="owner"))return fail("An owner account has already been configured",409);
   const now=Math.floor(Date.now()/1000),passwordHash=await hashPassword(password);
   await env.DB.prepare("INSERT INTO staff_users (email,role,status,created_at,updated_at,password_hash) VALUES (?,'owner','active',?,?,?) ON CONFLICT(email) DO UPDATE SET role='owner',status='active',password_hash=excluded.password_hash,updated_at=excluded.updated_at").bind(email,now,now,passwordHash).run();
+  await env.DB.prepare("DELETE FROM admin_sessions WHERE email=?").bind(email).run();
   return createSession(email,env,cors);
  }
  if(path==="/api/v1/auth/invitations/accept"&&request.method==="POST"){
