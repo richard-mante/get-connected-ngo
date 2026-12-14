@@ -8,8 +8,8 @@
   // ADMIN_BOOTSTRAP_EMAILS is the comma-separated allowlist for the initial owner.
   "vars": {
     "APP_ENV": "production",
-    "ALLOWED_ORIGINS": "https://admin.your-domain.org,https://your-domain.org,http://localhost:3000",
-    "ADMIN_ORIGINS": "https://admin.your-domain.org,http://localhost:3000",
+    "ALLOWED_ORIGINS": "https://admin.your-domain.org,https://your-domain.org",
+    "ADMIN_ORIGINS": "https://admin.your-domain.org",
     "ADMIN_BOOTSTRAP_EMAILS": "",
     "R2_ACCOUNT_ID": "0f3ad96805d288741f757442f944db05",
     "R2_BUCKET_NAME": "get-connected-media"
