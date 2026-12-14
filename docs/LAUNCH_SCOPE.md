@@ -17,7 +17,7 @@ Sponsorships and donations must not be introduced unless the organization explic
 - Astro generates the public website as static files. The public pages remain fast and can be served independently of a running web server.
 - Authored pages and the six curated programme focus areas are included in the website source.
 - Published CMS programme and story routes are discovered during the website build. New or changed CMS programme/story content therefore appears publicly after a successful website rebuild and deployment.
-- The sitemap is generated as part of the static build and includes the authored routes plus published CMS programme/story routes available to the build.
+- The sitemap is generated as part of the static build and includes authored routes plus published CMS programme/story routes available to the build.
 - The Events page fetches published upcoming events from the Worker API in the visitor's browser. Past-event archive items remain authored in the website.
 - Opportunities, mentorship, community registration, and other API-backed public experiences require the Worker API to be deployed and reachable. Their failure states must be honest and must not claim a submission succeeded when it did not.
 - The website build should receive `PUBLIC_API_BASE_URL` so it can discover published CMS programme/story routes and produce an up-to-date sitemap. If the API is unavailable during build, fallback behavior may omit CMS routes; this must be treated as a deployment warning and verified before release.
@@ -25,8 +25,7 @@ Sponsorships and donations must not be introduced unless the organization explic
 
 ## 2. CMS content types
 
-Staff CMS workflows cover:
-- Pages and structured content.
+Staff CMS workflows cover only repeatable, publishable records and operational data:
 - Programs (title, slug, summary, body, metadata, publication state).
 - Stories/news (title, slug, summary, body, publication state and publication date).
 - Events (title, slug, summary, body, start/end date and timezone, location/online details, optional external registration URL, publication state).
@@ -34,7 +33,7 @@ Staff CMS workflows cover:
 - Organization settings and enquiry management.
 - Community registrations and mentorship applications, requests, programmes, sessions and session registrations.
 
-Published content must be validated and safely rendered. Public pages must not render arbitrary unsafe HTML from CMS content.
+The CMS must never edit fixed website copy or page structure. Homepage text, About page, mission, vision, navigation, footer, and other fixed organizational copy are maintained in the website source and changed through code review. CMS content types are limited to programmes, stories/news, and events; opportunities and operational submissions use their dedicated workflows. Do not add a page builder or generic page content type.\n\nPublished content must be validated and safely rendered. Public pages must not render arbitrary unsafe HTML from CMS content.
 
 ## 3. Public participation and submissions
 
