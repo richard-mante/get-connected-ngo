@@ -17,7 +17,7 @@ import {
 
 type NavigationItem = { label: string; href: string; icon: ComponentProps<typeof HugeiconsIcon>["icon"]; group?: string; type?: "program" | "event" };
 type StaffRole = "owner" | "admin" | "editor";
-const API = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\\/$/, "");
+const API = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");
 const editorNavigation = new Set(["Overview", "Content library", "Programs", "Events", "Media gallery"]);
 
 const navigation: NavigationItem[] = [
