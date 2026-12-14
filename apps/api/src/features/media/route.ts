@@ -108,9 +108,10 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
      await env.DB.prepare("INSERT INTO media (id,object_key,filename,content_type,size,alt,caption,width,height,visibility,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(mediaId,objectKey,filename,contentType,size,alt||null,caption||null,null,null,visibility,now,now).run();
     }catch{
      let existingRecord:{id:string}|null=null;
-     try{existingRecord=await env.DB.prepare("SELECT id FROM media WHERE id=? LIMIT 1").bind(mediaId).first<{id:string}>();}catch{}
-     if(!existingRecord){try{await env.MEDIA.delete(objectKey);}catch{}}
-     return fail(existingRecord?"Media metadata already exists; the existing asset was retained.":"Could not save media metadata. Cleanup of the unregistered upload was attempted.",500);
+     let lookupSucceeded=false;
+     try{existingRecord=await env.DB.prepare("SELECT id FROM media WHERE id=? LIMIT 1").bind(mediaId).first<{id:string}>();lookupSucceeded=true;}catch{}
+     if(lookupSucceeded&&!existingRecord){try{await env.MEDIA.delete(objectKey);}catch{}}
+     return fail(existingRecord?"Media metadata already exists; the existing asset was retained.":lookupSucceeded?"Could not save media metadata. Cleanup of the unregistered upload was attempted.":"Could not confirm media metadata state; the uploaded file was retained for safety.",500);
     }
     const item={id:mediaId,filename,contentType,size,alt:alt||null,caption:caption||null,visibility,url:visibility==="public"?new URL(`/media/${mediaId}`,request.url).toString():new URL(`/api/v1/admin/media/${mediaId}/file`,request.url).toString(),createdAt:now};
     return json({item},201,cors);
