@@ -33,7 +33,7 @@
 - Full SEO/structured-data review, accessibility audit, security review, backups/restore test and deployment smoke tests remain outstanding.
 - Approved official content, imagery, contact details, domain and staff access list must be confirmed before launch.
 
-- The API exposes `/api/health` for liveness and `/api/ready` for readiness checks covering D1 migration availability, R2 binding access, Access configuration, R2 signing credentials and CORS configuration. The readiness endpoint must return HTTP 200 before launch.\n\n## Environment and deployment setup
+- The API exposes `/api/health` for liveness and `/api/ready` for readiness checks covering D1 migration availability, an active/bootstrap owner, R2 binding access, Access configuration, R2 signing credentials and CORS configuration. The readiness endpoint must return HTTP 200 before launch.\n\n## Environment and deployment setup
 
 - Configure Worker variables: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ALLOWED_ORIGINS`, `R2_ACCOUNT_ID` and `R2_BUCKET_NAME`.
 - Configure `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` as Worker secrets, never committed source values.
