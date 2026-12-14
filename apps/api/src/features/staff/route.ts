@@ -2,7 +2,7 @@ import type {Env} from "../../core/env";
 import {error,json} from "../../core/http";
 import {requireOwner} from "../../core/access";
 import {digestToken,randomToken} from "../../core/password";
-const validEmail=(value:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const validEmail=(value:string)=>value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const roles=["admin","editor"] as const;
 export async function handleStaffRoute(request:Request,env:Env,cors:Record<string,string>):Promise<Response|null>{
  const path=new URL(request.url).pathname;
