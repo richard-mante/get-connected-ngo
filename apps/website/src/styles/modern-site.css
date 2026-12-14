@@ -1115,3 +1115,17 @@ body { color: var(--gc-ink); background: #fff; }
   .gc-redesign .gc-home-text-link svg,
   .gc-redesign .gc-home-button svg { transition: none; }
 }
+
+.gc-editorial .origin-nav-group.is-current > .origin-nav-parent > a {
+  color: var(--gc-blue-deep);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: var(--gc-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .45rem;
+}
+.gc-editorial .origin-nav-dropdown a[aria-current="location"] {
+  background: #e4f3f8;
+  color: var(--gc-blue-deep);
+  font-weight: 700;
+}
