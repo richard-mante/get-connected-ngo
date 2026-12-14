@@ -22,7 +22,9 @@ export class OpportunityService{
   return {id,...input,applicationUrl:input.applicationUrl||null,publishedAt,createdAt:now,updatedAt:now};
  }
  async update(id:string,input:OpportunityInput){
-  const now=Math.floor(Date.now()/1000),publishedAt=input.status==="published"?now:null;
+  const now=Math.floor(Date.now()/1000),existing=await this.repository.findById(id);
+  if(!existing)return null;
+  const publishedAt=input.status==="published"?(existing.publishedAt??now):null;
   const result=await this.repository.update(id,input,now,publishedAt);
   return result.meta.changes?{id,...input,applicationUrl:input.applicationUrl||null,publishedAt,updatedAt:now}:null;
  }
