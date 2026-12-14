@@ -12,18 +12,18 @@ const programmes = [{"slug":"career-development","title":"Career Development","s
 <section class="gc-home-section gc-home-programs gc-program-list-section"><div class="gc-home-program-grid">
 {programmes.map((programme,index)=><a class="gc-home-program-card" href={"/programs/"+programme.slug}><div class="gc-home-program-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div><div class="gc-home-program-meta"><div><small>PROGRAMME / 0{index+1}</small><strong>{programme.title}</strong><p>{programme.short}</p></div><b aria-hidden="true">↗</b></div></a>)}
 </div></section>
-<section class="gc-cms-program-section" aria-labelledby="gc-cms-program-heading" data-program-list data-api-base={import.meta.env.PUBLIC_API_BASE_URL??""} hidden><div class="origin-programs-heading"><div><p class="kicker">MORE WAYS TO GROW</p><h2 id="gc-cms-program-heading">Published <em>programmes.</em></h2></div></div><div class="gc-cms-program-grid"></div></section>
+<section class="gc-cms-program-section" aria-labelledby="gc-cms-program-heading" data-program-list data-api-base={import.meta.env.PUBLIC_API_BASE_URL??""} hidden><div class="origin-programs-heading"><div><p class="kicker">MORE WAYS TO GROW</p><h2 id="gc-cms-program-heading">Published <em>programmes.</em></h2></div></div><div class="gc-cms-program-grid"></div><p data-program-error role="status" hidden>Published programmes are temporarily unavailable.</p></section>
 <section class="about-join"><p class="kicker">Your next step starts today</p><h2>Grow with<br/><em>GET CONNECTED.</em></h2><p>Explore ways to join our community, volunteer, mentor or connect with our team.</p><a class="button" href="/get-involved">Get involved</a></section>
 </main><SiteFooter footerText="Your network is your net worth."/></div>
 <script>
 const section=document.querySelector<HTMLElement>("[data-program-list]");
 if(section){
  const apiBase=(section.dataset.apiBase??"").replace(/\/$/,"");
- const grid=section.querySelector<HTMLElement>(".gc-cms-program-grid");
+ const grid=section.querySelector<HTMLElement>(".gc-cms-program-grid");const error=section.querySelector<HTMLElement>("[data-program-error]");
  fetch(apiBase+"/api/v1/content?type=program").then(async response=>{if(!response.ok)throw new Error("Unable to load programmes");return await response.json() as {items?:{title:string;slug:string;summary:string|null}[]};}).then(data=>{
   const items=data.items??[];if(!grid||!items.length)return;
   items.forEach((item,index)=>{const card=document.createElement("a");card.className="gc-cms-program-card";card.href="/content?type=program&slug="+encodeURIComponent(item.slug);const label=document.createElement("span");label.textContent="PROGRAMME / "+String(index+1).padStart(2,"0");const title=document.createElement("strong");title.textContent=item.title;const summary=document.createElement("p");summary.textContent=item.summary??"Explore this programme from GET CONNECTED GLOBAL.";const action=document.createElement("b");action.textContent="Explore programme ↗";card.append(label,title,summary,action);grid.append(card);});section.hidden=false;
- }).catch(()=>{});
+ }).catch(()=>{if(error){error.hidden=false;section.hidden=false;}});
 }
 </script>
 </BaseLayout>
