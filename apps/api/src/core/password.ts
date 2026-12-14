@@ -29,3 +29,5 @@ export async function hmacDigest(value:string,secret:string){
  const signature=await crypto.subtle.sign("HMAC",key,encoder.encode(value));
  return Array.from(new Uint8Array(signature),byte=>byte.toString(16).padStart(2,"0")).join("");
 }
+
+export const DUMMY_PASSWORD_HASH="pbkdf2-sha256$310000$Z2V0LWNvbm5lY3RlZC1kdW1teQ==$CKiM4dHur8lgZGOhoR+tSWi7cN8aKpM2opDVWwsMhGA=";
