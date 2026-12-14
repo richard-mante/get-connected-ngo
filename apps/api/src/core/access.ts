@@ -7,10 +7,10 @@ export const SESSION_SECONDS=60*60*24*7;
 export function readSessionCookie(request:Request){
  const cookie=request.headers.get("cookie")??"";
  const item=cookie.split(";").map(value=>value.trim()).find(value=>value.startsWith(SESSION_COOKIE+"="));
- return item?decodeURIComponent(item.slice(SESSION_COOKIE.length+1)):"";
+ return item?item.slice(SESSION_COOKIE.length+1):"";
 }
 export function sessionCookie(token:string,maxAge=SESSION_SECONDS){
- return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+ return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=None`;
 }
 export async function requireAdmin(request:Request,env:Env):Promise<StaffIdentity|null>{
  const token=readSessionCookie(request);if(!token)return null;
@@ -22,7 +22,7 @@ export async function requireAdmin(request:Request,env:Env):Promise<StaffIdentit
    const path=new URL(request.url).pathname;
    const contentAccess=path.startsWith("/api/v1/admin/content");
    const mediaAccess=path.startsWith("/api/v1/admin/media")&&request.method!=="DELETE";
-   const sessionAccess=path==="/api/v1/auth/session"&&request.method==="GET";
+   const sessionAccess=(path==="/api/v1/auth/session"||path==="/api/v1/admin/session")&&request.method==="GET";
    if(!contentAccess&&!mediaAccess&&!sessionAccess)return null;
   }
   return {email:staff.email,role:staff.role};
