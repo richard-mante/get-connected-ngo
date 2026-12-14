@@ -6,6 +6,12 @@ import {MentorshipSessionRepository,type SessionRegistrationStatus} from "./sess
 type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
 const statuses:SessionRegistrationStatus[]=["new","confirmed","cancelled"];
 const clean=(value:unknown,max:number)=>typeof value==="string"?value.trim().slice(0,max):"";
+async function verifyTurnstile(token:string,request:Request,secret:string){
+ if(!token)return false;
+ const payload=new URLSearchParams({secret,response:token});
+ const ip=request.headers.get("CF-Connecting-IP");if(ip)payload.set("remoteip",ip);
+ try{const response=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:payload});if(!response.ok)return false;const result=await response.json() as {success?:boolean};return result.success===true;}catch{return false;}
+}
 async function clientHash(request:Request){const ip=request.headers.get("CF-Connecting-IP")??"unknown",agent=request.headers.get("user-agent")??"";const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip+"|"+agent));return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");}
 async function consumeRateLimit(env:Env,key:string,now:number){const cutoff=now-600,maximum=5;await env.DB.prepare("DELETE FROM enquiry_rate_limits WHERE window_started < ?").bind(now-86400).run();const {results}=await env.DB.prepare("INSERT INTO enquiry_rate_limits (key,window_started,count) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET window_started=CASE WHEN window_started<=? THEN ? ELSE window_started END,count=CASE WHEN window_started<=? THEN 1 ELSE count+1 END WHERE window_started<=? OR count<? RETURNING count").bind("session-registration:"+key,now,cutoff,now,cutoff,cutoff,maximum).all<{count:number}>();return Boolean(results?.length);}
 export async function handleMentorshipSessionRoute(request:Request,env:Env,cors:Record<string,string>,authenticate:Auth):Promise<Response|null>{
@@ -20,6 +26,7 @@ export async function handleMentorshipSessionRoute(request:Request,env:Env,cors:
   if(!content||content.type!=="event"||content.metadata?.eventCategory!=="mentorship_session")return fail("Mentorship session not found",404);
   const startAt=content.metadata.startAt;if(!startAt||!Number.isFinite(Date.parse(startAt)))return fail("This session does not have a valid start time.",409);
   if(Date.parse(startAt)<=Date.now())return fail("Registration for this session has closed.",410);
+  if(env.TURNSTILE_SECRET_KEY&&!await verifyTurnstile(clean(body["cf-turnstile-response"],2048),request,env.TURNSTILE_SECRET_KEY))return fail("Please complete the security check and try again.",400);
   const now=Math.floor(Date.now()/1000),hash=await clientHash(request);if(!await consumeRateLimit(env,hash,now))return fail("Too many registration attempts. Please wait and try again.",429);
   if(await repo.findBySessionEmail(content.id,parsed.data.email))return fail("This email is already registered for this session.",409);
   const id=crypto.randomUUID();try{await repo.create(id,content.id,content.slug,parsed.data,now);}catch{if(await repo.findBySessionEmail(content.id,parsed.data.email))return fail("This email is already registered for this session.",409);return fail("Could not save your registration. Please try again.",500);}
