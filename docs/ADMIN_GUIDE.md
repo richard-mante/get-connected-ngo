@@ -1,51 +1,45 @@
 # Get Connected — staff guide
 
-This guide describes the admin/CMS tools retained in the repository and the current public website behaviour. Admin access is protected by Cloudflare Access.
+The staff workspace is protected by Cloudflare Access. Use it to manage repeatable published content and operational submissions, not to rewrite the organization's website.
 
-## Important: public website is currently API-independent
-The public Astro website is maintained directly in `apps/website/src`. It does not currently fetch content, media, or organization settings from the Worker API. Changes made in the admin CMS do **not** automatically appear on the public website at this time.
+## What belongs in the CMS
 
-The public site currently uses:
-- Authored homepage copy and local images.
-- A founder-led About page.
-- Static program focus areas.
-- A static past-event archive using images in `apps/website/public/events`.
-- A contact form that is not yet connected to an API or email destination.
+The CMS is for records that are created, updated and published over time:
+- **Programmes:** programme descriptions, focus areas, objectives and publication status.
+- **Events:** event details, schedules, locations and registration links.
+- **Stories/news:** editorial updates and community stories.
+- **Media:** approved reusable images and other supported assets.
 
-## Admin CMS retained for future use
+Opportunities, community registrations, mentorship submissions, session registrations and enquiries have their own dedicated admin workflows.
 
-### Website content
-The **Website content** editor changes homepage content settings in the API. Those settings are retained for future use but are not currently consumed by the public website.
+## What does not belong in the CMS
 
-### Stories and pages
-1. Open **Content** in the admin.
-2. Choose a content type when creating a record.
-3. Add a title, URL slug, summary, and rich-text body.
-4. Use the media picker only for approved public images; provide meaningful alt text.
-5. Save as draft or publish.
+The homepage's fixed copy, About page, organizational history, mission, vision, navigation, page layouts, footer wording, and other permanent website text are maintained in the Astro website source. They cannot be edited through the CMS. Changes to these areas should be made as reviewed code changes so the organization's public identity and messaging remain deliberate and consistent.
 
-CMS stories and pages can be managed in the admin, but public story and CMS page routes have been removed. Publishing a record does not create a public page.
+There is no generic page builder or CMS page content type. Do not create website pages as content records.
 
-### Programs
-Program records and their structured objectives can still be managed in the admin. The public Programs page currently presents authored focus areas in `apps/website/src/pages/programs/index.astro`; it does not display CMS program records.
+## Creating and publishing content
 
-### Events
-Event records can still be managed in the admin. The public Events page currently displays a static archive of three past events. To update the public archive, edit `apps/website/src/pages/events/index.astro` and add approved event poster/image files under `apps/website/public/events`. The public site does not currently display CMS events or event detail routes.
-
-### Organization settings
-The admin settings editor and protected settings API remain available. Public website contact details, footer copy, and homepage content are currently authored in the website source rather than read from these settings.
+1. Open **Programs**, **Events**, or **Content library** in the admin.
+2. Create the appropriate record and provide its title, slug, summary and relevant structured details.
+3. Add an editorial body where the content type requires one.
+4. Select approved public media from the media gallery and provide meaningful alt text.
+5. Save a draft while preparing the record; publish only after editorial review.
+6. Verify the published item on the public website after its required build/deployment step. Events and other runtime API experiences follow their documented API delivery path.
 
 ## Media gallery
-Use **Media gallery** to upload approved images and other supported assets, search/filter them, update alt text and captions, set public/private visibility, preview them, and delete unused assets. The public website currently uses local files from `apps/website/public`, not the API's media route or R2 gallery. Copy approved public website images into that folder and reference them with root-relative paths.
 
-## Volunteer interest and enquiries
-The Get Involved page currently directs visitors to the Contact page. There is no public volunteer-interest submission form.
+Use **Media gallery** to upload approved assets, update alt text and captions, set public/private visibility, preview assets and delete unused assets. Public images used in published content must be selected from managed public media. Do not upload confidential or unapproved material.
 
-The Enquiries inbox and API endpoint remain in the repository for future use, but the public contact form does not call the API. Until the official contact email is configured, the form clearly tells visitors that their message has not been sent. Once the email is confirmed, set the `data-contact-email` attribute in `apps/website/src/components/EnquiryForm.astro`; the form will prepare a message in the visitor's email application.
+## Organization settings and privacy
 
-## Launch and privacy reminders
+Organization settings are for operational details such as approved contact information and social links. They are not a way to edit the website's fixed page copy. Confirm official values with the organization before changing them.
+
+Review the approved privacy notice, consent language and retention/deletion policy before handling personal submissions. Staff-only records must remain in the protected admin workspace. Do not expose personal registration details in public content.
+
+## Launch reminders
+
 - Confirm the official email address and public domain.
-- Review and approve the privacy notice and retention/deletion policy.
-- Do not configure `PUBLIC_API_BASE_URL` or Turnstile for the public website while the form remains disconnected.
-- Never put confidential or sensitive personal information into public pages or story content.
-- Do not publish sponsor-related sections or features; sponsorships are outside the current release.
+- Obtain approval for privacy, consent and retention wording.
+- Automated email delivery remains unconfigured until the organization chooses a provider and sender details.
+- Sponsorships, donations and fundraising workflows are outside the current release.
