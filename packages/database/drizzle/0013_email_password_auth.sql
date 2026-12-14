@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS staff_invites (
   created_by TEXT NOT NULL,
   created_at INTEGER NOT NULL,
   expires_at INTEGER NOT NULL,
-  used_at INTEGER
+  used_at INTEGER,
+  acceptance_nonce TEXT
 );
 CREATE INDEX IF NOT EXISTS staff_invites_email_idx ON staff_invites(email);
 
