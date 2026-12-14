@@ -27,8 +27,8 @@ async function readiness(env:Env){
  const origins=allowedOrigins(env);
  const corsConfigured=origins.length>0&&!origins.some(origin=>origin.includes("your-domain.org"));
  const [database,mediaBucket]=await Promise.all([
-  env.DB.prepare("SELECT COUNT(*) AS count FROM staff_users").first().then(()=>true).catch(()=>false),
-  env.MEDIA.list({limit:1}).then(()=>true).catch(()=>false)
+  (async()=>{try{await env.DB.prepare("SELECT COUNT(*) AS count FROM staff_users").first();return true;}catch{return false;}})(),
+  (async()=>{try{await env.MEDIA.list({limit:1});return true;}catch{return false;}})()
  ]);
  const checks={database,mediaBucket,accessConfigured,r2SigningConfigured,corsConfigured};
  return {ok:Object.values(checks).every(Boolean),checks};
