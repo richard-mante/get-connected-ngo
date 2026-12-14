@@ -25,7 +25,7 @@ export class ContentService{
   return {input,body};
  }
  async create(input:ContentInput,body:string){const now=Math.floor(Date.now()/1000);const id=crypto.randomUUID();const publishedAt=input.status==="published"?now:null;await this.repository.create(id,{...input,body},now,publishedAt);return {id,...input,body,publishedAt,createdAt:now,updatedAt:now};}
- async update(id:string,input:ContentInput,body:string){const now=Math.floor(Date.now()/1000);const publishedAt=input.status==="published"?now:null;const result=await this.repository.update(id,{...input,body},now,publishedAt);return result.meta.changes?{id,...input,body,publishedAt,updatedAt:now}:null;}
+ async update(id:string,input:ContentInput,body:string){const now=Math.floor(Date.now()/1000);const existing=await this.repository.findById(id);if(!existing)return null;const publishedAt=input.status==="published"?(existing.publishedAt??now):null;const result=await this.repository.update(id,{...input,body},now,publishedAt);return result.meta.changes?{id,...input,body,publishedAt,updatedAt:now}:null;}
  private async validateDocument(body:string,request:Request){
   try{const doc=JSON.parse(body) as Node;if(doc.type!=="doc")return false;const apiOrigin=new URL(request.url).origin;
    const visit=async(node:Node):Promise<boolean>=>{
