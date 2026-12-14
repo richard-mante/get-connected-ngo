@@ -8,7 +8,7 @@
 - Public Events page loads upcoming published events from the Worker API at runtime, formats dates in Africa/Accra, excludes mentorship sessions from the general event list, and validates external registration URLs.
 - API-backed opportunity, mentorship and community experiences, including public mentor applications, mentee requests, community registrations and mentorship-session registrations.
 - Mentorship session registration validates published session state and start time, rejects closed sessions and duplicate email registrations, and applies D1-backed rate limiting.
-- Admin content editor, media library, organization settings, enquiry inbox, programme/event/story workflows, and protected registration management endpoints.
+- Admin CMS for repeatable programme, event and story/news records only; media library, organization settings, enquiry inbox, and protected registration management endpoints. Generic CMS pages and homepage-copy editing are not supported. Fixed website copy and page structure remain code-managed.
 - R2 media workflow with S3 Signature Version 4 presigned PUT URLs, authenticated signing endpoint, direct browser-to-R2 upload, verified completion into D1, visibility metadata, preview and reference-aware deletion. Browser upload CORS must be configured on the bucket.
 - Cloudflare Access JWT validation for protected admin API routes and configurable CORS.
 - Public forms include client-side validation and consent. Server-side endpoints include schema validation and honeypot handling; rate limiting is implemented for enquiry, community and mentorship-session registration flows.
@@ -42,4 +42,4 @@
 
 ## Honest readiness
 
-The repository contains a hybrid static-public-site and API-backed platform, including CMS publishing and public registration workflows. It is not launch-verified. CI/build execution, Cloudflare resources and Access policies, email delivery, privacy approval, backup/restore and production smoke tests remain outstanding.
+The repository contains a hybrid static-public-site and API-backed platform. Fixed website copy is code-managed; CMS publishing is limited to repeatable programmes, events and stories, alongside dedicated opportunity and registration workflows. It is not launch-verified. CI/build execution, Cloudflare resources and Access policies, email delivery, privacy approval, backup/restore and production smoke tests remain outstanding.
