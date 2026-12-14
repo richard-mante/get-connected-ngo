@@ -16,8 +16,11 @@ function allowedOrigins(env:Env){return env.ALLOWED_ORIGINS.split(",").map(s=>s.
 function adminOrigins(env:Env){return env.ADMIN_ORIGINS.split(",").map(s=>s.trim()).filter(Boolean);}
 function corsHeaders(request:Request,env:Env){
  const origin=request.headers.get("Origin")??"";
+ const path=new URL(request.url).pathname;
+ const protectedRoute=path.startsWith("/api/v1/admin/")||path.startsWith("/api/v1/auth/");
+ const originAllowlist=protectedRoute?adminOrigins(env):allowedOrigins(env);
  const headers:Record<string,string>={"vary":"Origin","access-control-allow-methods":"GET,POST,PUT,PATCH,DELETE,OPTIONS","access-control-allow-headers":"content-type,authorization,x-admin-bootstrap-token","access-control-max-age":"86400"};
- if(allowedOrigins(env).includes(origin)){headers["access-control-allow-origin"]=origin;headers["access-control-allow-credentials"]="true";}
+ if(originAllowlist.includes(origin)){headers["access-control-allow-origin"]=origin;headers["access-control-allow-credentials"]="true";}
  return headers;
 }
 async function readiness(env:Env){
