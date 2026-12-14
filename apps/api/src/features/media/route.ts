@@ -1,5 +1,5 @@
 import type {Env} from "../../core/env";
-import {error,json} from "../../core/http";
+import {error,json,securityHeaders} from "../../core/http";
 import {presignR2Put} from "./s3-signing";
 type Auth=(request:Request,env:Env)=>Promise<{email:string}|null>;
 const mimeExt:Record<string,string>={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","video/mp4":"mp4","video/webm":"webm","application/pdf":"pdf"};
@@ -16,7 +16,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
    const record=await env.DB.prepare("SELECT object_key,content_type,filename FROM media WHERE id = ? AND visibility = 'public' LIMIT 1").bind(publicMedia[1]).first<{object_key:string;content_type:string;filename:string}>();
    if(!record)return fail("Media not found",404);
    const object=await env.MEDIA.get(record.object_key);if(!object)return fail("Media not found",404);
-   const headers=new Headers(cors);headers.set("content-type",record.content_type);headers.set("cache-control","public, max-age=60, s-maxage=60");headers.set("x-content-type-options","nosniff");
+   const headers=new Headers({...securityHeaders,...cors});headers.set("content-type",record.content_type);headers.set("cache-control","public, max-age=60, s-maxage=60");headers.set("x-content-type-options","nosniff");
    if(record.content_type==="application/pdf")headers.set("content-disposition",`inline; filename="${safeFilename(record.filename)}"`);
    return new Response(object.body,{headers});
   }
@@ -50,7 +50,7 @@ export async function handleMediaRoute(request:Request,env:Env,cors:Record<strin
     if(await homepageReferences(env,editMedia[1]))return fail("This image is selected on the homepage. Choose a different image in Website content before deleting it.",409);
     await env.MEDIA.delete(record.object_key);
     await env.DB.prepare("DELETE FROM media WHERE id=?").bind(editMedia[1]).run();
-    return new Response(null,{status:204,headers:cors});
+    return new Response(null,{status:204,headers:{...securityHeaders,...cors}});
    }
    if(path==="/api/v1/admin/media/presign"&&request.method==="POST"){
     const raw=await readJson(request);if(!raw||typeof raw!=="object")return fail("Invalid upload request",400);
