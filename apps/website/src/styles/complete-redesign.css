@@ -114,7 +114,7 @@ body { background: var(--gc-paper); color: var(--gc-ink); font-family: "DM Sans"
 .gc-redesign .gc-home-bottom-cta { background: var(--gc-orange); color: #fff; }
 .gc-inner-page { min-height: 100vh; background: var(--gc-paper); color: var(--gc-ink); }
 .gc-inner-page main { padding-top: 7.5rem; }
-.gc-inner-page .story-page { width: min(100% - 2*var(--gc-gutter),1440px); margin-inline: auto; padding: clamp(3rem,7vw,6rem) 0; }
+.gc-inner-page .story-page { width: min(calc(100% - var(--gc-gutter) - var(--gc-gutter)),1440px); margin-inline: auto; padding: clamp(3rem,7vw,6rem) 0; }
 .gc-inner-page .story-header,
 .gc-inner-page .stories-heading { max-width: 1000px; margin: 0 0 clamp(3rem,7vw,6rem); padding: 0; border: 0; }
 .gc-inner-page .story-header h1,
