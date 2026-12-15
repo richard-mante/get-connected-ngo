@@ -17,165 +17,54 @@ try {
     events = (data.items ?? []).filter((item) => item.type === "event").slice(0, 3);
   }
 } catch {}
-
-
+const areas = [
+  { number: "01", slug: "career-development", title: "Career development", copy: "Turn learning into readiness for work, enterprise and the next chapter." },
+  { number: "02", slug: "mentorship-personal-branding", title: "Mentorship & personal branding", copy: "Find guidance, build confidence and communicate the value you carry." },
+  { number: "03", slug: "leadership-entrepreneurship", title: "Leadership & entrepreneurship", copy: "Move from ideas to purposeful action with the support to keep going." },
+  { number: "04", slug: "skills-digital-development", title: "Skills & digital development", copy: "Build relevant capabilities for a changing, connected world." },
+  { number: "05", slug: "youth-civic-engagement", title: "Youth civic engagement", copy: "Make informed contributions to the communities and systems around you." },
+  { number: "06", slug: "women-youth-empowerment", title: "Women & youth empowerment", copy: "Create more room for agency, participation and shared progress." }
+];
 ---
-<BaseLayout title="GET CONNECTED GLOBAL — From Ghana to the world" description="A youth-driven development initiative bridging classroom education and real-world readiness through mentorship, career development, leadership and meaningful connections.">
-<div class="gc-editorial gc-redesign">
-  <SiteHeader current="home" overlay />
-  <main>
-    <section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
-      <div class="gc-home-hero-media"><img src="/events/campus-to-career-july-2026.jpeg" alt="Young people gathered for a Get Connected learning event" fetchpriority="high" /><div class="gc-hero-glass-panel"><span class="gc-hero-glass-icon"><SiteIcon icon={ArrowUpRight01Icon} size={20} /></span><div><strong>People connected by purpose.</strong><span>Learning, mentorship and opportunity.</span></div></div></div>
-      <div class="gc-home-hero-inner">
-        <p class="gc-home-eyebrow">A youth-driven development initiative</p>
-        <h1 id="gc-home-title">From Ghana<br/><em>to the world.</em></h1>
-        <p class="gc-home-hero-copy">Bridging the gap between classroom education and real-world readiness—equipping young people to build purpose-driven lives, meaningful careers and stronger communities.</p>
-        <div class="gc-home-actions">
-          <a class="gc-home-button" href="/programs">Explore our programmes <SiteIcon icon={ArrowUpRight01Icon} size={18} /></a>
-          <a class="gc-home-button gc-home-button-light" href="/about">Our story <SiteIcon icon={ArrowRight02Icon} size={18} /></a>
-        </div>
+<BaseLayout title="Get Connected — Make room for what comes next" description="Get Connected bridges classroom learning with real-world readiness, mentorship, career development and meaningful relationships.">
+<div class="rebuild-site">
+  <SiteHeader current="home" />
+  <main id="main-content">
+    <section class="rebuild-hero" aria-labelledby="home-title">
+      <div class="rebuild-hero-copy">
+        <p class="rebuild-label">A youth development initiative from Ghana</p>
+        <h1 id="home-title">Make room for <em>what comes next.</em></h1>
+        <p class="rebuild-hero-intro">Get Connected helps young people turn classroom learning into confidence, careers and meaningful contribution—with the people and opportunities to move forward.</p>
+        <div class="rebuild-actions"><a class="rebuild-button" href="/programs">Explore programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a><a class="rebuild-button rebuild-button-secondary" href="/about">Why Get Connected <SiteIcon icon={ArrowRight02Icon} size={17} /></a></div>
       </div>
-      <div class="gc-home-hero-bottom"><span>Raising the next generation of leaders, innovators and change-makers.</span><a href="#our-purpose">Discover our purpose <SiteIcon icon={ArrowRight02Icon} size={16} /></a></div>
+      <div class="rebuild-hero-visual"><img src="/events/campus-to-career-july-2026.jpeg" alt="Young people gathered at a Get Connected learning event" fetchpriority="high" /><span class="rebuild-hero-tag">People, purpose and possibility—connected.</span><span class="rebuild-hero-index">01 / 06</span></div>
     </section>
 
-    <div class="gc-home-ribbon" aria-label="Get Connected Global motto"><span aria-hidden="true">✳</span><strong>Your network is your net worth.</strong><span aria-hidden="true">✳</span></div>
+    <div class="rebuild-ticker">Your network is your net worth.</div>
 
-    <section class="gc-home-section gc-home-intro" id="our-purpose">
-      <div class="gc-home-rail">
-        <div class="gc-home-intro-grid reveal">
-          <div><p class="gc-home-kicker">Why GET CONNECTED GLOBAL</p><h2 class="gc-home-heading">Learning should reach<br/><em>beyond the classroom.</em></h2></div>
-          <p class="gc-home-intro-copy">There is a growing gap between what young people learn in the classroom and the knowledge, skills and relationships needed to thrive in the world of work. We help close that gap through learning, mentorship, career development and purposeful connections.</p>
-        </div>
-        <div class="gc-home-principles">
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">01</span><h3>Discover your purpose.</h3><p>Build self-awareness, confidence and a clearer sense of direction for life and work.</p></article>
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">02</span><h3>Develop your potential.</h3><p>Access practical knowledge, skills, mentorship and experiences beyond the classroom.</p></article>
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">03</span><h3>Connect to possibility.</h3><p>Build value-based relationships that help ideas, people and opportunities move forward.</p></article>
-        </div>
+    <section class="rebuild-section" id="our-purpose">
+      <div class="rebuild-rail">
+        <div class="rebuild-intro-grid reveal"><div><p class="page-kicker">The gap we see</p><h2 class="rebuild-heading">Learning should reach <em>beyond the classroom.</em></h2></div><p class="rebuild-copy rebuild-intro-copy">The knowledge, skills and relationships needed to thrive do not always arrive in a textbook. We create spaces where young people can learn from experience, meet possibility and build a future with intention.</p></div>
+        <div class="rebuild-principles"><article class="rebuild-principle reveal"><span class="rebuild-principle-number">01 / PURPOSE</span><h3>Know what moves you.</h3><p>Build the self-awareness and direction to make intentional choices about life and work.</p></article><article class="rebuild-principle reveal"><span class="rebuild-principle-number">02 / PREPARATION</span><h3>Practice for the real world.</h3><p>Access practical skills, mentorship and experiences that make learning feel useful.</p></article><article class="rebuild-principle reveal"><span class="rebuild-principle-number">03 / CONNECTION</span><h3>Grow with other people.</h3><p>Build value-based relationships that help ideas, people and opportunities move forward.</p></article></div>
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-feature">
-      <div class="gc-home-feature-row reveal">
-        <div class="gc-home-feature-copy"><span class="gc-home-feature-index">OUR VISION</span><p class="gc-home-kicker">The future we are working towards</p><h2>A global force<br/><em>for youth development.</em></h2><p class="gc-home-feature-description">To become a globally accredited youth development organization championing change and impact.</p><a class="gc-home-text-link" href="/about#vision-mission">Our vision and mission <span aria-hidden="true">↗</span></a></div>
-        <div class="gc-home-feature-visual"><img src="/events/purpose-alignment-march-2026.jpeg" alt="Young people learning and working together at a Get Connected event" loading="lazy"/><span class="gc-home-image-label">Purpose. Preparation. Progress.</span></div>
-      </div>
-      <div class="gc-home-feature-row reverse reveal">
-        <div class="gc-home-feature-copy"><span class="gc-home-feature-index">OUR MISSION</span><p class="gc-home-kicker">What guides our work</p><h2>Classroom learning<br/><em>meets real life.</em></h2><p class="gc-home-feature-description">To bridge the gap between classroom education and real-world readiness, empowering young people to build purpose-driven lives and careers.</p><a class="gc-home-text-link" href="/about">Get to know us <span aria-hidden="true">↗</span></a></div>
-        <div class="gc-home-feature-visual"><img src="/events/purpose-deploying-may-2026.jpeg" alt="Students working together on a learning activity at a Get Connected event" loading="lazy"/><span class="gc-home-image-label">From learning to lifelong readiness.</span></div>
-      </div>
+    <section class="rebuild-section rebuild-feature">
+      <div class="rebuild-rail"><div class="rebuild-feature-grid reveal"><div class="rebuild-feature-copy"><p class="page-kicker">Our vision</p><h2>A globally connected force for <em>youth development.</em></h2><p class="rebuild-copy">To become a globally accredited youth development organization championing change and impact.</p><a class="rebuild-link" href="/about#vision-mission">Read our vision and mission <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></div><div class="rebuild-feature-photo"><img src="/events/purpose-alignment-march-2026.jpeg" alt="Young people taking part in a Get Connected programme" loading="lazy" /><span>Purpose. Preparation. Progress.</span></div></div></div>
     </section>
 
-    <section class="gc-home-section gc-home-impact" id="our-impact" aria-labelledby="gc-impact-title">
-      <div class="gc-home-rail">
-        <div class="gc-home-impact-heading reveal">
-          <div><p class="gc-home-kicker">Our impact in focus</p><h2 class="gc-home-heading" id="gc-impact-title">Progress worth<br/><em>moving forward.</em></h2></div>
-          <p>Every number represents people, learning experiences and years of commitment to helping young people grow.</p>
-        </div>
-        <div class="gc-home-impact-grid" data-impact-counters>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="200" aria-hidden="true">200</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">200 plus young people reached</span></strong><p>Young people reached</p></article>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="20" aria-hidden="true">20</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">20 plus virtual learning engagements</span></strong><p>Virtual learning engagements</p></article>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="6" aria-hidden="true">6</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">6 plus years of youth empowerment</span></strong><p>Years of youth empowerment</p></article>
-        </div>
-      </div>
+    <section class="rebuild-section rebuild-programmes" id="programmes">
+      <div class="rebuild-rail"><div class="rebuild-section-head reveal"><div><p class="page-kicker">Six ways to grow</p><h2 class="rebuild-heading">Find your <em>pathway.</em></h2></div><a class="rebuild-link" href="/programs">View all programme areas <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></div><div class="rebuild-programme-list">{areas.map((area) => <a class="rebuild-programme-row reveal" href={`/programs/${area.slug}`}><small>{area.number}</small><div><h3>{area.title}</h3><p>{area.copy}</p></div><span class="rebuild-programme-arrow" aria-hidden="true">↗</span></a>)}</div></div>
     </section>
 
-    <section class="gc-home-section gc-home-programs gc-home-programme-intro" id="programmes">
-      <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal">
-          <div><p class="gc-home-kicker">How we support young people</p><h2 class="gc-home-heading">Different pathways.<br/><em>One connected future.</em></h2><p class="gc-home-intro-copy">Our work spans several areas of youth development. Explore the programme categories and discover the specific learning experiences and opportunities available.</p></div>
-          <a class="gc-home-text-link" href="/programs">Explore programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a>
-        </div>
-      </div>
-    </section>
+    <section class="rebuild-section rebuild-impact" id="impact"><div class="rebuild-rail"><div class="rebuild-intro-grid reveal"><div><p class="page-kicker">The work in motion</p><h2 class="rebuild-heading">Progress is a <em>shared practice.</em></h2></div><p class="rebuild-copy">Every number represents a person, a learning experience, a conversation or a door opened. We keep the focus on people—not just the count.</p></div><div class="rebuild-impact-grid"><article class="rebuild-impact-stat reveal"><strong>200+</strong><p>Young people reached</p></article><article class="rebuild-impact-stat reveal"><strong>20+</strong><p>Virtual learning engagements</p></article><article class="rebuild-impact-stat reveal"><strong>6+</strong><p>Years of youth empowerment</p></article></div></div></section>
 
-    <section class="gc-home-section gc-home-intro" id="impact">
-      <div class="gc-home-rail">
-        <div class="gc-home-intro-grid reveal">
-          <div><p class="gc-home-kicker">Our intended impact</p><h2 class="gc-home-heading">Equip people.<br/><em>Strengthen communities.</em></h2></div>
-          <p class="gc-home-intro-copy">We work to help young people turn learning into readiness, relationships into networks and ambition into purposeful action. Our focus is on practical development, inclusive participation and the confidence to contribute.</p>
-        </div>
-        <div class="gc-home-principles">
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">01</span><h3>Career readiness.</h3><p>Help young people prepare for professional life with relevant knowledge and practical skills.</p></article>
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">02</span><h3>Leadership potential.</h3><p>Encourage initiative, entrepreneurship and young people’s participation in shaping their future.</p></article>
-          <article class="gc-home-principle reveal"><span class="gc-home-principle-index">03</span><h3>Meaningful networks.</h3><p>Build value-based relationships that connect people to learning, support and opportunity.</p></article>
-        </div>
-      </div>
-    </section>
+    <section class="rebuild-section rebuild-stories" id="stories"><div class="rebuild-rail"><div class="rebuild-section-head reveal"><div><p class="page-kicker">From the community</p><h2 class="rebuild-heading">People make the <em>story.</em></h2></div><a class="rebuild-link" href="/stories">Read all stories <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></div>{stories.length ? <div class="rebuild-story-grid"><a class="rebuild-story-feature reveal" href={`/stories/${stories[0].slug}`}><img src={stories[0].metadata?.coverImageId ? `${apiBase}/media/${stories[0].metadata.coverImageId}` : "/events/purpose-deploying-may-2026.jpeg"} alt="" loading="lazy" /><div><p class="page-kicker">Latest story</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the Get Connected community."}</p></div></a><div class="rebuild-story-side">{stories.slice(1).map((story) => <article class="rebuild-story-card reveal"><small>COMMUNITY NOTE</small><h3>{story.title}</h3><a href={`/stories/${story.slug}`}>Read story ↗</a></article>)}</div></div> : <div class="rebuild-story-card"><h3>Stories from the community are on their way.</h3><p class="rebuild-copy">Published reflections and updates will appear here as the organization shares them.</p></div>}</div></section>
 
-    <section class="gc-home-section gc-home-story-section" id="stories">
-      <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Stories and updates</p><h2 class="gc-home-heading">Ideas, people<br/><em>and possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {stories.length ? <div class="gc-home-story-grid">
-          <a class="gc-home-story-main reveal" href={"/stories/" + stories[0].slug}><img class="gc-home-story-cover" src={stories[0].metadata?.coverImageId ? apiBase + "/media/" + stories[0].metadata.coverImageId : "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85"} alt="" loading="lazy"/><div><p class="gc-home-kicker">GET CONNECTED GLOBAL</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the GET CONNECTED GLOBAL community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div></a>
-          <div class="gc-home-story-side">{stories.slice(1).map((story) => <article class="gc-home-story-item reveal"><small>COMMUNITY STORY</small><h3>{story.title}</h3><a href={"/stories/" + story.slug}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
-        </div> : <div class="gc-home-empty"><p>Stories and updates will appear here as the organization publishes them.</p></div>}
-      </div>
-    </section>
+    <section class="rebuild-section rebuild-events"><div class="rebuild-rail"><div class="rebuild-section-head reveal"><div><p class="page-kicker">Learn together</p><h2 class="rebuild-heading">Stay close to <em>what's happening.</em></h2></div><a class="rebuild-link" href="/events">See all events <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a></div>{events.length ? <div class="rebuild-event-list">{events.map((event) => <article class="rebuild-event reveal"><span class="rebuild-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium" }) : "Get Connected"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? ` · ${event.metadata.location}` : ""}</p></div><a class="rebuild-programme-arrow" href={`/events/${event.slug}`} aria-label={`View ${event.title}`}>↗</a></article>)}</div> : <div class="rebuild-story-card"><h3>New events will appear here.</h3><p class="rebuild-copy">Check back for upcoming learning engagements and community moments.</p></div>}</div></section>
 
-    <section class="gc-home-section gc-home-events">
-      <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href={"/events/" + event.slug} aria-label={"View " + event.title}>↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
-      </div>
-    </section>
-
-    <section class="gc-home-section gc-home-cta" id="join">
-      <div class="gc-home-cta-inner reveal"><p class="gc-home-kicker">Be part of the next generation</p><h2>Your future.<br/><em>Your connections.</em></h2><p>Join a growing community of young people, mentors and partners committed to learning, growth and meaningful impact.</p><a class="gc-home-button" href="/get-involved">Get involved <span aria-hidden="true">↗</span></a></div>
-    </section>
+    <section class="rebuild-final"><div class="rebuild-rail reveal"><p class="page-kicker">There is room for you here</p><h2 class="rebuild-heading">Your future is not a solo project. <em>Let's connect.</em></h2><p class="rebuild-copy">Join a growing community of young people, mentors and partners creating more purposeful ways forward.</p><a class="rebuild-button" href="/get-involved">Get involved <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div></section>
   </main>
-
-<script>
-  const impactSection = document.querySelector("[data-impact-counters]");
-  if (impactSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const counters = Array.from(impactSection.querySelectorAll<HTMLElement>("[data-impact-count]"));
-    let hasAnimated = false;
-
-    const animateCounters = () => {
-      if (hasAnimated) return;
-      hasAnimated = true;
-      const duration = 1250;
-
-      counters.forEach((counter) => {
-        const target = Number(counter.dataset.impactCount);
-        const startedAt = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min((now - startedAt) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 4);
-          counter.textContent = new Intl.NumberFormat().format(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(tick);
-          else counter.textContent = new Intl.NumberFormat().format(target);
-        };
-        counter.textContent = "0";
-        requestAnimationFrame(tick);
-      });
-    };
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          animateCounters();
-          observer.disconnect();
-        }
-      }, { threshold: 0.01 });
-      observer.observe(impactSection);
-    } else {
-      // Older-browser fallback: never animate until the impact section is actually visible.
-        const win = window as Window;
-        const checkVisibility = () => {
-        const bounds = impactSection.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-          animateCounters();
-          win.removeEventListener("scroll", checkVisibility);
-          win.removeEventListener("resize", checkVisibility);
-        }
-      };
-        win.addEventListener("scroll", checkVisibility, { passive: true });
-        win.addEventListener("resize", checkVisibility);
-      checkVisibility();
-    }
-  }
-</script>
-
   <SiteFooter footerText="Your network is your net worth." />
 </div>
 </BaseLayout>
