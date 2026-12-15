@@ -66,7 +66,7 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-impact" id="our-impact" aria-labelledby="gc-impact-title">
+    <section class="gc-home-section gc-home-impact" id="impact" aria-labelledby="gc-impact-title">
       <div class="gc-home-rail">
         <div class="gc-home-impact-heading reveal">
           <div><p class="gc-home-kicker">Our impact in focus</p><h2 class="gc-home-heading" id="gc-impact-title">Progress worth<br/><em>moving forward.</em></h2></div>
@@ -80,16 +80,24 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-programs gc-home-programme-intro" id="programmes">
+    <section class="gc-home-section gc-home-programs" id="programmes" aria-labelledby="gc-programmes-title">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal">
-          <div><p class="gc-home-kicker">How we support young people</p><h2 class="gc-home-heading">Different pathways.<br/><em>One connected future.</em></h2><p class="gc-home-intro-copy">Our work spans several areas of youth development. Explore the programme categories and discover the specific learning experiences and opportunities available.</p></div>
-          <a class="gc-home-text-link" href="/programs">Explore programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a>
+          <div><p class="gc-home-kicker">How we support young people</p><h2 class="gc-home-heading" id="gc-programmes-title">Different pathways.<br/><em>One connected future.</em></h2><p class="gc-home-intro-copy">Explore the areas where we help young people turn learning into confidence, capability and opportunity.</p></div>
+          <a class="gc-home-text-link" href="/programs">Explore all programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a>
+        </div>
+        <div class="gc-home-programme-grid">
+          <a class="gc-home-programme-card reveal" href="/programs"><small>01 / CAREER</small><strong>Career development</strong><span>Explore programme area ↗</span></a>
+          <a class="gc-home-programme-card reveal" href="/programs"><small>02 / MENTORSHIP</small><strong>Mentorship &amp; personal branding</strong><span>Explore programme area ↗</span></a>
+          <a class="gc-home-programme-card reveal" href="/programs"><small>03 / LEADERSHIP</small><strong>Leadership &amp; entrepreneurship</strong><span>Explore programme area ↗</span></a>
+          <a class="gc-home-programme-card reveal" href="/programs"><small>04 / DIGITAL</small><strong>Skills &amp; digital development</strong><span>Explore programme area ↗</span></a>
+          <a class="gc-home-programme-card reveal" href="/programs"><small>05 / CIVIC LIFE</small><strong>Youth civic engagement</strong><span>Explore programme area ↗</span></a>
+          <a class="gc-home-programme-card reveal" href="/programs"><small>06 / EMPOWERMENT</small><strong>Women &amp; youth empowerment</strong><span>Explore programme area ↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-intro" id="impact">
+    <section class="gc-home-section gc-home-intro" id="our-approach">
       <div class="gc-home-rail">
         <div class="gc-home-intro-grid reveal">
           <div><p class="gc-home-kicker">Our intended impact</p><h2 class="gc-home-heading">Equip people.<br/><em>Strengthen communities.</em></h2></div>
