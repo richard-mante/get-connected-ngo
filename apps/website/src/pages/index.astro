@@ -14,7 +14,7 @@ try {
   if (response.ok) {
     const data = await response.json() as { items?: PublicItem[] };
     stories = (data.items ?? []).filter((item) => item.type === "story").slice(0, 3);
-    events = (data.items ?? []).filter((item) => item.type === "event").slice(0, 3);
+    events = (data.items ?? []).filter((item) => item.type === "event" && Boolean(item.metadata?.startAt) && Date.parse(item.metadata!.startAt) >= Date.now()).sort((a, b) => Date.parse(a.metadata!.startAt) - Date.parse(b.metadata!.startAt)).slice(0, 3);
   }
 } catch {}
 
@@ -127,7 +127,7 @@ try {
     <section class="gc-home-section gc-home-events">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium", timeZone: "Africa/Accra" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href="/events#upcoming-events-heading" aria-label={"View " + event.title}>↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
+        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium", timeZone: "Africa/Accra" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href="/events#gc-upcoming-events" aria-label="Browse upcoming events">↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
       </div>
     </section>
 
