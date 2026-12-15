@@ -5,23 +5,12 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteIcon from "../components/SiteIcon.astro";
 import { ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 
-const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "http://localhost:8787").replace(/\/$/, "");
-type PublicItem = { id: string; type: string; title: string; slug: string; summary: string | null; metadata: Record<string, string> | null; publishedAt: number | null };
-let stories: PublicItem[] = [];
-let events: PublicItem[] = [];
-try {
-  const response = await fetch(`${apiBase}/api/v1/content`);
-  if (response.ok) {
-    const data = await response.json() as { items?: PublicItem[] };
-    stories = (data.items ?? []).filter((item) => item.type === "story").slice(0, 3);
-    events = (data.items ?? []).filter((item) => item.type === "event" && Boolean(item.metadata?.startAt) && Date.parse(item.metadata!.startAt) >= Date.now()).sort((a, b) => Date.parse(a.metadata!.startAt) - Date.parse(b.metadata!.startAt)).slice(0, 3);
-  }
-} catch {}
+const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
 
 
 ---
 <BaseLayout title="GET CONNECTED GLOBAL — From Ghana to the world" description="A youth-driven development initiative bridging classroom education and real-world readiness through mentorship, career development, leadership and meaningful connections.">
-<div class="gc-editorial gc-redesign">
+<div class="gc-editorial gc-redesign" data-home-content data-api-base={apiBase}>
   <SiteHeader current="home" />
   <main>
     <section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
@@ -117,17 +106,14 @@ try {
     <section class="gc-home-section gc-home-story-section" id="stories">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Stories and updates</p><h2 class="gc-home-heading">Ideas, people<br/><em>and possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {stories.length ? <div class="gc-home-story-grid">
-          <a class="gc-home-story-main reveal" href={"/content?type=story&slug=" + encodeURIComponent(stories[0].slug)}>{stories[0].metadata?.coverImageId ? <img class="gc-home-story-cover" src={apiBase + "/media/" + stories[0].metadata.coverImageId} alt="" loading="lazy" decoding="async"/> : <div class="gc-home-story-art" aria-hidden="true"><span>GET CONNECTED GLOBAL</span><strong>Stories &amp; updates</strong></div>}<div><p class="gc-home-kicker">GET CONNECTED GLOBAL</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the GET CONNECTED GLOBAL community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div></a>
-          <div class="gc-home-story-side">{stories.slice(1).map((story) => <article class="gc-home-story-item reveal"><small>COMMUNITY STORY</small><h3>{story.title}</h3><a href={"/content?type=story&slug=" + encodeURIComponent(story.slug)}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
-        </div> : <div class="gc-home-empty"><p>Stories and updates will appear here as the organization publishes them.</p></div>}
+        <div class="gc-home-empty" data-home-stories aria-live="polite"><p>Loading published stories…</p></div>
       </div>
     </section>
 
     <section class="gc-home-section gc-home-events">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium", timeZone: "Africa/Accra" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href="/events#gc-upcoming-events" aria-label="Browse upcoming events">↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
+        <div class="gc-home-empty" data-home-events aria-live="polite"><p>Loading published events…</p></div>
       </div>
     </section>
 
@@ -137,6 +123,101 @@ try {
   </main>
 
 <script>
+  const homeRoot = document.querySelector<HTMLElement>("[data-home-content]");
+  const homeApiBase = (homeRoot?.dataset.apiBase ?? "").replace(/\\/$/, "");
+  const storiesRoot = homeRoot?.querySelector<HTMLElement>("[data-home-stories]");
+  const eventsRoot = homeRoot?.querySelector<HTMLElement>("[data-home-events]");
+  type HomeItem = { type: string; title: string; slug: string; summary: string | null; metadata: Record<string, string> | null };
+  const makeNode = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, value?: string) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  };
+  const contentLink = (item: HomeItem) => "/content?type=" + encodeURIComponent(item.type) + "&slug=" + encodeURIComponent(item.slug);
+  async function loadHomeContent() {
+    if (!homeApiBase) {
+      storiesRoot?.replaceChildren(makeNode("p", "", "Stories and updates will appear here as the organization publishes them."));
+      eventsRoot?.replaceChildren(makeNode("p", "", "Published events and learning engagements will appear here."));
+      return;
+    }
+    try {
+      const response = await fetch(homeApiBase + "/api/v1/content");
+      if (!response.ok) throw new Error("Published content is temporarily unavailable.");
+      const data = await response.json() as { items?: HomeItem[] };
+      const items = data.items ?? [];
+      const stories = items.filter((item) => item.type === "story").slice(0, 3);
+      if (storiesRoot) {
+        storiesRoot.replaceChildren();
+        if (!stories.length) storiesRoot.append(makeNode("p", "", "Stories and updates will appear here as the organization publishes them."));
+        else {
+          const grid = makeNode("div", "gc-home-story-grid");
+          const featured = stories[0];
+          const featureLink = makeNode("a", "gc-home-story-main reveal");
+          featureLink.href = contentLink(featured);
+          if (featured.metadata?.coverImageId && /^[a-f0-9-]{36}$/i.test(featured.metadata.coverImageId)) {
+            const image = makeNode("img", "gc-home-story-cover") as HTMLImageElement;
+            image.src = homeApiBase + "/media/" + featured.metadata.coverImageId;
+            image.alt = "";
+            image.loading = "lazy";
+            image.decoding = "async";
+            featureLink.append(image);
+          } else {
+            const art = makeNode("div", "gc-home-story-art");
+            art.setAttribute("aria-hidden", "true");
+            art.append(makeNode("span", "", "GET CONNECTED GLOBAL"), makeNode("strong", "", "Stories & updates"));
+            featureLink.append(art);
+          }
+          const copy = makeNode("div", "");
+          copy.append(makeNode("p", "gc-home-kicker", "GET CONNECTED GLOBAL"), makeNode("h3", "", featured.title), makeNode("p", "", featured.summary ?? "An update from the GET CONNECTED GLOBAL community."));
+          const read = makeNode("span", "gc-home-text-link", "Read the story ↗");
+          copy.append(read);
+          featureLink.append(copy);
+          grid.append(featureLink);
+          const side = makeNode("div", "gc-home-story-side");
+          for (const story of stories.slice(1)) {
+            const item = makeNode("article", "gc-home-story-item reveal");
+            item.append(makeNode("small", "", "COMMUNITY STORY"), makeNode("h3", "", story.title));
+            const link = makeNode("a", "", "Read story ↗");
+            link.href = contentLink(story);
+            item.append(link);
+            side.append(item);
+          }
+          grid.append(side);
+          storiesRoot.append(grid);
+        }
+      }
+      const now = Date.now();
+      const events = items.filter((item) => item.type === "event" && item.metadata?.startAt && Number.isFinite(Date.parse(item.metadata.startAt)) && Date.parse(item.metadata.startAt) >= now)
+        .sort((a, b) => Date.parse(a.metadata!.startAt!) - Date.parse(b.metadata!.startAt!)).slice(0, 3);
+      if (eventsRoot) {
+        eventsRoot.replaceChildren();
+        if (!events.length) eventsRoot.append(makeNode("p", "", "Published events and learning engagements will appear here."));
+        else {
+          const list = makeNode("div", "gc-home-event-list");
+          for (const event of events) {
+            const card = makeNode("article", "gc-home-event reveal");
+            const date = new Date(event.metadata!.startAt!);
+            card.append(makeNode("span", "gc-home-event-date", date.toLocaleDateString("en-GH", { dateStyle: "medium", timeZone: "Africa/Accra" })));
+            const details = makeNode("div", "");
+            details.append(makeNode("h3", "", event.title), makeNode("p", "", (event.summary ?? "An opportunity to learn and connect.") + (event.metadata?.location ? " · " + event.metadata.location : "")));
+            card.append(details);
+            const link = makeNode("a", "", "↗");
+            link.href = "/events#gc-upcoming-events";
+            link.setAttribute("aria-label", "Browse upcoming events");
+            card.append(link);
+            list.append(card);
+          }
+          eventsRoot.append(list);
+        }
+      }
+    } catch {
+      storiesRoot?.replaceChildren(makeNode("p", "", "Stories and updates are temporarily unavailable. Please try again later."));
+      eventsRoot?.replaceChildren(makeNode("p", "", "Published events are temporarily unavailable. Please try again later."));
+    }
+  }
+  void loadHomeContent();
+
   const impactSection = document.querySelector("[data-impact-counters]");
   if (impactSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const counters = Array.from(impactSection.querySelectorAll<HTMLElement>("[data-impact-count]"));
