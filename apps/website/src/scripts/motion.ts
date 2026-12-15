@@ -238,3 +238,91 @@ if (!reducedMotion) {
     });
   }
 }
+
+
+/**
+ * Pinned horizontal programme gallery.
+ * Wait for Astro's DOM, fonts and image layout to settle before measuring.
+ * If measurements are unavailable, the track remains naturally scrollable.
+ */
+function initialiseHorizontalGallery() {
+  const section = document.querySelector<HTMLElement>("[data-horizontal-gallery]");
+  const viewport = section?.querySelector<HTMLElement>("[data-horizontal-viewport]");
+  const track = section?.querySelector<HTMLElement>("[data-horizontal-track]");
+  if (!section || !viewport || !track || reducedMotion || window.innerWidth < 761) return;
+
+  let context: gsap.Context | undefined;
+  let resizeObserver: ResizeObserver | undefined;
+  let frame = 0;
+  let cancelled = false;
+
+  const build = () => {
+    if (cancelled || !section.isConnected || !viewport.isConnected || !track.isConnected) return;
+    context?.revert();
+    context = undefined;
+    const viewportWidth = viewport.getBoundingClientRect().width;
+    const trackWidth = track.scrollWidth;
+    const distance = Math.ceil(trackWidth - viewportWidth);
+    if (!Number.isFinite(distance) || viewportWidth < 1 || distance < 24) return;
+
+    context = gsap.context(() => {
+      gsap.to(track, {
+        x: () => -Math.ceil(track.scrollWidth - viewport.getBoundingClientRect().width),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          pin: section,
+          start: "top top",
+          end: () => "+=" + Math.ceil(track.scrollWidth - viewport.getBoundingClientRect().width),
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          pinSpacing: true,
+        },
+      });
+    }, section);
+    ScrollTrigger.refresh();
+  };
+
+  const schedule = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(build);
+    });
+  };
+
+  const ready = async () => {
+    try {
+      if (document.fonts?.ready) await document.fonts.ready;
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      if (cancelled) return;
+      build();
+      if ("ResizeObserver" in window) {
+        resizeObserver = new ResizeObserver(schedule);
+        resizeObserver.observe(viewport);
+        resizeObserver.observe(track);
+      }
+      track.querySelectorAll("img").forEach((image) => {
+        if (!image.complete) image.addEventListener("load", schedule, { once: true });
+      });
+    } catch {
+      // Keep the native horizontal overflow as a safe fallback.
+    }
+  };
+
+  void ready();
+  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("load", schedule, { once: true });
+  window.addEventListener("pagehide", () => {
+    cancelled = true;
+    cancelAnimationFrame(frame);
+    resizeObserver?.disconnect();
+    context?.revert();
+  }, { once: true });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiseHorizontalGallery, { once: true });
+} else {
+  initialiseHorizontalGallery();
+}
+
