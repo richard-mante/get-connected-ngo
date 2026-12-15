@@ -534,3 +534,13 @@ body { color: var(--gc-ink); font-family: var(--gc-body); }
   .gc-inner-page .gc-community-editorial-image { max-height: 300px; }
   .gc-inner-page .gc-contact-editorial-image { max-height: 240px; }
 }
+
+
+/* A single editorial image anchors the get-involved pathways without crowding them. */
+.gc-inner-page .gc-involved-editorial-image { width: 100%; margin: 2rem 0 1rem; overflow: hidden; background: var(--gc-sky); }
+.gc-inner-page .gc-involved-editorial-image img { display: block; width: 100%; max-height: 470px; aspect-ratio: 16 / 7; object-fit: cover; object-position: center 42%; }
+.gc-inner-page .gc-involved-editorial-image figcaption { padding: .6rem .8rem; background: var(--gc-ice); color: var(--gc-muted); font-size: .65rem; letter-spacing: .04em; }
+.gc-inner-page .get-involved-page .about-principles { margin-top: 1.5rem; }
+@media (max-width: 760px) {
+  .gc-inner-page .gc-involved-editorial-image img { min-height: 220px; aspect-ratio: 4 / 3; }
+}
