@@ -51,7 +51,8 @@ function render(){
  if(!filtered.length){results.append(node("p","gc-opportunity-empty","No opportunities match these filters. Try changing your search or check back later."));return;}
  for(const item of filtered){
   const card=node("article","gc-opportunity-card");
-  const meta=node("div","gc-opportunity-meta",item.category+" · "+item.country+" · "+item.educationLevel);
+  const visual=node("div","gc-opportunity-card-visual");visual.append(node("span","","OPPORTUNITY"),node("strong","",item.category));
+  const meta=node("div","gc-opportunity-meta",item.country+" · "+item.educationLevel);
   const heading=node("h3","",item.title);
   const summary=node("p","gc-opportunity-summary",item.summary);
   const foot=node("div","gc-opportunity-card-foot");
