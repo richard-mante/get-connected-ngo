@@ -98,7 +98,7 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Tab" && menu?.getAttribute("aria-expanded") === "true") {
     const controls = Array.from(nav?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])
-      .filter((element) => element.getAttribute("aria-hidden") !== "true");
+      .filter((element) => element.getAttribute("aria-hidden") !== "true" && !element.hasAttribute("hidden") && element.getClientRects().length > 0);
     const first = controls[0] ?? menu;
     const last = controls[controls.length - 1] ?? menu;
     if (document.activeElement === menu && event.shiftKey) {
