@@ -58,7 +58,7 @@ function render(){
   const badge=node("span","gc-opportunity-status "+item.deadlineStatus,statusLabel(item.deadlineStatus));
   const deadline=node("span","gc-opportunity-deadline","Deadline: "+item.deadline);
   const link=node("a","gc-home-text-link","View details →");link.href="/opportunities?slug="+encodeURIComponent(item.slug);
-  foot.append(badge,deadline,link);card.append(meta,heading,summary,foot);results.append(card);
+  foot.append(badge,deadline,link);card.append(visual,meta,heading,summary,foot);results.append(card);
  }
 }
 async function loadDetail(slug:string){
@@ -70,7 +70,7 @@ async function loadDetail(slug:string){
   const data=await response.json() as {item:Opportunity};const item=data.item;
   detail.replaceChildren();
   const back=node("a","story-back","← Back to all opportunities");back.href="/opportunities";detail.append(back);
-  const header=node("header","gc-opportunity-detail-header");header.append(node("p","kicker","GET CONNECTED GLOBAL / OPPORTUNITY"),node("h1","",item.title),node("p","gc-opportunity-summary",item.summary));
+  const header=node("header","gc-opportunity-detail-header");const visual=node("div","gc-opportunity-detail-art");visual.append(node("span","","OPPORTUNITY SPOTLIGHT"),node("strong","",item.category));header.append(visual,node("p","kicker","GET CONNECTED GLOBAL / OPPORTUNITY"),node("h1","",item.title),node("p","gc-opportunity-summary",item.summary));
   const meta=node("div","gc-opportunity-detail-meta");meta.append(node("span","",item.category),node("span","",item.country),node("span","",item.educationLevel),node("span","",item.opportunityType));header.append(meta,node("p","gc-opportunity-deadline","Deadline: "+item.deadline+" · "+statusLabel(item.deadlineStatus)));detail.append(header);
   const content=node("div","gc-opportunity-detail-content");
   const section=(title:string,body:string)=>{const part=node("section","");part.append(node("h2","",title),node("p","",body));content.append(part);};
