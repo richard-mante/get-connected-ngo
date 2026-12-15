@@ -40,6 +40,10 @@ async function loadUpcomingEvents(){
   for(const item of upcoming){
    const card=eventNode("article","gc-upcoming-event-card");
    const date=new Date(item.metadata!.startAt!);
+   const coverId=item.metadata?.coverImageId;
+   const imageUrl=coverId&&uuidPattern.test(coverId)&&apiBase?apiBase+"/media/"+coverId:eventImageFallbacks[upcoming.indexOf(item)%eventImageFallbacks.length];
+   const media=eventNode("div","gc-upcoming-event-media");
+   const image=document.createElement("img");image.src=imageUrl;image.alt=coverId&&uuidPattern.test(coverId)?"Cover image for "+item.title:"Illustrative temporary event photograph; replace with an approved Get Connected event image.";image.loading="lazy";image.decoding="async";media.append(image);card.append(media);
    card.append(eventNode("p","gc-upcoming-event-date",date.toLocaleString("en-GH",{dateStyle:"full",timeStyle:"short",timeZone:"Africa/Accra"})),eventNode("h3","",item.title),eventNode("p","gc-upcoming-event-summary",item.summary??"A GET CONNECTED GLOBAL community event."));
    if(item.metadata?.location)card.append(eventNode("p","gc-upcoming-event-location",item.metadata.location));
    const href=item.metadata?.registrationUrl;
