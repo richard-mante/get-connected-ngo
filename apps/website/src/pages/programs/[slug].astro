@@ -44,32 +44,8 @@ function renderBody(value:string):string{
 }
 
 export async function getStaticPaths() {
-  const staticPaths=programmes.map((programme) => ({ params: { slug: programme.slug }, props: { programme:{...programme,bodyHtml:null as string|null} } }));
-  const existing=new Set(programmes.map(programme=>programme.slug));
-  try{
-    const response=await fetch(apiBase+"/api/v1/content?type=program");
-    if(!response.ok)return staticPaths;
-    const data=await response.json() as {items?:PublishedProgram[]};
-    const cmsItems=(data.items??[]).filter(item=>item.type==="program"&&!existing.has(item.slug));
-    const cmsPaths=await Promise.all(cmsItems.map(async item=>{
-      let body:string|null=null;
-      try{const detailResponse=await fetch(apiBase+"/api/v1/content/"+encodeURIComponent(item.slug));if(detailResponse.ok){const detailData=await detailResponse.json() as {item?:{body?:string|null}};body=detailData.item?.body??null;}}catch{}
-      return {
-        params:{slug:item.slug},
-        props:{programme:{
-          slug:item.slug,
-          title:item.title,
-          short:item.summary??"A programme from GET CONNECTED GLOBAL.",
-          description:item.metadata?.objectives||item.summary||"Contact GET CONNECTED GLOBAL to learn more about this programme.",
-          bodyHtml:renderBody(body ?? ""),
-          focus:[item.metadata?.focusArea,item.metadata?.beneficiaries].filter((value):value is string=>Boolean(value)),
-          image:null,
-          alt:item.title
-        }}
-      };
-    }));
-    return [...staticPaths,...cmsPaths];
-  }catch{return staticPaths;}
+  // CMS-managed programmes are rendered through /content at runtime; only built-in programme pages are generated here.
+  return programmes.map((programme) => ({ params: { slug: programme.slug }, props: { programme: { ...programme, bodyHtml: null as string | null } } }));
 }
 const { programme } = Astro.props;
 ---
