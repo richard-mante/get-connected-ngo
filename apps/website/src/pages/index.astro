@@ -124,7 +124,7 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
 
 <script>
   const homeRoot = document.querySelector<HTMLElement>("[data-home-content]");
-  const homeApiBase = (homeRoot?.dataset.apiBase ?? "").replace(/\\/$/, "");
+  const homeApiBase = homeRoot?.dataset.apiBase ?? "";
   const storiesRoot = homeRoot?.querySelector<HTMLElement>("[data-home-stories]");
   const eventsRoot = homeRoot?.querySelector<HTMLElement>("[data-home-events]");
   type HomeItem = { type: string; title: string; slug: string; summary: string | null; metadata: Record<string, string> | null };
