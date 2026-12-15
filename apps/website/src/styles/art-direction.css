@@ -544,3 +544,14 @@ body { color: var(--gc-ink); font-family: var(--gc-body); }
 @media (max-width: 760px) {
   .gc-inner-page .gc-involved-editorial-image img { min-height: 220px; aspect-ratio: 4 / 3; }
 }
+
+
+/* Published CMS content cover images. */
+.gc-inner-page .gc-content-cover { width: min(100%, 1040px); margin: 2rem auto 2.5rem; overflow: hidden; background: var(--gc-sky); }
+.gc-inner-page .gc-content-cover img { display: block; width: 100%; max-height: 560px; aspect-ratio: 16 / 9; object-fit: cover; }
+.gc-inner-page [data-content-body] { max-width: 76ch; margin-inline: auto; }
+.gc-inner-page .gc-content-cover + [data-content-body] { margin-top: 0; }
+@media (max-width: 760px) {
+  .gc-inner-page .gc-content-cover { margin-block: 1.5rem 2rem; }
+  .gc-inner-page .gc-content-cover img { min-height: 210px; aspect-ratio: 4 / 3; }
+}
