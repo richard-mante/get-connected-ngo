@@ -66,20 +66,6 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-impact" id="impact" aria-labelledby="gc-impact-title">
-      <div class="gc-home-rail">
-        <div class="gc-home-impact-heading reveal">
-          <div><p class="gc-home-kicker">Our impact in focus</p><h2 class="gc-home-heading" id="gc-impact-title">Progress worth<br/><em>moving forward.</em></h2></div>
-          <p>Every number represents people, learning experiences and years of commitment to helping young people grow.</p>
-        </div>
-        <div class="gc-home-impact-grid" data-impact-counters>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="200" aria-hidden="true">200</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">200 plus young people reached</span></strong><p>Young people reached</p></article>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="20" aria-hidden="true">20</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">20 plus virtual learning engagements</span></strong><p>Virtual learning engagements</p></article>
-          <article class="gc-home-impact-stat reveal"><strong class="gc-home-impact-value"><span data-impact-count="6" aria-hidden="true">6</span><span aria-hidden="true">+</span><span class="gc-impact-sr-only">6 plus years of youth empowerment</span></strong><p>Years of youth empowerment</p></article>
-        </div>
-      </div>
-    </section>
-
     <section class="gc-home-section gc-home-programs gc-horizontal-showcase" id="programmes" aria-labelledby="gc-programmes-title" data-horizontal-gallery>
       <div class="gc-horizontal-intro">
         <p class="gc-home-kicker">Six pathways. One connected future.</p>
@@ -241,55 +227,7 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
   }
   void loadHomeContent();
 
-  const impactSection = document.querySelector("[data-impact-counters]");
-  if (impactSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const counters = Array.from(impactSection.querySelectorAll<HTMLElement>("[data-impact-count]"));
-    let hasAnimated = false;
 
-    const animateCounters = () => {
-      if (hasAnimated) return;
-      hasAnimated = true;
-      const duration = 1250;
-
-      counters.forEach((counter) => {
-        const target = Number(counter.dataset.impactCount);
-        const startedAt = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min((now - startedAt) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 4);
-          counter.textContent = new Intl.NumberFormat().format(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(tick);
-          else counter.textContent = new Intl.NumberFormat().format(target);
-        };
-        counter.textContent = "0";
-        requestAnimationFrame(tick);
-      });
-    };
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          animateCounters();
-          observer.disconnect();
-        }
-      }, { threshold: 0.01 });
-      observer.observe(impactSection);
-    } else {
-      // Older-browser fallback: never animate until the impact section is actually visible.
-        const win = window as Window;
-        const checkVisibility = () => {
-        const bounds = impactSection.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-          animateCounters();
-          win.removeEventListener("scroll", checkVisibility);
-          win.removeEventListener("resize", checkVisibility);
-        }
-      };
-        win.addEventListener("scroll", checkVisibility, { passive: true });
-        win.addEventListener("resize", checkVisibility);
-      checkVisibility();
-    }
-  }
 </script>
 
   <SiteFooter footerText="Your network is your net worth." />
