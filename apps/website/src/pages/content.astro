@@ -14,7 +14,7 @@ const apiBase=import.meta.env.PUBLIC_API_BASE_URL??"";
 </main><SiteFooter footerText="Your network is your net worth."/></div>
 <script>
 type Node={type?:string;text?:string;attrs?:Record<string,unknown>;marks?:{type?:string;attrs?:Record<string,unknown>}[];content?:Node[]};
-type Item={type:string;title:string;slug:string;summary:string|null;body?:string|null;publishedAt:number|null};
+type Item={type:string;title:string;slug:string;summary:string|null;body?:string|null;publishedAt:number|null;metadata?:Record<string,string>|null};
 const root=document.querySelector<HTMLElement>("[data-published-content]");
 if(root){
  const params=new URLSearchParams(location.search);const type=params.get("type");const slug=params.get("slug");const back=root.querySelector<HTMLAnchorElement>(".story-back");if(back&&type==="program"){back.href="/programs";back.textContent="← Back to programmes";}const apiBase=(root.dataset.apiBase??"").replace(/\/$/,"");
@@ -35,7 +35,10 @@ if(root){
  else if(!apiBase){fail("Published content is temporarily unavailable. Please try again later.");}
  else fetch(apiBase+"/api/v1/content/"+encodeURIComponent(slug)).then(async response=>{if(!response.ok)throw new Error("This content is no longer published or could not be found.");return await response.json() as {item?:Item};}).then(data=>{
   const item=data.item;if(!item||item.type!==type)throw new Error("This content is no longer published or could not be found.");
-  if(title)title.textContent=item.title;if(summary)summary.textContent=item.summary??"";if(kind)kind.textContent=type==="story"?"STORY":"PROGRAMME";const canonicalUrl=location.origin+"/content?type="+encodeURIComponent(type)+"&slug="+encodeURIComponent(item.slug);if(canonical)canonical.href=canonicalUrl;if(description)description.content=item.summary??item.title;if(ogTitle)ogTitle.content=item.title;if(ogDescription)ogDescription.content=item.summary??item.title;if(ogUrl)ogUrl.content=canonicalUrl;
+  if(title)title.textContent=item.title;if(summary)summary.textContent=item.summary??"";if(kind)kind.textContent=type==="story"?"STORY":"PROGRAMME";
+  const coverId=item.metadata?.coverImageId;
+  if(coverId&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(coverId)&&body){const figure=element("figure");figure.className="gc-content-cover";const image=element("img") as HTMLImageElement;image.src=apiBase+"/media/"+coverId;image.alt=item.metadata?.coverImageAlt?.trim()||"Cover image for "+item.title;image.loading="eager";image.decoding="async";figure.append(image);body.before(figure);}
+  const canonicalUrl=location.origin+"/content?type="+encodeURIComponent(type)+"&slug="+encodeURIComponent(item.slug);if(canonical)canonical.href=canonicalUrl;if(description)description.content=item.summary??item.title;if(ogTitle)ogTitle.content=item.title;if(ogDescription)ogDescription.content=item.summary??item.title;if(ogUrl)ogUrl.content=canonicalUrl;
   if(body){body.replaceChildren();try{const doc=JSON.parse(item.body??"") as Node;if(doc.type==="doc"&&Array.isArray(doc.content)){for(const child of doc.content){const rendered=render(child);if(rendered)body.append(rendered);}}else body.append(element("p",item.body??item.summary??""));}catch{body.append(element("p",item.body??item.summary??""));}}
   document.title=item.title+" — GET CONNECTED GLOBAL";
  }).catch(reason=>fail(reason instanceof Error?reason.message:"Unable to load this content."));
