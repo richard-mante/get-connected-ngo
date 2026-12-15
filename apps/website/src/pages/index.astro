@@ -149,7 +149,11 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
       const stories = items.filter((item) => item.type === "story").slice(0, 3);
       if (storiesRoot) {
         storiesRoot.replaceChildren();
-        if (!stories.length) storiesRoot.append(makeNode("p", "", "Stories and updates will appear here as the organization publishes them."));
+        storiesRoot.classList.remove("gc-home-empty");
+        if (!stories.length) {
+          storiesRoot.classList.add("gc-home-empty");
+          storiesRoot.append(makeNode("p", "", "Stories and updates will appear here as the organization publishes them."));
+        }
         else {
           const grid = makeNode("div", "gc-home-story-grid");
           const featured = stories[0];
@@ -192,7 +196,11 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
         .sort((a, b) => Date.parse(a.metadata!.startAt!) - Date.parse(b.metadata!.startAt!)).slice(0, 3);
       if (eventsRoot) {
         eventsRoot.replaceChildren();
-        if (!events.length) eventsRoot.append(makeNode("p", "", "Published events and learning engagements will appear here."));
+        eventsRoot.classList.remove("gc-home-empty");
+        if (!events.length) {
+          eventsRoot.classList.add("gc-home-empty");
+          eventsRoot.append(makeNode("p", "", "Published events and learning engagements will appear here."));
+        }
         else {
           const list = makeNode("div", "gc-home-event-list");
           for (const event of events) {
