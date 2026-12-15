@@ -97,9 +97,10 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (event.key === "Tab" && menu?.getAttribute("aria-expanded") === "true") {
-    const links = Array.from(nav?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
-    const first = links[0] ?? menu;
-    const last = links[links.length - 1] ?? menu;
+    const controls = Array.from(nav?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])
+      .filter((element) => element.getAttribute("aria-hidden") !== "true");
+    const first = controls[0] ?? menu;
+    const last = controls[controls.length - 1] ?? menu;
     if (document.activeElement === menu && event.shiftKey) {
       event.preventDefault();
       last.focus();
