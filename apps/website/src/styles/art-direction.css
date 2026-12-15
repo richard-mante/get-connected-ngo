@@ -496,3 +496,21 @@ body { color: var(--gc-ink); font-family: var(--gc-body); }
 @media (prefers-reduced-motion: reduce) {
   .gc-inner-page .gc-upcoming-event-media img { transition: none; }
 }
+
+
+/* Image-led mentorship listings, matching the events and story directories. */
+.gc-inner-page .gc-mentorship-programme-card,
+.gc-inner-page .gc-mentorship-session-card { min-width: 0; overflow: hidden; padding: 0 0 1.5rem; border: 1px solid var(--gc-line); background: #fff; }
+.gc-inner-page .gc-mentorship-content-media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--gc-sky); }
+.gc-inner-page .gc-mentorship-content-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.gc-inner-page .gc-mentorship-programme-card:hover .gc-mentorship-content-media img,
+.gc-inner-page .gc-mentorship-session-card:hover .gc-mentorship-content-media img { transform: scale(1.025); }
+.gc-inner-page .gc-mentorship-programme-card > h3,
+.gc-inner-page .gc-mentorship-programme-card > p,
+.gc-inner-page .gc-mentorship-session-card > :not(.gc-mentorship-content-media) { margin-right: 1.35rem; margin-left: 1.35rem; }
+.gc-inner-page .gc-mentorship-programme-card > h3 { margin-top: 1.25rem; }
+.gc-inner-page .gc-mentorship-session-card > .gc-mentorship-session-date { margin-top: 1.2rem; }
+.gc-inner-page .gc-mentorship-session-card .gc-session-registration { margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .gc-inner-page .gc-mentorship-content-media img { transition: none; }
+}
