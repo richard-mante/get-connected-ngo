@@ -1,12 +1,8 @@
 ---
 import { Facebook01Icon, InstagramIcon, TwitterIcon } from "@hugeicons/core-free-icons";
 import SiteIcon from "./SiteIcon.astro";
-
-interface Props {
-  footerText?: string;
-}
+interface Props { footerText?: string; }
 const { footerText = "Your network is your net worth." } = Astro.props;
-
 const socials = [
   { name: "Facebook", href: "https://www.facebook.com/GeTconnected77/", icon: Facebook01Icon },
   { name: "Instagram", href: "https://www.instagram.com/get_connected77/", icon: InstagramIcon },
@@ -22,7 +18,21 @@ const socials = [
       <p>{footerText || "Your network is your net worth."}</p>
       <span class="gc-footer-note">Building meaningful connections. Creating room to grow.</span>
     </div>
-
+    <nav class="gc-footer-nav" aria-label="Explore Get Connected">
+      <span class="gc-footer-label">Explore</span>
+      <a href="/about">About us</a>
+      <a href="/programs">Programmes</a>
+      <a href="/opportunities">Opportunities</a>
+      <a href="/stories">Stories</a>
+      <a href="/events">Events</a>
+    </nav>
+    <nav class="gc-footer-nav" aria-label="Take part">
+      <span class="gc-footer-label">Take part</span>
+      <a href="/get-involved">Get involved</a>
+      <a href="/mentorship">Mentorship</a>
+      <a href="/community">Join the community</a>
+      <a href="/contact">Contact</a>
+    </nav>
     <div class="gc-footer-social">
       <span class="gc-footer-label">Follow our journey</span>
       <p>Stay connected with our community and get updates from our events.</p>
@@ -35,19 +45,10 @@ const socials = [
         ))}
       </div>
     </div>
-
-    <nav class="gc-footer-nav" aria-label="Footer navigation">
-      <span class="gc-footer-label">Explore</span>
-      <a href="/events">Events</a>
-      <a href="/about">About us</a>
-      <a href="/get-involved">Get involved</a>
-      <a href="/contact">Contact</a>
-    </nav>
   </div>
-
   <div class="gc-footer-bottom">
     <span>© {new Date().getFullYear()} Get Connected. All rights reserved.</span>
-    <a href="/privacy">Privacy policy</a>
+    <a href="/privacy">Privacy notice</a>
     <span class="gc-footer-tagline">Your network is your net worth.</span>
   </div>
 </footer>
