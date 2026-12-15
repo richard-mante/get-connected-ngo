@@ -116,7 +116,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 1120) {
+  if (window.innerWidth > 1200) {
     menu?.setAttribute("aria-expanded", "false");
     menu?.setAttribute("aria-label", "Open menu");
     nav?.classList.remove("open");
