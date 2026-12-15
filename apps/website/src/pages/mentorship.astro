@@ -8,7 +8,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 <BaseLayout title="Mentorship — GET CONNECTED GLOBAL" description="Explore mentorship programmes and sessions, become a mentor or request mentorship through GET CONNECTED GLOBAL.">
 <div class="gc-editorial gc-redesign gc-inner-page">
 <SiteHeader current="get-involved"/>
-<main class="story-page gc-mentorship-page">
+<main class="story-page gc-mentorship-page" data-turnstile-site-key={turnstileSiteKey}>
 <header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / MENTORSHIP</p><h1>Knowledge shared.<br/><em>Potential unlocked.</em></h1><p>Mentorship creates room for learning, reflection and purposeful relationships. Whether you have experience to share or are looking for guidance, tell us how you would like to take part.</p><a class="gc-home-text-link" href="/programs">Explore our programme areas ↗</a></div></header>
 <section class="gc-mentorship-intro"><p class="kicker">MENTORSHIP PROGRAMMES</p><h2>Structured learning.<br/><em>Purposeful growth.</em></h2><p>Explore mentorship programmes published by GET CONNECTED GLOBAL. Programme details are displayed only after they have been reviewed and published by the team.</p><div id="gc-mentorship-programmes" class="gc-mentorship-programmes" aria-live="polite"><p>Loading published programmes…</p></div></section>
 <section class="gc-mentorship-intro"><p class="kicker">UPCOMING SESSIONS</p><h2>Learn together.<br/><em>Connect in practice.</em></h2><p>Register for a published mentorship session. Each registration is reviewed by the team; submitting the form does not guarantee a place.</p><div id="gc-mentorship-sessions" class="gc-mentorship-sessions" aria-live="polite"><p>Loading upcoming sessions…</p></div></section>
@@ -20,6 +20,7 @@ const turnstileSiteKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY??"";
 <script>
 type TurnstileApi={render:(container:HTMLElement,options:{sitekey:string;callback:(token:string)=>void;"expired-callback"?:()=>void})=>string;reset:(widgetId?:string)=>void};
 const getTurnstile=()=> (window as Window & {turnstile?:TurnstileApi}).turnstile;
+const turnstileSiteKey=document.querySelector<HTMLElement>("[data-turnstile-site-key]")?.dataset.turnstileSiteKey??"";
 const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
 type ContentItem={id:string;type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null};
 const programmeRoot=document.querySelector<HTMLElement>("#gc-mentorship-programmes");
