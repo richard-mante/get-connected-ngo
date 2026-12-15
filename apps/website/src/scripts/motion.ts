@@ -271,7 +271,7 @@ function initialiseHorizontalGallery() {
         ease: "none",
         scrollTrigger: {
           trigger: section,
-          pin: viewport,
+          pin: section,
           start: "top top",
           end: () => "+=" + Math.ceil(track.scrollWidth - viewport.getBoundingClientRect().width),
           scrub: 0.8,
