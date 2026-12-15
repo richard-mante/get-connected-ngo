@@ -80,21 +80,42 @@ const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
       </div>
     </section>
 
-    <section class="gc-home-section gc-home-programs" id="programmes" aria-labelledby="gc-programmes-title">
-      <div class="gc-home-rail">
-        <div class="gc-home-section-head reveal">
-          <div><p class="gc-home-kicker">How we support young people</p><h2 class="gc-home-heading" id="gc-programmes-title">Different pathways.<br/><em>One connected future.</em></h2><p class="gc-home-intro-copy">Explore the areas where we help young people turn learning into confidence, capability and opportunity.</p></div>
-          <a class="gc-home-text-link" href="/programs">Explore all programmes <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a>
-        </div>
-        <div class="gc-home-programme-grid">
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>01 / CAREER</small><strong>Career development</strong><span>Explore programme area ↗</span></a>
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>02 / MENTORSHIP</small><strong>Mentorship &amp; personal branding</strong><span>Explore programme area ↗</span></a>
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>03 / LEADERSHIP</small><strong>Leadership &amp; entrepreneurship</strong><span>Explore programme area ↗</span></a>
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>04 / DIGITAL</small><strong>Skills &amp; digital development</strong><span>Explore programme area ↗</span></a>
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>05 / CIVIC LIFE</small><strong>Youth civic engagement</strong><span>Explore programme area ↗</span></a>
-          <a class="gc-home-programme-card reveal" href="/programs#gc-programme-pathways-title"><small>06 / EMPOWERMENT</small><strong>Women &amp; youth empowerment</strong><span>Explore programme area ↗</span></a>
+    <section class="gc-home-section gc-home-programs gc-horizontal-showcase" id="programmes" aria-labelledby="gc-programmes-title" data-horizontal-gallery>
+      <div class="gc-horizontal-intro">
+        <p class="gc-home-kicker">Six pathways. One connected future.</p>
+        <h2 id="gc-programmes-title">Find your way<br/><em>forward.</em></h2>
+        <p>Move through the areas where we help young people turn learning into confidence, capability and opportunity.</p>
+        <span class="gc-horizontal-hint" aria-hidden="true">SCROLL TO EXPLORE <b>→</b></span>
+      </div>
+      <div class="gc-horizontal-viewport" data-horizontal-viewport>
+        <div class="gc-horizontal-track" data-horizontal-track>
+          <article class="gc-horizontal-card gc-horizontal-card-feature">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1500&q=85" alt="Illustrative temporary photograph of students learning together; replace with an approved Get Connected programme image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>01 / CAREER DEVELOPMENT</small><h3>Build a career<br/><em>with direction.</em></h3><p>Explore your strengths, prepare for work and take confident next steps.</p><a href="/programs/career-development">Explore pathway <span>↗</span></a></div>
+          </article>
+          <article class="gc-horizontal-card">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="Illustrative temporary photograph of a peer community; replace with an approved Get Connected mentorship image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>02 / MENTORSHIP</small><h3>Learn from<br/><em>one another.</em></h3><p>Build meaningful relationships and communicate your value.</p><a href="/programs/mentorship-personal-branding">Explore pathway <span>↗</span></a></div>
+          </article>
+          <article class="gc-horizontal-card">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="Illustrative temporary photograph of people collaborating; replace with an approved Get Connected leadership image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>03 / LEADERSHIP</small><h3>Turn ideas<br/><em>into action.</em></h3><p>Develop initiative, creative thinking and entrepreneurial confidence.</p><a href="/programs/leadership-entrepreneurship">Explore pathway <span>↗</span></a></div>
+          </article>
+          <article class="gc-horizontal-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85" alt="Illustrative temporary photograph of digital learning; replace with an approved Get Connected skills image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>04 / DIGITAL SKILLS</small><h3>Grow skills<br/><em>for tomorrow.</em></h3><p>Strengthen practical abilities and digital confidence for a changing world.</p><a href="/programs/skills-digital-development">Explore pathway <span>↗</span></a></div>
+          </article>
+          <article class="gc-horizontal-card">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85" alt="Illustrative temporary photograph of a community gathering; replace with an approved Get Connected civic engagement image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>05 / CIVIC ENGAGEMENT</small><h3>Shape your<br/><em>community.</em></h3><p>Take part, lead with purpose and contribute to public life.</p><a href="/programs/youth-civic-engagement">Explore pathway <span>↗</span></a></div>
+          </article>
+          <article class="gc-horizontal-card">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85" alt="Illustrative temporary photograph of a young woman; replace with an approved Get Connected empowerment image." loading="lazy" decoding="async"/>
+            <div class="gc-horizontal-card-shade"></div><div class="gc-horizontal-card-copy"><small>06 / EMPOWERMENT</small><h3>Make room<br/><em>for everyone.</em></h3><p>Support agency, inclusion and access to meaningful opportunities.</p><a href="/programs/women-youth-empowerment">Explore pathway <span>↗</span></a></div>
+          </article>
         </div>
       </div>
+      <p class="gc-horizontal-caption">Illustrative temporary photography — to be replaced with approved organisation imagery.</p>
     </section>
 
     <section class="gc-home-section gc-home-story-section" id="stories">
