@@ -2,84 +2,30 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-const programmes = [{"slug":"career-development","title":"Career Development","short":"Build practical career readiness and explore professional pathways.","description":"Career development helps young people connect what they learn in school with the expectations and opportunities of the world of work. Through learning engagements and practical guidance, participants can strengthen career awareness, workplace readiness and the confidence to take their next steps.","focus":["Career awareness and exploration","Workplace readiness and professional conduct","CV, interview and job-search preparation","Personal development and career planning"],"image":"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85","alt":"Young professionals collaborating around a table"},{"slug":"mentorship-personal-branding","title":"Mentorship and Personal Branding","short":"Learn from others, recognise your strengths and communicate your value.","description":"Mentorship and personal branding create space for young people to learn from experience, reflect on their strengths and communicate their value with clarity. The focus is on purposeful relationships, confidence and intentional personal development.","focus":["Mentorship and guided learning","Personal identity and values","Communication and professional presence","Building meaningful networks"],"image":"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85","alt":"A mentor and young professional in conversation"},{"slug":"leadership-entrepreneurship","title":"Leadership and Entrepreneurship","short":"Develop leadership capacity and the confidence to turn ideas into action.","description":"This programme area encourages young people to take initiative, solve problems and explore entrepreneurship as a pathway for creating value. It centres on leadership, responsibility, creativity and purposeful action.","focus":["Leadership and self-management","Entrepreneurial thinking","Problem-solving and innovation","Turning ideas into practical action"],"image":"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85","alt":"Young people sharing ideas in a workshop"},{"slug":"skills-digital-development","title":"Skills and Digital Development","short":"Strengthen relevant skills and digital confidence for a changing world.","description":"Skills and digital development support young people to keep learning and adapt to a changing social and professional environment. This area focuses on transferable capabilities and digital confidence that can support education, work and entrepreneurship.","focus":["Transferable and practical skills","Digital literacy and confidence","Continuous learning and adaptability","Responsible use of digital tools"],"image":"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85","alt":"A learner working on a laptop"},{"slug":"youth-civic-engagement","title":"Youth Civic Engagement","short":"Encourage informed participation and constructive community leadership.","description":"Young people have an important role in shaping the communities and societies they belong to. This programme area encourages civic awareness, dialogue, participation and constructive contributions to public life.","focus":["Civic awareness and participation","Community leadership","Dialogue and collaboration","Responsible citizenship"],"image":"https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=1600&q=85","alt":"Community members participating in a discussion"},{"slug":"women-youth-empowerment","title":"Women and Youth Empowerment","short":"Support confidence, agency and access to meaningful opportunities.","description":"Women and youth empowerment is about recognising potential, strengthening agency and creating environments where people can participate fully in shaping their futures. The work is grounded in inclusion, opportunity and shared progress.","focus":["Confidence and personal development","Leadership and participation","Access to knowledge and opportunity","Inclusive community engagement"],"image":"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=85","alt":"A young woman participating in a professional discussion"}];
-const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"").replace(/\/$/,"");
-type RichTextNode={type?:string;text?:string;attrs?:Record<string,unknown>;marks?:{type?:string;attrs?:Record<string,unknown>}[];content?:RichTextNode[]};
-type PublishedProgram={type:string;title:string;slug:string;summary:string|null;metadata:Record<string,string>|null};
-const escapeHtml=(value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const apiOrigin=(()=>{try{return new URL(apiBase).origin;}catch{return "";}})();
-function renderNode(node:RichTextNode):string{
- if(node.type==="text"){
-  let value=escapeHtml(node.text??"");
-  for(const mark of node.marks??[]){
-   if(mark.type==="bold")value=`<strong>${value}</strong>`;
-   else if(mark.type==="italic")value=`<em>${value}</em>`;
-   else if(mark.type==="underline")value=`<u>${value}</u>`;
-   else if(mark.type==="strike")value=`<s>${value}</s>`;
-   else if(mark.type==="code")value=`<code>${value}</code>`;
-   else if(mark.type==="link"&&typeof mark.attrs?.href==="string"){try{const link=new URL(mark.attrs.href);if(["http:","https:","mailto:"].includes(link.protocol))value=`<a href="${escapeHtml(link.toString())}" rel="noopener noreferrer">${value}</a>`;}catch{}}
-  }
-  return value;
- }
- const children=(node.content??[]).map(renderNode).join("");
- if(node.type==="doc")return children;
- if(node.type==="paragraph")return `<p>${children}</p>`;
- if(node.type==="heading"){const level=Math.min(4,Math.max(2,Number(node.attrs?.level)||2));return `<h${level}>${children}</h${level}>`;}
- if(node.type==="bulletList")return `<ul>${children}</ul>`;
- if(node.type==="orderedList")return `<ol>${children}</ol>`;
- if(node.type==="listItem")return `<li>${children}</li>`;
- if(node.type==="blockquote")return `<blockquote>${children}</blockquote>`;
- if(node.type==="hardBreak")return "<br>";
- if(node.type==="horizontalRule")return "<hr>";
- if(node.type==="codeBlock")return `<pre><code>${children}</code></pre>`;
- if(node.type==="image"&&typeof node.attrs?.src==="string"&&typeof node.attrs?.alt==="string"&&apiOrigin){
-  try{const image=new URL(node.attrs.src);if(image.origin===apiOrigin&&/^\/media\/[a-f0-9-]{36}$/i.test(image.pathname)&&node.attrs.alt.trim())return `<figure><img src="${escapeHtml(image.toString())}" alt="${escapeHtml(node.attrs.alt)}" loading="lazy" decoding="async"></figure>`;}catch{}
- }
- return children;
-}
-function renderBody(value:string):string{
- if(!value)return "";
- try{const document=JSON.parse(value) as RichTextNode;if(document.type==="doc"&&Array.isArray(document.content))return renderNode(document);}catch{}
- return value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean).map(value=>`<p>${escapeHtml(value)}</p>`).join("");
-}
 
-export async function getStaticPaths() {
-  const staticPaths=programmes.map((programme) => ({ params: { slug: programme.slug }, props: { programme:{...programme,bodyHtml:null as string|null} } }));
-  const existing=new Set(programmes.map(programme=>programme.slug));
-  try{
-    const response=await fetch(apiBase+"/api/v1/content?type=program");
-    if(!response.ok)return staticPaths;
-    const data=await response.json() as {items?:PublishedProgram[]};
-    const cmsItems=(data.items??[]).filter(item=>item.type==="program"&&!existing.has(item.slug));
-    const cmsPaths=await Promise.all(cmsItems.map(async item=>{
-      let body:string|null=null;
-      try{const detailResponse=await fetch(apiBase+"/api/v1/content/"+encodeURIComponent(item.slug));if(detailResponse.ok){const detailData=await detailResponse.json() as {item?:{body?:string|null}};body=detailData.item?.body??null;}}catch{}
-      return {
-        params:{slug:item.slug},
-        props:{programme:{
-          slug:item.slug,
-          title:item.title,
-          short:item.summary??"A programme from GET CONNECTED GLOBAL.",
-          description:item.metadata?.objectives||item.summary||"Contact GET CONNECTED GLOBAL to learn more about this programme.",
-          bodyHtml:renderBody(body ?? ""),
-          focus:[item.metadata?.focusArea,item.metadata?.beneficiaries].filter((value):value is string=>Boolean(value)),
-          image:null,
-          alt:item.title
-        }}
-      };
-    }));
-    return [...staticPaths,...cmsPaths];
-  }catch{return staticPaths;}
-}
-const { programme } = Astro.props;
+
+type Programme = { slug: string; title: string; short: string; description: string; focus: string[] };
+const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
+export const getStaticPaths = async () => {
+  const programmes = [
+    { slug: "career-development", title: "Career Development", short: "Build practical career readiness and explore professional pathways.", description: "Connect classroom learning with the expectations and opportunities of the world of work.", focus: ["Career awareness and exploration", "Workplace readiness", "CV, interview and job-search preparation"] },
+    { slug: "mentorship-personal-branding", title: "Mentorship and Personal Branding", short: "Learn from others, recognise your strengths and communicate your value.", description: "Create purposeful relationships, confidence and intentional personal development.", focus: ["Mentorship and guided learning", "Personal identity and values", "Building meaningful networks"] },
+    { slug: "leadership-entrepreneurship", title: "Leadership and Entrepreneurship", short: "Develop leadership capacity and the confidence to turn ideas into action.", description: "Explore initiative, problem-solving, creativity and purposeful action.", focus: ["Leadership and self-management", "Entrepreneurial thinking", "Innovation and practical action"] },
+    { slug: "skills-digital-development", title: "Skills and Digital Development", short: "Strengthen relevant skills and digital confidence for a changing world.", description: "Build transferable capabilities and digital confidence for education, work and entrepreneurship.", focus: ["Transferable skills", "Digital literacy and confidence", "Continuous learning"] },
+    { slug: "youth-civic-engagement", title: "Youth Civic Engagement", short: "Encourage informed participation and constructive community leadership.", description: "Support civic awareness, dialogue, participation and constructive contributions to public life.", focus: ["Civic awareness", "Community leadership", "Dialogue and collaboration"] },
+    { slug: "women-youth-empowerment", title: "Women and Youth Empowerment", short: "Support confidence, agency and access to meaningful opportunities.", description: "Create environments where people can participate fully in shaping their futures.", focus: ["Confidence and personal development", "Leadership and participation", "Access to opportunity"] }
+  ];
+  const paths = programmes.map((programme) => ({ params: { slug: programme.slug }, props: { programme } }));
+  try {
+    const response = await fetch(`${apiBase}/api/v1/content?type=program`);
+    if (!response.ok) return paths;
+    const data = (await response.json()) as { items?: Array<{ slug: string; title: string; summary?: string | null; metadata?: Record<string, string> | null }> };
+    const existing = new Set(programmes.map((programme) => programme.slug));
+    return [...paths, ...(data.items ?? []).filter((item) => !existing.has(item.slug)).map((item) => ({ params: { slug: item.slug }, props: { programme: { slug: item.slug, title: item.title, short: item.summary ?? "A programme from Get Connected.", description: item.metadata?.objectives ?? item.summary ?? "Contact Get Connected to learn more.", focus: [item.metadata?.focusArea, item.metadata?.beneficiaries].filter(Boolean) } } }))];
+  } catch { return paths; }
+};
+const { programme } = Astro.props as { programme: Programme };
 ---
-<BaseLayout title={programme.title + " — GET CONNECTED GLOBAL"} description={programme.short}>
-<div class="gc-editorial gc-redesign gc-inner-page"><SiteHeader current="programs"/>
-<main class="story-page">
-<a class="story-back" href="/programs">← All programmes</a>
-<header class="stories-heading"><div><p class="kicker">GET CONNECTED GLOBAL / PROGRAMME AREA</p><h1>{programme.title.split(" ").slice(0, -1).join(" ")}<br/><em>{programme.title.split(" ").slice(-1).join("")}.</em></h1><p>{programme.short}</p></div></header>
-<section class:list={["origin-feature-row","about-founder","reveal",!programme.image&&"cms-program-feature"]}>{programme.image&&<div class="origin-feature-image"><img src={programme.image} alt={programme.alt} loading="lazy" decoding="async"/></div>}<div class="origin-feature-copy"><span class="origin-feature-index">ABOUT THIS PROGRAMME AREA</span><h2>Build knowledge.<br/><em>Grow your potential.</em></h2>{programme.bodyHtml?<div class="privacy-content" set:html={programme.bodyHtml}/>:<p>{programme.description}</p>}</div></section>
-{programme.focus.length>0&&<section class="about-principles" aria-label="Programme focus areas">{programme.focus.map((item: string,index: number)=><article><span>{String(index+1).padStart(2,"0")} / FOCUS AREA</span><h2>{item}</h2></article>)}</section>}
-<section class="about-join"><p class="kicker">Interested in learning more?</p><h2>Take the next<br/><em>step with us.</em></h2><p>Contact GET CONNECTED GLOBAL to enquire about this programme area and future learning opportunities. Programme dates and availability will be shared when confirmed.</p><a class="button" href={"/contact?subject="+encodeURIComponent("Enquiry: "+programme.title)}>Enquire about this programme</a></section>
-</main><SiteFooter footerText="Your network is your net worth."/></div>
+<BaseLayout title={`${programme.title} — Get Connected`} description={programme.short}>
+  <div class="gc-editorial gc-inner-page"><SiteHeader current="programs" /><main class="story-page"><a class="story-back" href="/programs">← All programmes</a><header class="stories-heading"><div><p class="kicker">GET CONNECTED / PROGRAMME AREA</p><h1>{programme.title}</h1><p>{programme.short}</p></div></header><section class="origin-feature-row about-founder reveal"><div class="origin-feature-copy"><span class="origin-feature-index">ABOUT THIS PROGRAMME AREA</span><h2>Build knowledge.<br /><em>Grow your potential.</em></h2><p>{programme.description}</p></div></section>{programme.focus.length > 0 && <section class="about-principles" aria-label="Programme focus areas">{programme.focus.map((item, index) => <article><span>{String(index + 1).padStart(2, "0")} / FOCUS AREA</span><h2>{item}</h2></article>)}</section>}<section class="about-join"><p class="kicker">Interested in learning more?</p><h2>Take the next<br /><em>step with us.</em></h2><p>Contact Get Connected to enquire about this programme area and future learning opportunities.</p><a class="button" href={`/contact?subject=${encodeURIComponent(`Enquiry: ${programme.title}`)}`}>Enquire about this programme</a></section></main><SiteFooter footerText="Your network is your net worth." /></div>
 </BaseLayout>

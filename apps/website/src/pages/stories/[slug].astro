@@ -2,86 +2,33 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-const apiBase=(import.meta.env.PUBLIC_API_BASE_URL??"http://localhost:8787").replace(/\/$/,"");
-type RichTextNode={type?:string;text?:string;attrs?:Record<string,unknown>;marks?:{type?:string;attrs?:Record<string,unknown>}[];content?:RichTextNode[]};
-type Story={id:string;type:string;title:string;slug:string;summary:string|null;body?:string|null;content?:string|null;metadata:Record<string,string>|null;publishedAt:number|null};
-export async function getStaticPaths(){
-  try{
-    const response=await fetch(`${apiBase}/api/v1/content?type=story`);
-    if(!response.ok)return [];
-    const data=await response.json() as {items?:Story[]};
-    const stories=(data.items??[]).filter(item=>item.type==="story");
-    return await Promise.all(stories.map(async story=>{
-      try{
-        const detailResponse=await fetch(`${apiBase}/api/v1/content/${encodeURIComponent(story.slug)}`);
-        if(detailResponse.ok){
-          const detail=await detailResponse.json() as {item?:Story};
-          return {params:{slug:story.slug},props:{story:detail.item??story}};
-        }
-      }catch{}
-      return {params:{slug:story.slug},props:{story}};
-    }));
-  }catch{return [];}
-}
-const {story}=Astro.props;
-const body=story.body??story.content??"";
-function collectText(node:RichTextNode):string{
-  if(node.type==="text")return node.text??"";
-  return (node.content??[]).map(collectText).join(node.type==="hardBreak"?"\n":"");
-}
-function paragraphsFromBody(value:string):string[]{
-  if(!value)return [];
-  try{
-    const document=JSON.parse(value) as RichTextNode;
-    if(document.type==="doc"&&Array.isArray(document.content)){
-      return document.content.map(collectText).map(paragraph=>paragraph.trim()).filter(Boolean);
-    }
-  }catch{}
-  return value.split(/\r?\n/).map(paragraph=>paragraph.trim()).filter(Boolean);
-}
-const escapeHtml=(value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const apiOrigin=(()=>{try{return new URL(apiBase).origin;}catch{return "";}})();
-function renderNode(node:RichTextNode):string{
- if(node.type==="text"){
-  let value=escapeHtml(node.text??"");
-  for(const mark of node.marks??[]){
-   if(mark.type==="bold")value=`<strong>${value}</strong>`;
-   else if(mark.type==="italic")value=`<em>${value}</em>`;
-   else if(mark.type==="underline")value=`<u>${value}</u>`;
-   else if(mark.type==="strike")value=`<s>${value}</s>`;
-   else if(mark.type==="code")value=`<code>${value}</code>`;
-   else if(mark.type==="link"&&typeof mark.attrs?.href==="string"){try{const link=new URL(mark.attrs.href);if(["http:","https:","mailto:"].includes(link.protocol))value=`<a href="${escapeHtml(link.toString())}" rel="noopener noreferrer">${value}</a>`;}catch{}}
+
+const apiBase = (import.meta.env.PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
+type Story = { title: string; slug: string; summary?: string | null; body?: string | null; content?: string | null };
+
+export const getStaticPaths = async () => {
+  try {
+    const response = await fetch(`${apiBase}/api/v1/content?type=story`);
+    if (!response.ok) return [];
+    const data = (await response.json()) as { items?: Story[] };
+    return (data.items ?? []).map((story) => ({ params: { slug: story.slug }, props: { story } }));
+  } catch {
+    return [];
   }
-  return value;
- }
- const children=(node.content??[]).map(renderNode).join("");
- if(node.type==="doc")return children;
- if(node.type==="paragraph")return `<p>${children}</p>`;
- if(node.type==="heading"){const level=Math.min(4,Math.max(2,Number(node.attrs?.level)||2));return `<h${level}>${children}</h${level}>`;}
- if(node.type==="bulletList")return `<ul>${children}</ul>`;
- if(node.type==="orderedList")return `<ol>${children}</ol>`;
- if(node.type==="listItem")return `<li>${children}</li>`;
- if(node.type==="blockquote")return `<blockquote>${children}</blockquote>`;
- if(node.type==="hardBreak")return "<br>";
- if(node.type==="horizontalRule")return "<hr>";
- if(node.type==="codeBlock")return `<pre><code>${children}</code></pre>`;
- if(node.type==="image"&&typeof node.attrs?.src==="string"&&typeof node.attrs?.alt==="string"&&apiOrigin){
-  try{const image=new URL(node.attrs.src);if(image.origin===apiOrigin&&/^\/media\/[a-f0-9-]{36}$/i.test(image.pathname)&&node.attrs.alt.trim())return `<figure><img src="${escapeHtml(image.toString())}" alt="${escapeHtml(node.attrs.alt)}" loading="lazy" decoding="async"></figure>`;}catch{}
- }
- return children;
-}
-function renderBody(value:string):string{
- if(!value)return "";
- try{const document=JSON.parse(value) as RichTextNode;if(document.type==="doc"&&Array.isArray(document.content))return renderNode(document);}catch{}
- return value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean).map(value=>`<p>${escapeHtml(value)}</p>`).join("");
-}
-const bodyHtml=renderBody(body);
+};
+
+const { story } = Astro.props as { story: Story };
+const body = story.body ?? story.content ?? story.summary ?? "The full story content is not available yet.";
+const paragraphs = body.split(/\r?\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 ---
-<BaseLayout title={story.title+" — GET CONNECTED GLOBAL"} description={story.summary??"A story from GET CONNECTED GLOBAL."}>
-<div class="gc-editorial gc-inner-page"><SiteHeader current="stories"/>
-<main class="story-page">
-<a class="story-back" href="/stories">← All stories</a>
-<header class="story-header"><p class="eyebrow"><b></b> GET CONNECTED GLOBAL / STORY</p><h1>{story.title}</h1>{story.summary&&<p>{story.summary}</p>}</header>
-<article class="privacy-content" set:html={bodyHtml||`<p>${escapeHtml(story.summary??"The full story content is not available yet.")}</p>`} />
-</main><SiteFooter footerText="Your network is your net worth."/></div>
+<BaseLayout title={`${story.title} — Get Connected`} description={story.summary ?? "A story from the Get Connected community."}>
+  <div class="gc-editorial gc-inner-page">
+    <SiteHeader current="stories" />
+    <main class="story-page">
+      <a class="story-back" href="/stories">← All stories</a>
+      <header class="story-header"><p class="eyebrow"><b></b> GET CONNECTED / COMMUNITY STORY</p><h1>{story.title}</h1>{story.summary && <p>{story.summary}</p>}</header>
+      <article class="privacy-content">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</article>
+    </main>
+    <SiteFooter footerText="Your network is your net worth." />
+  </div>
 </BaseLayout>
