@@ -184,6 +184,105 @@ body { color: var(--gc-ink); font-family: var(--gc-body); }
 .gc-footer-nav a:hover, .gc-footer-bottom a:hover { color: white; }
 .gc-footer-social-links a { border-radius: 3px; }
 .gc-footer-bottom { border-top: 1px solid rgba(255,255,255,.16); }
+
+/* Public forms, opportunity browsing, and live content states */
+.gc-inner-page .editor-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(250px,.7fr); gap: clamp(2rem,5vw,4rem); align-items: start; }
+.gc-inner-page .editor-main, .gc-inner-page .editor-sidebar, .gc-community-registration,
+.gc-inner-page .gc-mentorship-form-card { min-width: 0; }
+.gc-inner-page .editor-sidebar { padding: 1.5rem; background: var(--gc-ice); border: 1px solid var(--gc-line); }
+.gc-inner-page .editor-sidebar h2 { color: var(--gc-blue-dark); font: 600 1.25rem/1.3 var(--gc-display); }
+.gc-inner-page .editor-sidebar p { color: var(--gc-muted); font-size: .86rem; line-height: 1.8; }
+.gc-inner-page .enquiry-form, .gc-inner-page .gc-community-form, .gc-inner-page .gc-mentorship-form,
+.gc-inner-page .gc-session-registration-form {
+  display: grid; gap: 1.25rem; padding: clamp(1.25rem,3vw,2rem);
+  border: 1px solid var(--gc-line); background: #fff;
+}
+.gc-inner-page .enquiry-fields, .gc-inner-page .gc-community-fields, .gc-inner-page .gc-mentorship-fields {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem;
+}
+.gc-inner-page .enquiry-fields label, .gc-inner-page .gc-community-fields label,
+.gc-inner-page .gc-mentorship-fields label, .gc-inner-page .gc-mentorship-block,
+.gc-inner-page .gc-session-registration-form > label {
+  display: grid; gap: .5rem; color: var(--gc-blue-dark); font-size: .78rem; font-weight: 700;
+}
+.gc-inner-page .enquiry-fields input, .gc-inner-page .enquiry-fields textarea,
+.gc-inner-page .gc-community-fields input, .gc-inner-page .gc-community-fields textarea,
+.gc-inner-page .gc-mentorship-fields input, .gc-inner-page .gc-mentorship-fields textarea,
+.gc-inner-page .gc-mentorship-block textarea, .gc-inner-page .gc-session-registration-form input,
+.gc-inner-page .gc-opportunity-filters input, .gc-inner-page .gc-opportunity-filters select {
+  width: 100%; min-height: 48px; padding: .8rem .9rem; border: 1px solid #cbd9d5;
+  border-radius: 3px; background: #fff; color: var(--gc-ink); font-size: .86rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.gc-inner-page .enquiry-fields textarea, .gc-inner-page .gc-community-fields textarea,
+.gc-inner-page .gc-mentorship-fields textarea, .gc-inner-page .gc-mentorship-block textarea { min-height: 130px; resize: vertical; }
+.gc-inner-page .enquiry-fields input:focus, .gc-inner-page .enquiry-fields textarea:focus,
+.gc-inner-page .gc-community-fields input:focus, .gc-inner-page .gc-community-fields textarea:focus,
+.gc-inner-page .gc-mentorship-fields input:focus, .gc-inner-page .gc-mentorship-fields textarea:focus,
+.gc-inner-page .gc-mentorship-block textarea:focus, .gc-inner-page .gc-opportunity-filters input:focus,
+.gc-inner-page .gc-opportunity-filters select:focus { outline: 0; border-color: var(--gc-blue); box-shadow: 0 0 0 3px rgba(23,107,120,.12); }
+.gc-inner-page .enquiry-message, .gc-inner-page .gc-community-fields label:nth-child(4), .gc-inner-page .gc-mentorship-wide { grid-column: 1 / -1; }
+.gc-inner-page .enquiry-consent, .gc-inner-page .gc-community-consent, .gc-inner-page .gc-mentorship-consent,
+.gc-inner-page .gc-session-consent { display: flex; align-items: flex-start; gap: .7rem; color: var(--gc-muted); font-size: .76rem; line-height: 1.7; }
+.gc-inner-page .enquiry-consent input, .gc-inner-page .gc-community-consent input,
+.gc-inner-page .gc-mentorship-consent input, .gc-inner-page .gc-session-consent input { width: 17px; height: 17px; flex: 0 0 auto; margin-top: .2rem; accent-color: var(--gc-blue); }
+.gc-inner-page .enquiry-consent a, .gc-inner-page .gc-community-consent a,
+.gc-inner-page .gc-mentorship-consent a, .gc-inner-page .gc-session-privacy { color: var(--gc-blue); text-decoration: underline; text-underline-offset: 3px; }
+.gc-inner-page .gc-community-registration { display: grid; grid-template-columns: minmax(240px,.7fr) minmax(0,1.3fr); gap: clamp(1.5rem,5vw,4rem); align-items: start; }
+.gc-inner-page .gc-community-form-intro h2 { color: var(--gc-blue-dark); font: 600 clamp(2rem,3.4vw,3.5rem)/1.1 var(--gc-display); letter-spacing: -.06em; }
+.gc-inner-page .gc-community-form-intro > p:last-child { color: var(--gc-muted); line-height: 1.85; }
+.gc-inner-page .gc-community-interests, .gc-inner-page .gc-mentorship-focus { padding: 1.1rem; border: 1px solid var(--gc-line); }
+.gc-inner-page .gc-community-interests legend, .gc-inner-page .gc-mentorship-focus legend { padding-inline: .4rem; color: var(--gc-blue-dark); font-size: .8rem; font-weight: 700; }
+.gc-inner-page .gc-community-interest-grid, .gc-inner-page .gc-mentorship-focus > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.gc-inner-page .gc-community-interest-grid label, .gc-inner-page .gc-mentorship-focus label { display: flex; align-items: center; gap: .55rem; color: var(--gc-muted); font-size: .78rem; }
+.gc-inner-page .gc-community-interest-grid input, .gc-inner-page .gc-mentorship-focus input { accent-color: var(--gc-blue); }
+.gc-inner-page .gc-mentorship-form-card { display: grid; grid-template-columns: minmax(230px,.7fr) minmax(0,1.3fr); gap: clamp(1.5rem,5vw,4rem); margin: 3rem 0; padding: clamp(1.5rem,3vw,2.5rem) 0; border-top: 1px solid var(--gc-line); }
+.gc-inner-page .gc-mentorship-form-card > div h2 { color: var(--gc-blue-dark); font: 600 clamp(1.8rem,3vw,2.8rem)/1.15 var(--gc-display); letter-spacing: -.055em; }
+.gc-inner-page .gc-mentorship-form-card > div p:last-child { color: var(--gc-muted); line-height: 1.8; }
+.gc-inner-page .gc-mentorship-intro { margin: 3rem 0; }
+.gc-inner-page .gc-mentorship-intro h2 { color: var(--gc-blue-dark); font: 600 clamp(2rem,4vw,3.8rem)/1.1 var(--gc-display); letter-spacing: -.06em; }
+.gc-inner-page .gc-mentorship-intro > p:not(.kicker) { max-width: 62ch; color: var(--gc-muted); line-height: 1.85; }
+.gc-inner-page .gc-mentorship-programmes, .gc-inner-page .gc-mentorship-sessions,
+.gc-inner-page .gc-upcoming-events, .gc-inner-page .gc-opportunity-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+.gc-inner-page .gc-mentorship-programme-card, .gc-inner-page .gc-mentorship-session-card,
+.gc-inner-page .gc-upcoming-event-card, .gc-inner-page .gc-opportunity-card {
+  min-width: 0; padding: 1.5rem; border: 1px solid var(--gc-line); background: white;
+}
+.gc-inner-page .gc-mentorship-programme-card h3, .gc-inner-page .gc-mentorship-session-card h3,
+.gc-inner-page .gc-upcoming-event-card h3, .gc-inner-page .gc-opportunity-card h3 {
+  color: var(--gc-blue-dark); font: 600 1.15rem/1.35 var(--gc-display); letter-spacing: -.04em;
+}
+.gc-inner-page .gc-mentorship-programme-card p, .gc-inner-page .gc-mentorship-session-card p,
+.gc-inner-page .gc-upcoming-event-card p, .gc-inner-page .gc-opportunity-card p { color: var(--gc-muted); font-size: .84rem; line-height: 1.8; }
+.gc-inner-page .gc-mentorship-session-date, .gc-inner-page .gc-upcoming-event-date { color: var(--gc-blue) !important; font-size: .7rem !important; font-weight: 700; }
+.gc-inner-page .gc-session-registration { margin-top: 1rem; border-top: 1px solid var(--gc-line); padding-top: 1rem; }
+.gc-inner-page .gc-session-registration > summary { color: var(--gc-blue); cursor: pointer; font-size: .78rem; font-weight: 700; }
+.gc-inner-page .gc-session-registration-form { margin-top: 1rem; padding: 1rem; background: var(--gc-ice); }
+.gc-inner-page .gc-opportunity-directory { padding: clamp(1.2rem,3vw,2rem); border: 1px solid var(--gc-line); background: var(--gc-ice); }
+.gc-inner-page .gc-opportunity-heading { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; }
+.gc-inner-page .gc-opportunity-heading h2 { color: var(--gc-blue-dark); font: 600 clamp(1.7rem,3vw,2.5rem)/1.2 var(--gc-display); letter-spacing: -.05em; }
+.gc-inner-page .gc-opportunity-heading > p { color: var(--gc-muted); font-size: .78rem; }
+.gc-inner-page .gc-opportunity-filters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 1.5rem 0; }
+.gc-inner-page .gc-opportunity-filters label { display: grid; gap: .45rem; color: var(--gc-blue-dark); font-size: .75rem; font-weight: 700; }
+.gc-inner-page .gc-opportunity-results { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gc-inner-page .gc-opportunity-detail { margin-top: 2rem; padding: clamp(1.5rem,3vw,2.5rem); border: 1px solid var(--gc-line); background: white; }
+.gc-inner-page .privacy-content { max-width: 78ch; color: var(--gc-muted); line-height: 1.9; }
+.gc-inner-page .story-header { max-width: 900px; margin-bottom: 3rem; }
+.gc-inner-page .story-header h1 { color: var(--gc-blue-dark); font: 600 clamp(2.8rem,6vw,5.5rem)/1 var(--gc-display); letter-spacing: -.08em; }
+.gc-inner-page .story-header > p:last-child { color: var(--gc-muted); line-height: 1.85; }
+@media (max-width: 760px) {
+  .gc-inner-page .editor-grid, .gc-inner-page .gc-community-registration,
+  .gc-inner-page .gc-mentorship-form-card { grid-template-columns: 1fr; }
+  .gc-inner-page .enquiry-fields, .gc-inner-page .gc-community-fields,
+  .gc-inner-page .gc-mentorship-fields, .gc-inner-page .gc-community-interest-grid,
+  .gc-inner-page .gc-mentorship-focus > div, .gc-inner-page .gc-opportunity-filters,
+  .gc-inner-page .gc-mentorship-programmes, .gc-inner-page .gc-mentorship-sessions,
+  .gc-inner-page .gc-upcoming-events, .gc-inner-page .gc-opportunity-results { grid-template-columns: 1fr; }
+  .gc-inner-page .enquiry-message, .gc-inner-page .gc-community-fields label:nth-child(4),
+  .gc-inner-page .gc-mentorship-wide { grid-column: auto; }
+  .gc-inner-page .gc-opportunity-heading { align-items: flex-start; flex-direction: column; }
+}
+
 @media (max-width: 1200px) {
   .gc-editorial .origin-header, .gc-inner-page .origin-header { height: 74px; }
   .gc-editorial .origin-brand-logo { width: 122px; }
