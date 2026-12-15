@@ -249,7 +249,7 @@ function initialiseHorizontalGallery() {
   const section = document.querySelector<HTMLElement>("[data-horizontal-gallery]");
   const viewport = section?.querySelector<HTMLElement>("[data-horizontal-viewport]");
   const track = section?.querySelector<HTMLElement>("[data-horizontal-track]");
-  if (!section || !viewport || !track || reducedMotion || window.innerWidth < 761) return;
+  if (!section || !viewport || !track || reducedMotion) return;
 
   let context: gsap.Context | undefined;
   let resizeObserver: ResizeObserver | undefined;
@@ -260,6 +260,8 @@ function initialiseHorizontalGallery() {
     if (cancelled || !section.isConnected || !viewport.isConnected || !track.isConnected) return;
     context?.revert();
     context = undefined;
+    section.classList.remove("gc-horizontal-enhanced");
+    if (window.innerWidth < 761) return;
     const viewportWidth = viewport.getBoundingClientRect().width;
     const trackWidth = track.scrollWidth;
     const distance = Math.ceil(trackWidth - viewportWidth);
@@ -281,6 +283,7 @@ function initialiseHorizontalGallery() {
         },
       });
     }, section);
+    section.classList.add("gc-horizontal-enhanced");
     ScrollTrigger.refresh();
   };
 
@@ -318,6 +321,7 @@ function initialiseHorizontalGallery() {
     cancelAnimationFrame(frame);
     resizeObserver?.disconnect();
     context?.revert();
+    section.classList.remove("gc-horizontal-enhanced");
   }, { once: true });
 }
 if (document.readyState === "loading") {
