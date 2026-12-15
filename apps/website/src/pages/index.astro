@@ -25,7 +25,7 @@ try {
   <SiteHeader current="home" overlay />
   <main>
     <section class="gc-hero gc-home-hero" aria-labelledby="gc-home-title">
-      <div class="gc-home-hero-media"><img src="/events/campus-to-career-july-2026.jpeg" alt="Young people gathered for a Get Connected learning event" fetchpriority="high" /><div class="gc-hero-glass-panel"><span class="gc-hero-glass-icon"><SiteIcon icon={ArrowUpRight01Icon} size={20} /></span><div><strong>People connected by purpose.</strong><span>Learning, mentorship and opportunity.</span></div></div></div>
+      <div class="gc-home-hero-media"><img src="/founder/founder.jpeg" alt="Portrait of Abraham Nii Addo, Founder and Executive Lead of GET CONNECTED GLOBAL" fetchpriority="high" /><div class="gc-hero-glass-panel"><span class="gc-hero-glass-icon"><SiteIcon icon={ArrowUpRight01Icon} size={20} /></span><div><strong>Abraham Nii Addo</strong><span>Founder &amp; Executive Lead, GET CONNECTED GLOBAL</span></div></div></div>
       <div class="gc-home-hero-inner">
         <p class="gc-home-eyebrow">A youth-driven development initiative</p>
         <h1 id="gc-home-title">From Ghana<br/><em>to the world.</em></h1>
@@ -55,13 +55,25 @@ try {
     </section>
 
     <section class="gc-home-section gc-home-feature">
-      <div class="gc-home-feature-row reveal">
-        <div class="gc-home-feature-copy"><span class="gc-home-feature-index">OUR VISION</span><p class="gc-home-kicker">The future we are working towards</p><h2>A global force<br/><em>for youth development.</em></h2><p class="gc-home-feature-description">To become a globally accredited youth development organization championing change and impact.</p><a class="gc-home-text-link" href="/about#vision-mission">Our vision and mission <span aria-hidden="true">↗</span></a></div>
-        <div class="gc-home-feature-visual"><img src="/events/purpose-alignment-march-2026.jpeg" alt="Young people learning and working together at a Get Connected event" loading="lazy"/><span class="gc-home-image-label">Purpose. Preparation. Progress.</span></div>
-      </div>
-      <div class="gc-home-feature-row reverse reveal">
-        <div class="gc-home-feature-copy"><span class="gc-home-feature-index">OUR MISSION</span><p class="gc-home-kicker">What guides our work</p><h2>Classroom learning<br/><em>meets real life.</em></h2><p class="gc-home-feature-description">To bridge the gap between classroom education and real-world readiness, empowering young people to build purpose-driven lives and careers.</p><a class="gc-home-text-link" href="/about">Get to know us <span aria-hidden="true">↗</span></a></div>
-        <div class="gc-home-feature-visual"><img src="/events/purpose-deploying-may-2026.jpeg" alt="Students working together on a learning activity at a Get Connected event" loading="lazy"/><span class="gc-home-image-label">From learning to lifelong readiness.</span></div>
+      <div class="gc-home-rail">
+        <div class="gc-home-purpose-heading reveal">
+          <div><p class="gc-home-kicker">Our direction</p><h2 class="gc-home-heading">Purposeful lives.<br/><em>Meaningful futures.</em></h2></div>
+          <p>Our vision and mission are rooted in a simple belief: young people should be able to turn what they learn into the confidence, relationships and readiness to shape their future.</p>
+        </div>
+        <div class="gc-home-purpose-grid">
+          <article class="gc-home-purpose-item reveal">
+            <span class="gc-home-purpose-label">OUR VISION</span>
+            <h3>A globally accredited force for youth development.</h3>
+            <p>To become a globally accredited youth development organization championing change and impact.</p>
+            <a class="gc-home-purpose-link" href="/about#vision-mission">Explore our vision <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
+          </article>
+          <article class="gc-home-purpose-item reveal">
+            <span class="gc-home-purpose-label">OUR MISSION</span>
+            <h3>Classroom learning meets real life.</h3>
+            <p>To bridge the gap between classroom education and real-world readiness, empowering young people to build purpose-driven lives and careers.</p>
+            <a class="gc-home-purpose-link" href="/about#vision-mission">How we work <SiteIcon icon={ArrowUpRight01Icon} size={16} /></a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -106,8 +118,8 @@ try {
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Stories and updates</p><h2 class="gc-home-heading">Ideas, people<br/><em>and possibility.</em></h2></div><a class="gc-home-text-link" href="/stories">All stories <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
         {stories.length ? <div class="gc-home-story-grid">
-          <a class="gc-home-story-main reveal" href={"/stories/" + stories[0].slug}><img class="gc-home-story-cover" src={stories[0].metadata?.coverImageId ? apiBase + "/media/" + stories[0].metadata.coverImageId : "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85"} alt="" loading="lazy"/><div><p class="gc-home-kicker">GET CONNECTED GLOBAL</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the GET CONNECTED GLOBAL community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div></a>
-          <div class="gc-home-story-side">{stories.slice(1).map((story) => <article class="gc-home-story-item reveal"><small>COMMUNITY STORY</small><h3>{story.title}</h3><a href={"/stories/" + story.slug}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
+          <a class="gc-home-story-main reveal" href={"/content?type=story&slug=" + encodeURIComponent(stories[0].slug)}>{stories[0].metadata?.coverImageId ? <img class="gc-home-story-cover" src={apiBase + "/media/" + stories[0].metadata.coverImageId} alt="" loading="lazy" decoding="async"/> : <div class="gc-home-story-art" aria-hidden="true"><span>GET CONNECTED GLOBAL</span><strong>Stories &amp; updates</strong></div>}<div><p class="gc-home-kicker">GET CONNECTED GLOBAL</p><h3>{stories[0].title}</h3><p>{stories[0].summary ?? "An update from the GET CONNECTED GLOBAL community."}</p><span class="gc-home-text-link">Read the story <span aria-hidden="true">↗</span></span></div></a>
+          <div class="gc-home-story-side">{stories.slice(1).map((story) => <article class="gc-home-story-item reveal"><small>COMMUNITY STORY</small><h3>{story.title}</h3><a href={"/content?type=story&slug=" + encodeURIComponent(story.slug)}>Read story <span aria-hidden="true">↗</span></a></article>)}</div>
         </div> : <div class="gc-home-empty"><p>Stories and updates will appear here as the organization publishes them.</p></div>}
       </div>
     </section>
@@ -115,7 +127,7 @@ try {
     <section class="gc-home-section gc-home-events">
       <div class="gc-home-rail">
         <div class="gc-home-section-head reveal"><div><p class="gc-home-kicker">Learn and connect</p><h2 class="gc-home-heading">Make room for<br/><em>what comes next.</em></h2></div><a class="gc-home-text-link" href="/events">All events <SiteIcon icon={ArrowUpRight01Icon} size={17} /></a></div>
-        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href={"/events/" + event.slug} aria-label={"View " + event.title}>↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
+        {events.length ? <div class="gc-home-event-list">{events.map((event) => <article class="gc-home-event reveal"><span class="gc-home-event-date">{event.metadata?.startAt ? new Date(event.metadata.startAt).toLocaleDateString("en-GH", { dateStyle: "medium", timeZone: "Africa/Accra" }) : "GET CONNECTED"}</span><div><h3>{event.title}</h3><p>{event.summary ?? "An opportunity to learn and connect."}{event.metadata?.location ? " · " + event.metadata.location : ""}</p></div><a href="/events#upcoming-events-heading" aria-label={"View " + event.title}>↗</a></article>)}</div> : <div class="gc-home-empty"><p>Published events and learning engagements will appear here.</p></div>}
       </div>
     </section>
 
