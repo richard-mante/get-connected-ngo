@@ -1,7 +1,7 @@
 /* Get Connected Global — public website design system
    Editorial, people-first, sea-blue identity. Keep photography authentic and layouts purposeful. */
 :root {
-  --gc-blue: #1685a8;
+  --gc-blue: #0d7696;
   --gc-blue-deep: #0c6684;
   --gc-blue-dark: #123f53;
   --gc-sky: #eaf5f8;
@@ -9,7 +9,7 @@
   --gc-paper: #fbfaf7;
   --gc-yellow: #efc15b;
   --gc-ink: #173544;
-  --gc-muted: #607987;
+  --gc-muted: #596f7c;
   --gc-line: #d9e6eb;
   --gc-white: #fff;
   --gc-display: "Sora", sans-serif;
@@ -104,6 +104,15 @@ a { text-underline-offset: .2em; }
 .gc-editorial .origin-nav-dropdown a { display: block; padding: .72rem .8rem; border-radius: 4px; color: var(--gc-ink); font-size: .78rem; }
 .gc-editorial .origin-nav-dropdown a:hover,
 .gc-editorial .origin-nav-dropdown a[aria-current="location"] { background: var(--gc-sky); color: var(--gc-blue-deep); }
+.gc-editorial .origin-menu:active,
+.gc-editorial .origin-nav-dropdown-toggle:active { background: var(--gc-sky); transform: translateY(1px); }
+.gc-editorial .origin-header-cta:active,
+.gc-editorial.gc-redesign .gc-home-button:active,
+.gc-inner-page .button:active,
+.gc-inner-page form button:active { transform: translateY(1px); }
+.gc-editorial.gc-redesign .gc-home-button:focus-visible,
+.gc-inner-page .button:focus-visible,
+.gc-inner-page form button:focus-visible { outline-color: var(--gc-blue-dark); }
 .gc-editorial .origin-header-cta {
   display: inline-flex;
   flex: 0 0 auto;
@@ -668,6 +677,8 @@ a { text-underline-offset: .2em; }
 .gc-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 1.5rem; width: min(100%,var(--gc-content)); margin: 0 auto; padding: 1.15rem 0; color: #a9c3ce; font-size: .72rem; }
 .gc-footer-bottom a { color: #e4f0f4; text-decoration: none; }
 .gc-footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gc-site-footer a:focus-visible,
+.gc-redesign .gc-home-cta .gc-home-button:focus-visible { outline-color: var(--gc-yellow); }
 .gc-footer-tagline { color: #d4e7ed; }
 
 /* Responsive layouts: preserve hierarchy without horizontal overflow */
